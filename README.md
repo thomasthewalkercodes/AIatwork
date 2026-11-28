@@ -106,8 +106,9 @@ The other two options (A · Editorial, B · Swiss grid) can still be previewed a
 
 `/self-check/` asks 4 questions, one at a time (AI users get all 4, non-users skip the AI-users-only question), then shows a personal **result card** in the style of a year-in-review "wrapped" story:
 
-- an "AI-at-work type" (e.g. *The Explorer*), based on how often people use AI and whether they see more benefits or risks;
+- an "AI-at-work type" (e.g. *The Explorer*), based on how often people use AI and whether they see more benefits or risks. It is labelled on the card and the page as fictional and illustrative, not a real classification;
 - one line per question ("More open than XX % of AI users") with a small track: ● me vs. ○ the average;
+- two card colours (Coral, Dark red), switched under the card. The colours are CSS variables on `.sc-deck` in `components.css`; the saved image reads them from there;
 - **Save image** creates a 1080 × 1920 PNG (Instagram story size) on the visitor's device; **Share card** opens the phone's share menu; LinkedIn and WhatsApp links.
 
 Everything runs in the browser: answers are never sent or stored.

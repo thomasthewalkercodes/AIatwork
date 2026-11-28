@@ -44,6 +44,7 @@
   const whatsappLink = result.querySelector('[data-share="whatsapp"]');
   const shareStatus = result.querySelector("[data-share-status]");
   const statList = result.querySelector("[data-stats]");
+  const deck = result.querySelector(".sc-deck");
 
   let step = 0;          // position in the list of questions this visitor is asked
   let current = null;    // { persona, stats } of the last result
@@ -276,6 +277,15 @@
     image = renderImage(current);
   };
 
+  // Card colour (coral | dark): the colours themselves are set in the CSS
+  for (const radio of result.querySelectorAll('input[name="card-colour"]')) {
+    radio.addEventListener("change", () => {
+      deck.dataset.variant = radio.value;
+      shareStatus.textContent = "";
+      if (current) image = renderImage(current);
+    });
+  }
+
   // ---------------------------------------------------------------------------
   // Result: the same card as an image (canvas)
   // Sizes are in U = 1 % of the card width, matching the cqi units in the CSS.
@@ -314,10 +324,13 @@
     const card = result.querySelector("[data-card]");
     const css = getComputedStyle(card);
     const font = css.fontFamily;
+    // Colours of the chosen card version (see .sc-deck in components.css)
     const token = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
-    const accent = token("--c-accent", "#b8322a");
-    const accentStrong = token("--c-accent-strong", "#962520");
-    const cream = token("--c-bg", "#fff7f0");
+    const bg = token("--card-bg", "#b8322a");
+    const ink = token("--card-ink", "#ffffff");
+    const me = token("--card-me", "#fff7f0");
+    const meInk = token("--card-me-ink", "#962520");
+    const logoAccent = token("--card-logo", "#f7c6bb");
     const white = "#ffffff";
 
     if (document.fonts) {
@@ -344,7 +357,7 @@
     };
 
     // Background + rings (same geometry as the SVG on the card)
-    ctx.fillStyle = accent;
+    ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
     const ringsW = 78 * U;
     const s = ringsW / 400;
@@ -354,28 +367,54 @@
       [200, 195, "rgba(255,255,255,0.08)"],
       [230, 150, "rgba(255,255,255,0.12)"],
       [260, 105, "rgba(255,255,255,0.18)"],
-      [290, 60, cream],
+      [290, 60, me],
     ].forEach(([cy, r, fill]) => dot(rx + 200 * s, ry + cy * s, r * s, fill));
-    ctx.fillStyle = accent;
+    ctx.fillStyle = meInk;
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     ctx.font = `800 ${22 * s}px ${font}`;
     ctx.fillText("You", rx + 200 * s, ry + 297 * s);
     ctx.textAlign = "left";
-    ctx.textBaseline = "top";
+
+    // Study name with the logo (logo: 40 × 32 units → 6.5 U wide)
+    const studyMid = pad + (5 * 1.1 * U) / 2;
+    const ls = (6.5 * U) / 40;
+    [[0, 18, 14], [8.5, 12, 20], [17, 15, 17], [25.5, 6, 26], [34, 10, 22]].forEach(([x, top, h], i) => {
+      ctx.fillStyle = i === 3 ? logoAccent : ink;
+      roundRect(ctx, pad + x * ls, studyMid - 16 * ls + top * ls, 6 * ls, h * ls, 3 * ls);
+      ctx.fill();
+    });
+    ctx.fillStyle = ink;
+    ctx.textBaseline = "middle";
+    setFont(800, 5);
+    ctx.fillText(card.querySelector(".sc-card__study").textContent.trim(), pad + 8.5 * U, studyMid);
 
     // Kicker
-    ctx.fillStyle = white;
-    setFont(700, 3, true);
-    ctx.fillText(card.querySelector(".sc-card__kicker").textContent.toUpperCase(), pad, pad);
+    ctx.textBaseline = "top";
+    ctx.globalAlpha = 0.85;
+    setFont(700, 2.6, true);
+    let y = pad + 5 * 1.1 * U + 1.6 * U;
+    ctx.fillText(card.querySelector(".sc-card__kicker").textContent.toUpperCase(), pad, y);
+    ctx.globalAlpha = 1;
+
+    // Dashed label "Fictional type …"
+    y += 2.6 * 1.4 * U + 22 * U;
+    setFont(700, 2.9);
+    const label = card.querySelector(".sc-card__label").textContent.trim();
+    const labelW = ctx.measureText(label).width + 5.4 * U;  // padding 2 × 2.2 + border 2 × 0.5
+    const labelH = 2.9 * 1.4 * U + 2.6 * U;                 // padding 2 × 0.8 + border 2 × 0.5
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 0.5 * U;
+    ctx.setLineDash([1.5 * U, 1 * U]);
+    roundRect(ctx, pad + 0.25 * U, y + 0.25 * U, labelW - 0.5 * U, labelH - 0.5 * U, (labelH - 0.5 * U) / 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, pad + 2.7 * U, y + labelH / 2);
+    ctx.textBaseline = "top";
 
     // AI-at-work type
-    let y = pad + 3 * 1.4 * U + 30 * U;
-    ctx.globalAlpha = 0.85;
-    setFont(700, 2.8, true);
-    ctx.fillText(card.querySelector(".sc-card__label").textContent.toUpperCase(), pad, y);
-    ctx.globalAlpha = 1;
-    y += 2.8 * 1.4 * U + 1.5 * U;
+    y += labelH + 1.5 * U;
     setFont(800, 9);
     for (const line of wrap(ctx, persona.name, inner)) {
       ctx.fillText(line, pad, y);
@@ -392,27 +431,20 @@
     const footH = 2.4 * 1.4 * U;
     const footY = H - pad - footH / 2; // vertical middle of the footer line
     ctx.textBaseline = "middle";
-    const ls = (5 * U) / 40; // logo: 40 × 32 units → 5 U wide
-    const logoAccent = getComputedStyle(card.querySelector(".brand__mark-accent")).fill;
-    [[0, 18, 14], [8.5, 12, 20], [17, 15, 17], [25.5, 6, 26], [34, 10, 22]].forEach(([x, top, h], i) => {
-      ctx.fillStyle = i === 3 ? logoAccent : white;
-      roundRect(ctx, pad + x * ls, footY - 16 * ls + top * ls, 6 * ls, h * ls, 3 * ls);
-      ctx.fill();
-    });
-    ctx.fillStyle = white;
+    ctx.fillStyle = ink;
     setFont(700, 2.4);
-    ctx.fillText(card.querySelector(".sc-card__brand").textContent.trim(), pad + 6.6 * U, footY);
+    ctx.fillText(card.querySelector(".sc-card__brand").textContent.trim(), pad, footY);
     const demo = card.querySelector(".sc-card__demo");
     if (demo) {
       setFont(800, 2.2, true);
-      const label = demo.textContent.toUpperCase();
-      const w = ctx.measureText(label).width + 4 * U;
+      const text = demo.textContent.toUpperCase();
+      const w = ctx.measureText(text).width + 4 * U;
       const h = 2.2 * U + 1.6 * U + 0.8 * U;
       roundRect(ctx, W - pad - w, footY - h / 2, w, h, h / 2);
-      ctx.fillStyle = cream;
+      ctx.fillStyle = me;
       ctx.fill();
-      ctx.fillStyle = accentStrong;
-      ctx.fillText(label, W - pad - w + 2 * U, footY);
+      ctx.fillStyle = meInk;
+      ctx.fillText(text, W - pad - w + 2 * U, footY);
     }
 
     // Stats (anchored above the footer, like margin-top: auto in the CSS)
@@ -422,12 +454,11 @@
     y = H - pad - footH - 6 * U - stats.length * rowH - (stats.length - 1) * gap - legendH;
 
     // Legend
-    ctx.fillStyle = white;
     setFont(700, 2.4);
     const legendY = y + 1.2 * U;
-    dot(pad + 1.2 * U, legendY, 1.2 * U, cream);
+    dot(pad + 1.2 * U, legendY, 1.2 * U, me);
     let x = pad + 2.4 * U + 1.5 * U;
-    ctx.fillStyle = white;
+    ctx.fillStyle = ink;
     ctx.fillText("Me", x, legendY);
     x += ctx.measureText("Me").width + 1.5 * U + 2 * U;
     ctx.strokeStyle = white;
@@ -440,6 +471,7 @@
 
     for (const st of stats) {
       // Label
+      ctx.fillStyle = ink;
       ctx.globalAlpha = 0.85;
       ctx.textBaseline = "top";
       setFont(700, 2.5, true);
@@ -490,10 +522,10 @@
       ctx.fill();
       const avgX = x0 + st.avg * (x1 - x0);
       dot(avgX, ty, 1.3 * U, white);
-      dot(avgX, ty, 0.75 * U, accent);
+      dot(avgX, ty, 0.75 * U, bg);
       const youX = x0 + st.you * (x1 - x0);
-      dot(youX, ty, 1.7 * U + 0.55 * U, accent);
-      dot(youX, ty, 1.7 * U, cream);
+      dot(youX, ty, 1.7 * U + 0.55 * U, bg);
+      dot(youX, ty, 1.7 * U, me);
 
       y += 3.4 * U + gap;
     }

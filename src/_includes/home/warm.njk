@@ -85,6 +85,7 @@
     <p class="muted">{{ home.themes.text }}</p>
   </div>
   <div class="theme-grid wm-theme-grid">
+    {%- set cardTitleOnly = true %}
     {%- for item in collections.themes %}
     {% include "components/theme-card.njk" %}
     {%- endfor %}

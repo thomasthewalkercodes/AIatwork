@@ -75,7 +75,8 @@ scripts: ["/assets/js/self-check.js"]
   {#- 3. Result card ---------------------------------------------------- -#}
   <section class="sc-result" data-screen="result" aria-labelledby="sc-result-title" hidden>
     <div class="sc-result__visual">
-      <div class="sc-deck">
+      {#- data-variant = card colour (coral | dark), switched below the card -#}
+      <div class="sc-deck" data-variant="coral">
         <span class="sc-deck__card sc-deck__card--back" aria-hidden="true"></span>
         <span class="sc-deck__card sc-deck__card--mid" aria-hidden="true"></span>
 
@@ -88,10 +89,11 @@ scripts: ["/assets/js/self-check.js"]
             <text x="200" y="297" text-anchor="middle">You</text>
           </svg>
 
-          <p class="sc-card__kicker">My AI at work · {{ site.report.published }}</p>
+          <p class="sc-card__study">{% include "components/logo-mark.njk" %}<span>{{ site.name }}</span></p>
+          <p class="sc-card__kicker">My self-check · {{ site.report.published }}</p>
 
           <div class="sc-card__who">
-            <p class="sc-card__label">My AI-at-work type</p>
+            <p class="sc-card__label">Fictional type · for illustration only</p>
             <p class="sc-card__persona" data-persona-name></p>
             <p class="sc-card__tagline" data-persona-text></p>
           </div>
@@ -102,7 +104,7 @@ scripts: ["/assets/js/self-check.js"]
           </div>
 
           <footer class="sc-card__foot">
-            <span class="sc-card__brand">{% include "components/logo-mark.njk" %}{{ domain }} · {{ site.organisation.name }}</span>
+            <span class="sc-card__brand">{{ domain }} · {{ site.organisation.name }}</span>
             {%- if selfcheck.demo %}
             <span class="sc-card__demo">Demo data</span>
             {%- endif %}
@@ -111,6 +113,11 @@ scripts: ["/assets/js/self-check.js"]
       </div>
 
       <div class="sc-card-actions" role="group" aria-label="Share your card">
+        <div class="sc-colours" role="radiogroup" aria-labelledby="sc-colours-label">
+          <span class="sc-colours__label" id="sc-colours-label">Card colour</span>
+          <label class="sc-colour"><input type="radio" name="card-colour" value="coral" checked><span class="sc-colour__swatch sc-colour__swatch--coral" aria-hidden="true"></span>Coral</label>
+          <label class="sc-colour"><input type="radio" name="card-colour" value="dark"><span class="sc-colour__swatch sc-colour__swatch--dark" aria-hidden="true"></span>Dark red</label>
+        </div>
         <div class="sc-share">
           <button class="button button--primary" type="button" data-action="share" hidden>Share card</button>
           <button class="button button--primary" type="button" data-action="download">Save image</button>
@@ -118,7 +125,7 @@ scripts: ["/assets/js/self-check.js"]
           <a class="button button--ghost" data-share="whatsapp" href="https://wa.me/?text={{ ('How do you compare? ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
         <p class="sc-small" data-share-status role="status"></p>
-        <p class="sc-small muted">The image is made on your device, sized for Instagram stories. Your answers are never sent anywhere. Only what you choose to share leaves your browser.</p>
+        <p class="sc-small muted">Your answers stay on your device.</p>
       </div>
     </div>
 
@@ -126,6 +133,7 @@ scripts: ["/assets/js/self-check.js"]
       <p class="kicker">Your AI-at-work type</p>
       <h2 id="sc-result-title" tabindex="-1" data-persona-name></h2>
       <p class="lead" data-persona-text></p>
+      <p class="sc-type-note"><strong>Fictional and illustrative.</strong> Your type is a playful summary of your answers, not a real-world classification.</p>
       {%- if selfcheck.demo %}
       <p class="sc-demo-note"><strong>Demo version.</strong> The comparison values are invented for testing. They are not results from the survey.</p>
       {%- endif %}

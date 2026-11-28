@@ -103,6 +103,7 @@
 .toc a { color: var(--c-text); text-decoration: none; }
 .toc a:hover { color: var(--c-accent); text-decoration: underline; }
 .theme-content h2:first-child { margin-top: 0; }
+.footnote { font-size: var(--fs-sm); color: var(--c-muted); }
 .theme-source { margin-top: 3rem !important; padding-top: 1rem; border-top: 1px solid var(--c-border); font-size: var(--fs-sm); color: var(--c-muted); }
 
 .theme-pager {
@@ -247,7 +248,7 @@
 .sc-button-light { background: var(--c-bg); color: var(--c-accent-strong); }
 .sc-button-light:hover { background: #fff; color: var(--c-accent-strong); }
 .sc-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.sc-facts li { padding: 0.3rem 0.85rem; border-radius: 99px; background: rgb(255 255 255 / 0.18); font-size: var(--fs-sm); font-weight: 700; }
+.sc-facts li { padding: 0.3rem 0.85rem; border-radius: 99px; background: var(--c-accent-strong); font-size: var(--fs-sm); font-weight: 700; }
 .sc-nojs { margin-top: 1.5rem; padding: 0.75rem 1rem; border-radius: var(--radius-m); background: rgb(0 0 0 / 0.2); }
 .sc-steps { list-style: none; display: grid; gap: 0.85rem; counter-reset: step; }
 .sc-steps li {
@@ -337,6 +338,22 @@
 @media (min-width: 56rem) { .sc-result { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 4rem; } }
 .sc-result__visual { padding: 1rem 1.5rem 2rem; }
 .sc-deck { position: relative; width: min(100%, 23rem); margin-inline: auto; container-type: inline-size; }
+/* Card colours. self-check.js reads these to draw the saved image, so plain colour values only. */
+.sc-deck {
+  --card-bg: var(--c-accent);
+  --card-ink: var(--c-on-accent);
+  --card-me: var(--c-bg);              /* "You" circle, my dot, demo label */
+  --card-me-ink: var(--c-accent-strong);
+  --card-logo: #f7c6bb;
+  --card-shadow: rgb(150 37 32 / 0.55);
+}
+.sc-deck[data-variant="dark"] {
+  --card-bg: #5a1f18;
+  --card-me: #f4a08f;
+  --card-me-ink: #5a1f18;
+  --card-logo: #f4a08f;
+  --card-shadow: rgb(42 14 10 / 0.5);
+}
 .sc-deck__card { position: absolute; inset: 0; border-radius: var(--radius-l); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s; }
 .sc-deck__card--back { background: color-mix(in srgb, var(--c-accent) 30%, var(--c-bg)); }
 .sc-deck__card--mid { background: var(--c-accent-tint); }
@@ -350,12 +367,12 @@
   padding: 2rem; padding: 9cqi;
   overflow: hidden;
   border-radius: var(--radius-l);
-  background: var(--c-accent); color: var(--c-on-accent);
-  box-shadow: 0 24px 48px -16px color-mix(in srgb, var(--c-accent-strong) 55%, transparent);
+  background: var(--card-bg); color: var(--card-ink);
+  box-shadow: 0 24px 48px -16px var(--card-shadow);
   font-size: 3.6cqi; line-height: 1.35;
   opacity: 0;
   transform: translateY(1.5rem) rotate(-3deg) scale(0.97);
-  transition: opacity 0.5s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 0.5s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s;
 }
 .sc-result.is-revealed .sc-card { opacity: 1; transform: rotate(1deg); }
 .sc-card p { margin: 0; }
@@ -364,14 +381,21 @@
 .sc-card__ring--4 { fill-opacity: 0.08; }
 .sc-card__ring--3 { fill-opacity: 0.12; }
 .sc-card__ring--2 { fill-opacity: 0.18; }
-.sc-card__ring--1 { fill: var(--c-bg); }
-.sc-card__rings text { font-family: var(--f-heading); font-size: 22px; font-weight: 800; fill: var(--c-accent); }
+.sc-card__ring--1 { fill: var(--card-me); }
+.sc-card__rings text { font-family: var(--f-heading); font-size: 22px; font-weight: 800; fill: var(--card-me-ink); }
 .sc-card__kicker,
-.sc-card__label,
 .sc-stat__label { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; }
-.sc-card__kicker { font-size: 3cqi; }
-.sc-card__who { margin-top: 30cqi; }
-.sc-card__label { font-size: 2.8cqi; opacity: 0.85; }
+.sc-card__study { display: flex; align-items: center; gap: 2cqi; font-family: var(--f-heading); font-size: 5cqi; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+.sc-card__kicker { margin-top: 1.6cqi !important; font-size: 2.6cqi; opacity: 0.85; }
+.sc-card__who { margin-top: 22cqi; }
+/* Dashed label: the type is made up, not a real classification */
+.sc-card__label {
+  width: fit-content;
+  padding: 0.8cqi 2.2cqi;
+  border: 0.5cqi dashed currentColor;
+  border-radius: 99px;
+  font-size: 2.9cqi; font-weight: 700; line-height: 1.4;
+}
 .sc-card__persona {
   margin-top: 1.5cqi !important;
   font-family: var(--f-heading); font-size: 9cqi; font-weight: 800;
@@ -382,7 +406,7 @@
 .sc-card__stats { margin-top: auto; padding-top: 6cqi; }
 .sc-card__legend { display: flex; align-items: center; gap: 1.5cqi; margin-bottom: 3cqi !important; font-size: 2.4cqi; font-weight: 700; }
 .sc-key { display: inline-block; flex: none; width: 2.4cqi; height: 2.4cqi; border-radius: 50%; }
-.sc-key--you { background: var(--c-bg); }
+.sc-key--you { background: var(--card-me); }
 .sc-key--avg { margin-left: 2cqi; border: 0.5cqi solid #fff; }
 .sc-card__list { list-style: none; display: grid; gap: 3.4cqi; }
 .sc-stat__label { font-size: 2.5cqi; opacity: 0.85; }
@@ -392,16 +416,15 @@
 .sc-track__end { opacity: 0.85; }
 .sc-track__line { position: relative; height: 0.6cqi; border-radius: 99px; background: rgb(255 255 255 / 0.35); }
 .sc-track__dot { position: absolute; top: 50%; left: 0; translate: -50% -50%; border-radius: 50%; transition: left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0s); }
-.sc-track__dot--avg { width: 2.6cqi; height: 2.6cqi; border: 0.55cqi solid #fff; background: var(--c-accent); }
-.sc-track__dot--you { width: 3.4cqi; height: 3.4cqi; background: var(--c-bg); box-shadow: 0 0 0 0.55cqi var(--c-accent); }
+.sc-track__dot--avg { width: 2.6cqi; height: 2.6cqi; border: 0.55cqi solid #fff; background: var(--card-bg); }
+.sc-track__dot--you { width: 3.4cqi; height: 3.4cqi; background: var(--card-me); box-shadow: 0 0 0 0.55cqi var(--card-bg); }
 .sc-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 2cqi; margin-top: 6cqi; font-size: 2.4cqi; font-weight: 700; }
-.sc-card__brand { display: inline-flex; align-items: center; gap: 1.6cqi; }
-.sc-card .brand__mark { width: 5cqi; fill: currentColor; }
-.sc-card .brand__mark-accent { fill: #f7c6bb; }
+.sc-card .brand__mark { flex: none; width: 6.5cqi; fill: currentColor; }
+.sc-card .brand__mark-accent { fill: var(--card-logo); }
 .sc-card__demo {
   flex: none;
   padding: 0.8cqi 2cqi; border-radius: 99px;
-  background: var(--c-bg); color: var(--c-accent-strong);
+  background: var(--card-me); color: var(--card-me-ink);
   font-size: 2.2cqi; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
 }
 
@@ -427,7 +450,35 @@
   background: var(--c-accent-tint);
   font-size: var(--fs-sm);
 }
+.sc-type-note {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border: 2px dashed color-mix(in srgb, var(--c-accent) 55%, var(--c-border));
+  border-radius: var(--radius-m);
+  font-size: var(--fs-sm);
+}
 .sc-card-actions { margin-top: 2.75rem; text-align: center; }
+/* Card colour switch */
+.sc-colours { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 0.6rem; margin-bottom: 1.25rem; }
+.sc-colours__label { margin-right: 0.25rem; font-size: var(--fs-sm); font-weight: 700; color: var(--c-muted); }
+.sc-colour {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 0.95rem 0.35rem 0.4rem;
+  border: 2px solid var(--c-border);
+  border-radius: 99px;
+  background: var(--c-surface);
+  font-size: var(--fs-sm); font-weight: 700;
+  cursor: pointer;
+}
+.sc-colour:hover { border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-border)); }
+.sc-colour:has(input:checked) { border-color: var(--c-text); }
+.sc-colour:has(input:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.sc-colour input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.sc-colour__swatch { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; color: #fff; font-size: 0.85rem; line-height: 1; }
+.sc-colour__swatch--coral { background: var(--c-accent); }
+.sc-colour__swatch--dark { background: #5a1f18; }
+.sc-colour:has(input:checked) .sc-colour__swatch::after { content: "✓"; }
 .sc-share { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 .sc-small { margin-top: 0.85rem; font-size: var(--fs-sm); }
 .sc-small:empty { display: none; }

@@ -2,23 +2,44 @@
 layout: layouts/page.njk
 title: Accessibility
 kicker: Legal
-lead: We want everyone to be able to use this website, regardless of ability or device.
+lead: We want everyone to be able to use this website. This page sets out what already works and what doesn't yet.
 description: Accessibility statement of the AI & People at Work website.
 ---
+{#-
+  Keep this page honest: only list what has actually been checked.
+  Update "Known limitations" and "Last checked" whenever the site changes.
+-#}
 
-<h2>What we do</h2>
+<h2>What works</h2>
 <ul>
-  <li>Text and buttons meet the WCAG 2.2 AA contrast requirements.</li>
-  <li>All pages can be used with a keyboard only. A "Skip to content" link appears with the first Tab press.</li>
-  <li>Clear page structure (headings, landmarks) so screen readers can navigate easily.</li>
-  <li>Animations are reduced if you have turned on "reduce motion" on your device.</li>
-  <li>Text can be enlarged up to 200 % without breaking the layout.</li>
+  <li><strong>Keyboard:</strong> every page, including the self-check, can be used with a keyboard alone. The first press of the Tab key shows a "Skip to content" link.</li>
+  <li><strong>Contrast:</strong> text and buttons meet the WCAG 2.2 AA contrast minimum.</li>
+  <li><strong>Structure:</strong> headings and page regions (landmarks) let screen readers move through a page quickly.</li>
+  <li><strong>Zoom:</strong> you can zoom in up to 400 %. The pages then switch to a single column, with no sideways scrolling.</li>
+  <li><strong>Motion:</strong> if "reduce motion" is turned on in your device settings, animations are switched off.</li>
+  <li><strong>Typeface:</strong> Atkinson Hyperlegible, designed to be easy to read for people with low vision.</li>
+  <li><strong>Self-check:</strong> the result card on the page is normal text, and each comparison also has a written description for screen readers.</li>
 </ul>
 
-{% todo "Accessibility features" %}
-- **Charts:** every chart gets a short text summary and a data table; never rely on colour alone (use patterns, labels, shapes); colour-blind-safe palettes.
-- **Colour-blind / high-contrast mode:** optional switch in the header that swaps the chart and accent colours. The choice is kept only for the current visit (no cookies).
-- **Images:** every image has a meaningful description (`alt` text); decorative images are hidden from screen readers.
-- **Testing:** check with a screen reader (NVDA / VoiceOver), keyboard only, and an automated checker (e.g. axe) before launch.
-- Contact address for reporting accessibility problems.
+<h2>Known limitations</h2>
+<ul>
+  <li>Charts and the interactive map are still being built. For now, you'll see a placeholder where they will appear.</li>
+  <li>The image you can save from the self-check is a picture, so it has no text alternative once you share it. If you post it, please add a short description.</li>
+  <li>The website is only available in English for now.</li>
+  <li>The website has not yet been tested with screen readers or reviewed by an independent expert.</li>
+</ul>
+
+<h2>How we checked</h2>
+<p>We checked every page with an automated tool (axe-core, WCAG 2.2 AA rules), used the whole site with a keyboard only, and tested it at 400 % zoom. Automated tools find only some of the possible problems, so we do not claim full conformance with WCAG 2.2 AA.</p>
+<p>Last checked: November 2026.</p>
+
+<h2>Found a problem?</h2>
+<p>Please tell us if something on this website doesn't work for you. Get in touch via our <a href="/contact/">contact page</a>.</p>
+
+{% todo "Accessibility – still to do" %}
+- **Before launch:** repeat the checks (axe, keyboard only, 400 % zoom), test with a screen reader (NVDA / VoiceOver), then update "Last checked" above.
+- **Charts and map:** every chart gets a short text summary and a data table, and never relies on colour alone (use labels, patterns, shapes). Then update "Known limitations".
+- **Images:** every image needs a meaningful description (`alt` text); decorative images stay hidden from screen readers.
+- **Contact:** an address for reporting accessibility problems (the contact page still shows placeholder addresses).
+- Optional: a colour-blind / high-contrast switch in the header (choice kept only for the current visit, no cookies).
 {% endtodo %}

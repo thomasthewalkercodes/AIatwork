@@ -19,7 +19,7 @@ theme: "warm"
 organisation:
   name: "University of Zurich"
   unit: "Chair of Work and Organizational Psychology"
-  url: "https://www.uzh.ch"        # TODO: replace with the Chair's own page
+  url: "https://www.psychologie.uzh.ch/de/bereiche/sob/wopsy.html"   # the Chair's page
   # Logo shown on the homepage ("A study by …"). TODO: put the official UZH logo
   # (SVG or PNG, from UZH Communications) into src/assets/img/ and enter its
   # file name, e.g. "uzh-logo.svg". While empty, the name is shown as text.
@@ -27,7 +27,7 @@ organisation:
 
 hub:
   name: "UZH.ai Hub"
-  url: "#"                          # TODO: add link
+  url: "https://www.ai.uzh.ch/en.html"
 
 contact:
   general: "TODO@uzh.ch"            # TODO: general contact address
