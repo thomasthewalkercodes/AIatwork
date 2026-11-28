@@ -84,11 +84,15 @@
     if (focus) question.querySelector(".sc-question__text").focus();
   };
 
-  startButton.addEventListener("click", () => {
+  const startQuiz = () => {
     step = 0;
     showScreen(form);
     renderStep();
-  });
+  };
+  startButton.addEventListener("click", startQuiz);
+
+  // Links like /self-check/#start (homepage, theme pages) go straight to question 1
+  if (window.location.hash === "#start") startQuiz();
 
   // "Next" (also Enter on a selected answer)
   form.addEventListener("submit", (event) => {

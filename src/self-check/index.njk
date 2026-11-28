@@ -2,7 +2,7 @@
 layout: layouts/page.njk
 title: How do you compare?
 kicker: Self-check
-lead: Four quick questions about how you work with AI – and a personal card that shows how you compare with employees across Switzerland.
+lead: A shortened version of our survey – 4 quick questions, about 1 minute. Then a personal card shows how you compare with employees across Switzerland.
 description: Take the self-check and see how your experience with AI at work compares with employees across Switzerland.
 wide: true
 scripts: ["/assets/js/self-check.js"]
@@ -109,6 +109,17 @@ scripts: ["/assets/js/self-check.js"]
           </footer>
         </article>
       </div>
+
+      <div class="sc-card-actions" role="group" aria-label="Share your card">
+        <div class="sc-share">
+          <button class="button button--primary" type="button" data-action="share" hidden>Share card</button>
+          <button class="button button--primary" type="button" data-action="download">Save image</button>
+          <a class="button button--ghost" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ shareUrl | urlencode }}" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="button button--ghost" data-share="whatsapp" href="https://wa.me/?text={{ ('How do you compare? ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+        <p class="sc-small" data-share-status role="status"></p>
+        <p class="sc-small muted">The image is made on your device, sized for Instagram stories. Your answers are never sent anywhere. Only what you choose to share leaves your browser.</p>
+      </div>
     </div>
 
     <div class="sc-result__side">
@@ -118,16 +129,6 @@ scripts: ["/assets/js/self-check.js"]
       {%- if selfcheck.demo %}
       <p class="sc-demo-note"><strong>Demo version.</strong> The comparison values are invented for testing. They are not results from the survey.</p>
       {%- endif %}
-
-      <h3>Share your card</h3>
-      <div class="sc-share">
-        <button class="button button--primary" type="button" data-action="share" hidden>Share card</button>
-        <button class="button button--primary" type="button" data-action="download">Save image</button>
-        <a class="button button--ghost" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ shareUrl | urlencode }}" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a class="button button--ghost" data-share="whatsapp" href="https://wa.me/?text={{ ('How do you compare? ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
-      </div>
-      <p class="sc-small" data-share-status role="status"></p>
-      <p class="sc-small muted">The image is made on your device, sized for Instagram stories. Your answers are never sent anywhere. Only what you choose to share leaves your browser.</p>
 
       <h3>Dig deeper</h3>
       <ul class="sc-links">

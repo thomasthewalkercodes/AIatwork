@@ -14,6 +14,13 @@
         <a class="button button--primary" href="{{ home.hero.primary.url }}">{{ home.hero.primary.label }}</a>
         <a class="button button--ghost" href="{{ home.hero.secondary.url }}">{{ home.hero.secondary.label }}</a>
       </div>
+      <p class="wm-trust">
+        <span>A study by</span>
+        <a href="{{ site.organisation.url }}">
+          {%- if site.organisation.logo %}<img class="wm-trust__logo" src="/assets/img/{{ site.organisation.logo }}" alt="{{ site.organisation.name }}" height="48">
+          {%- else %}<strong>{{ site.organisation.name }}</strong>{% endif -%}
+        </a>
+      </p>
     </div>
 
     {#- Decorative preview of the shareable result cards -#}
@@ -39,7 +46,7 @@
       <p class="wm-chip wm-chip--light">{{ home.selfcheck.kicker }}</p>
       <h2 id="sc-title">{{ home.selfcheck.title }}</h2>
       <p>{{ home.selfcheck.text }}</p>
-      <a class="button wm-button-light" href="/self-check/">{{ home.selfcheck.cta }}</a>
+      <a class="button wm-button-light" href="/self-check/#start">{{ home.selfcheck.cta }}</a>
     </div>
     <ol class="wm-steps">
       <li><span><strong>Answer</strong> a few quick questions</span></li>
@@ -63,7 +70,6 @@
   <div>
     <p class="kicker">{{ home.levels.kicker }}</p>
     <h2 id="levels-title">{{ home.levels.title }}</h2>
-    <p>{{ home.levels.text }}</p>
     <ul class="wm-levels__list">
       {%- for level in home.levels.items %}
       <li><a href="{{ level.url }}"><strong>{{ level.name }}</strong><span>{{ level.text }}</span></a></li>

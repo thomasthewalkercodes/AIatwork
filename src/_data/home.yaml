@@ -12,7 +12,7 @@ hero:
     themselves, between colleagues, in their organisation and in society.
   primary:
     label: "Take the self-check"
-    url: "/self-check/"
+    url: "/self-check/#start"     # #start = go straight to the first question
   secondary:
     label: "Explore the findings"
     url: "/findings/"
@@ -33,9 +33,9 @@ selfcheck:
   kicker: "Self-check"
   title: "How do you compare?"
   text: >-
-    Answer a few quick questions and get your personal mini-report: how your
-    experience with AI compares with employees across Switzerland. Ready to
-    share, nothing stored.
+    A shortened version of our survey: 4 quick questions, about 1 minute. See
+    how your experience with AI compares with employees across Switzerland.
+    Ready to share, nothing stored.
   cta: "Start the self-check"
   sampleQuestion: "How often do you use AI at work?"
 

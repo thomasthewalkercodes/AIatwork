@@ -20,6 +20,10 @@ organisation:
   name: "University of Zurich"
   unit: "Chair of Work and Organizational Psychology"
   url: "https://www.uzh.ch"        # TODO: replace with the Chair's own page
+  # Logo shown on the homepage ("A study by …"). TODO: put the official UZH logo
+  # (SVG or PNG, from UZH Communications) into src/assets/img/ and enter its
+  # file name, e.g. "uzh-logo.svg". While empty, the name is shown as text.
+  logo: ""
 
 hub:
   name: "UZH.ai Hub"
