@@ -3,8 +3,11 @@
     <div class="site-footer__grid">
       <div class="site-footer__about">
         <a class="brand brand--footer" href="/">
-          {% include "components/logo-mark.njk" %}
-          <span class="brand__name">AI &amp; People <span class="brand__name-sub">at Work</span></span>
+          {% include "components/logo-mark-white.njk" %}
+          <span class="brand__text">
+            <span class="brand__name">AI &amp; People <span class="brand__name-sub">at Work</span></span>
+            <span class="brand__tagline">Powered by <span class="brand__hub">{{ site.hub.name }}</span></span>
+          </span>
         </a>
         <p>{{ site.tagline }}.</p>
         <p>A project of the <a href="{{ site.organisation.url }}">{{ site.organisation.unit }}, {{ site.organisation.name }}</a>, powered by <a href="{{ site.hub.url }}">{{ site.hub.name }}</a>.</p>

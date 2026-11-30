@@ -31,7 +31,9 @@
   <meta property="og:description" content="{{ description or site.description }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  {#- Official logo icon (src/assets/img/logo/). The PNG is for iPhones/Safari. -#}
+  <link rel="icon" href="/assets/img/logo/ai-people-at-work-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/logo/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">

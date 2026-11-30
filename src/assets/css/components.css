@@ -344,14 +344,12 @@
   --card-ink: var(--c-on-accent);
   --card-me: var(--c-bg);              /* "You" circle, my dot, demo label */
   --card-me-ink: var(--c-accent-strong);
-  --card-logo: #f7c6bb;
   --card-shadow: rgb(150 37 32 / 0.55);
 }
 .sc-deck[data-variant="dark"] {
   --card-bg: #5a1f18;
   --card-me: #f4a08f;
   --card-me-ink: #5a1f18;
-  --card-logo: #f4a08f;
   --card-shadow: rgb(42 14 10 / 0.5);
 }
 .sc-deck__card { position: absolute; inset: 0; border-radius: var(--radius-l); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s; }
@@ -385,9 +383,11 @@
 .sc-card__rings text { font-family: var(--f-heading); font-size: 22px; font-weight: 800; fill: var(--card-me-ink); }
 .sc-card__kicker,
 .sc-stat__label { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; }
-.sc-card__study { display: flex; align-items: center; gap: 2cqi; font-family: var(--f-heading); font-size: 5cqi; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
-.sc-card__kicker { margin-top: 1.6cqi !important; font-size: 2.6cqi; opacity: 0.85; }
-.sc-card__who { margin-top: 22cqi; }
+/* Official white logo. The negative margins remove the file's built-in empty margin
+   (4.1 % left, 9.9 % top), so the logo lines up with the text. self-check.js uses the same numbers. */
+.sc-card__logo { width: 58cqi; max-width: none; height: auto; margin: -2.32cqi 0 0 -2.4cqi; }
+.sc-card__kicker { font-size: 2.6cqi; opacity: 0.85; }
+.sc-card__who { margin-top: 8cqi; }
 /* Dashed label: the type is made up, not a real classification */
 .sc-card__label {
   width: fit-content;
@@ -419,8 +419,6 @@
 .sc-track__dot--avg { width: 2.6cqi; height: 2.6cqi; border: 0.55cqi solid #fff; background: var(--card-bg); }
 .sc-track__dot--you { width: 3.4cqi; height: 3.4cqi; background: var(--card-me); box-shadow: 0 0 0 0.55cqi var(--card-bg); }
 .sc-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 2cqi; margin-top: 6cqi; font-size: 2.4cqi; font-weight: 700; }
-.sc-card .brand__mark { flex: none; width: 6.5cqi; fill: currentColor; }
-.sc-card .brand__mark-accent { fill: var(--card-logo); }
 .sc-card__demo {
   flex: none;
   padding: 0.8cqi 2cqi; border-radius: 99px;

@@ -100,6 +100,19 @@ src/
 
 The other two options (A · Editorial, B · Swiss grid) can still be previewed at `/design-options/`. Optional clean-up once nobody needs them: delete `src/design-options/`, `editorial` and `swiss` in `src/_includes/home/` and `src/assets/css/themes/`, `src/_includes/partials/design-switcher.njk`, and the "Design preview tools" block at the end of `components.css`.
 
+### Logo
+
+The official logo files are in `src/assets/img/logo/` (unchanged copies from the logo package):
+
+| Where | What is used |
+|---|---|
+| Browser tab icon | `ai-people-at-work-icon.svg` (+ `apple-touch-icon.png`, the same icon on white for iPhones) |
+| Header | the logo mark in full colour + the name as text: `src/_includes/components/logo-mark.njk` |
+| Footer | the logo mark in white + the name as text: `src/_includes/components/logo-mark-white.njk` |
+| Self-check card and saved image | `ai-people-at-work-horizontal-white-transparent.svg` |
+
+The two marks are the bars, circles and sparkles from the official files, without the wordmark, because the "Powered by UZH.ai Hub" line would be too small to read at header size. If the logo changes, replace the files in `src/assets/img/logo/` and the shapes in the two `logo-mark` files.
+
 ---
 
 ## Self-check

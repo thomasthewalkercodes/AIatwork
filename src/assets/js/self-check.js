@@ -330,7 +330,6 @@
     const ink = token("--card-ink", "#ffffff");
     const me = token("--card-me", "#fff7f0");
     const meInk = token("--card-me-ink", "#962520");
-    const logoAccent = token("--card-logo", "#f7c6bb");
     const white = "#ffffff";
 
     if (document.fonts) {
@@ -376,29 +375,30 @@
     ctx.fillText("You", rx + 200 * s, ry + 297 * s);
     ctx.textAlign = "left";
 
-    // Study name with the logo (logo: 40 × 32 units → 6.5 U wide)
-    const studyMid = pad + (5 * 1.1 * U) / 2;
-    const ls = (6.5 * U) / 40;
-    [[0, 18, 14], [8.5, 12, 20], [17, 15, 17], [25.5, 6, 26], [34, 10, 22]].forEach(([x, top, h], i) => {
-      ctx.fillStyle = i === 3 ? logoAccent : ink;
-      roundRect(ctx, pad + x * ls, studyMid - 16 * ls + top * ls, 6 * ls, h * ls, 3 * ls);
-      ctx.fill();
-    });
-    ctx.fillStyle = ink;
-    ctx.textBaseline = "middle";
-    setFont(800, 5);
-    ctx.fillText(card.querySelector(".sc-card__study").textContent.trim(), pad + 8.5 * U, studyMid);
+    // Official white logo (same file and position as on the card: 58 U wide,
+    // shifted by the file's built-in margin of 4.1 % left and 9.9 % top)
+    const logo = card.querySelector(".sc-card__logo");
+    const logoW = 58 * U;
+    const logoH = (logoW * 293) / 726;
+    const logoY = pad - 0.099 * logoH;
+    try {
+      await logo.decode();
+      ctx.drawImage(logo, pad - 0.0413 * logoW, logoY, logoW, logoH);
+    } catch {
+      // logo couldn't be loaded: the card still works without it
+    }
 
     // Kicker
+    ctx.fillStyle = ink;
     ctx.textBaseline = "top";
     ctx.globalAlpha = 0.85;
     setFont(700, 2.6, true);
-    let y = pad + 5 * 1.1 * U + 1.6 * U;
+    let y = logoY + logoH;
     ctx.fillText(card.querySelector(".sc-card__kicker").textContent.toUpperCase(), pad, y);
     ctx.globalAlpha = 1;
 
     // Dashed label "Fictional type …"
-    y += 2.6 * 1.4 * U + 22 * U;
+    y += 2.6 * 1.4 * U + 8 * U;
     setFont(700, 2.9);
     const label = card.querySelector(".sc-card__label").textContent.trim();
     const labelW = ctx.measureText(label).width + 5.4 * U;  // padding 2 × 2.2 + border 2 × 0.5

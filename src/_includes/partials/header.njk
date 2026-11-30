@@ -2,7 +2,10 @@
   <div class="container site-header__inner">
     <a class="brand" href="/">
       {% include "components/logo-mark.njk" %}
-      <span class="brand__name">AI &amp; People <span class="brand__name-sub">at Work</span></span>
+      <span class="brand__text">
+        <span class="brand__name">AI &amp; People <span class="brand__name-sub">at Work</span></span>
+        <span class="brand__tagline">Powered by <span class="brand__hub">{{ site.hub.name }}</span></span>
+      </span>
     </a>
 
     {#- The menu button is shown on small screens by main.js. Without JavaScript the

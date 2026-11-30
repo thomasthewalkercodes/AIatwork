@@ -46,7 +46,6 @@
 .theme-warm .site-footer { border-radius: var(--radius-l) var(--radius-l) 0 0; }
 .theme-warm .site-footer .brand,
 .theme-warm .site-footer .brand:hover { color: var(--c-footer-text); }
-.theme-warm .site-footer .brand__mark-accent { fill: #ff9a8a; }
 .theme-warm .site-footer :focus-visible { outline-color: #fff; }
 .theme-warm .theme-card { border: 0; border-radius: var(--radius-l); box-shadow: var(--shadow); padding: 1.75rem; }
 .theme-warm .theme-card:hover { transform: translateY(-3px); }
