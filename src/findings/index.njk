@@ -19,6 +19,7 @@ description: Key findings of the AI & People at Work study, theme by theme.
 <section aria-labelledby="themes-heading" class="section">
   <h2 id="themes-heading">All themes</h2>
   <div class="theme-grid">
+    {%- set cardTitleOnly = true %}
     {%- for item in collections.themes %}{% if item.data.status != "upcoming" %}
     {% include "components/theme-card.njk" %}
     {%- endif %}{% endfor %}
