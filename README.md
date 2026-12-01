@@ -48,7 +48,7 @@ src/
 ├── about/                  /about/    (mission, story, team, partners)
 ├── contact/                /contact/  (media, form, social, feedback)
 ├── newsletter/             /newsletter/
-├── privacy/ imprint/ accessibility/   legal pages
+├── privacy/ imprint/       legal pages
 ├── 404.njk                 "page not found"
 ├── index.njk               homepage (shows the design set in site.yaml)
 │
@@ -111,11 +111,11 @@ The official logo files are in `src/assets/img/logo/` (unchanged copies from the
 | Browser tab icon | `ai-people-at-work-icon.svg` (+ `apple-touch-icon.png`, the same icon on white for iPhones) |
 | Header | the logo mark in full colour + the name as text: `src/_includes/components/logo-mark.njk` |
 | Footer | the logo mark in white + the name as text: `src/_includes/components/logo-mark-white.njk` |
-| Self-check card and saved image | `ai-people-at-work-horizontal-white-transparent.svg` |
-| Homepage ("A study by …") | UZH logo, black: `uzh-logo.svg` |
-| Footer | UZH logo, white: `uzh-logo-white.svg`, and the UZH.ai Hub logo `uzh-ai-hub-logo.png` (shown in white by the CSS) |
+| Self-check card and saved image | top: `ai-people-at-work-horizontal-white-no-tagline.svg` (the official white logo with the "Powered by" line removed); bottom: UZH and UZH.ai Hub logos in white |
+| Homepage ("A study by …") | UZH logo, black: `uzh-logo.svg`, and UZH.ai Hub logo, black: `uzh-ai-hub-logo-black.png` |
+| Footer | UZH logo, white: `uzh-logo-white.svg`, and the UZH.ai Hub logo, white: `uzh-ai-hub-logo-white.png` |
 
-The UZH and UZH.ai Hub logo files are set in `src/_data/site.yaml` (`organisation.logo`, `organisation.logoWhite`, `hub.logo`). The UZH.ai Hub logo is only a small PNG with a white background; an SVG from the Hub would be sharper.
+The UZH and UZH.ai Hub logo files are set in `src/_data/site.yaml` (`organisation.logo`, `organisation.logoWhite`, `hub.logo`). The UZH.ai Hub sent only a small PNG with a white background (`uzh-ai-hub-logo.png`); the black and white versions are made from it (cropped, transparent background). An SVG from the Hub would be sharper.
 
 The two marks are the bars, circles and sparkles from the official files, without the wordmark, because the "Powered by UZH.ai Hub" line would be too small to read at header size. If the logo changes, replace the files in `src/assets/img/logo/` and the shapes in the two `logo-mark` files.
 
@@ -125,14 +125,14 @@ The two marks are the bars, circles and sparkles from the official files, withou
 
 `/self-check/` asks 4 questions, one at a time (AI users get all 4, non-users skip the AI-users-only question), then shows a personal **result card** in the style of a year-in-review "wrapped" story:
 
-- an "AI-at-work type" (e.g. *The Explorer*), based on how often people use AI and whether they see more benefits or risks. It is labelled on the card and the page as fictional and illustrative, not a real classification;
+- an "AI-at-work type" (e.g. *The Explorer*), based on how often people use AI and whether they see more benefits or risks. The card labels it "Fictional type · for illustration only";
 - one line per question ("More open than XX % of AI users") with a small track: ● me vs. ○ the average;
 - two card colours (Coral, Dark red), switched under the card. The colours are CSS variables on `.sc-deck` in `components.css`; the saved image reads them from there;
 - **Save image** creates a 1080 × 1920 PNG (Instagram story size) on the visitor's device; **Share card** opens the phone's share menu; LinkedIn and WhatsApp links.
 
 Everything runs in the browser: answers are never sent or stored.
 
-**Demo data:** the comparison values in `selfcheck.yaml` are invented round numbers, clearly marked there. While `demo: true`, the card and the result page say "Demo data". Replace them with the weighted survey results before launch, then set `demo: false`.
+**Demo data:** the comparison values in `selfcheck.yaml` are invented round numbers, clearly marked there. The card and the result page no longer say "Demo data" (the card shows the website address instead), so shared cards don't show that the values are invented. Replace them with the weighted survey results before launch, then set `demo: false`.
 
 ---
 

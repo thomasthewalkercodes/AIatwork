@@ -32,11 +32,20 @@ organisation:
 hub:
   name: "UZH.ai Hub"
   url: "https://www.ai.uzh.ch/en.html"
-  # Footer. Black lettering on a white background (PNG); the CSS turns it white
-  # for the dark footer. TODO: ask the Hub for an SVG (sharper, no background).
-  logo: "logo/uzh-ai-hub-logo.png"
+  # Made from the PNG the Hub sent (logo/uzh-ai-hub-logo.png): cropped to the
+  # lettering, transparent background. Black: homepage. White: footer and
+  # self-check card. TODO: ask the Hub for an SVG (sharper).
+  logo: "logo/uzh-ai-hub-logo-black.png"
+  logoWhite: "logo/uzh-ai-hub-logo-white.png"
+
+# Study platform ("Probandenserver") of the UZH Department of Psychology.
+# Linked on the About page and after the self-check result.
+studyPlatform:
+  url: "https://www.psychologie.uzh.ch/de/bereiche/forschungsinfrastruktur/studienplattform.html"
 
 contact:
+  # The chair's contact page – the Contact page sends people there
+  page: "https://www.psychology.uzh.ch/en/areas/sob/wopsy/contact.html"
   general: "TODO@uzh.ch"            # TODO: general contact address
   media: "TODO@uzh.ch"              # TODO: media contact address
   mediaPerson: "TODO: name, role"   # TODO: who answers media requests

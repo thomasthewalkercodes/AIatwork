@@ -20,6 +20,9 @@
           {%- if site.organisation.logo %}<img class="wm-trust__logo" src="/assets/img/{{ site.organisation.logo }}" alt="{{ site.organisation.name }}" width="143" height="49">
           {%- else %}<strong>{{ site.organisation.name }}</strong>{% endif -%}
         </a>
+        {%- if site.hub.logo %}
+        <a href="{{ site.hub.url }}"><img class="wm-trust__logo wm-trust__logo--hub" src="/assets/img/{{ site.hub.logo }}" alt="{{ site.hub.name }}" width="207" height="153"></a>
+        {%- endif %}
       </p>
     </div>
 

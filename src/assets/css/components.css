@@ -104,6 +104,11 @@
 .toc a:hover { color: var(--c-accent); text-decoration: underline; }
 .theme-content h2:first-child { margin-top: 0; }
 .footnote { font-size: var(--fs-sm); color: var(--c-muted); }
+.take-part__poster { width: 100%; height: auto; border-radius: var(--radius-l); box-shadow: var(--shadow); }
+.partner-logo { height: 3.5rem; width: auto; }
+/* Space between paragraphs, lists, buttons and images inside a longer section */
+.flow > * + * { margin-top: 1rem; }
+.flow > h3 + * { margin-top: 0.35rem; }
 .theme-source { margin-top: 3rem !important; padding-top: 1rem; border-top: 1px solid var(--c-border); font-size: var(--fs-sm); color: var(--c-muted); }
 
 .theme-pager {
@@ -418,12 +423,16 @@
 .sc-track__dot { position: absolute; top: 50%; left: 0; translate: -50% -50%; border-radius: 50%; transition: left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0s); }
 .sc-track__dot--avg { width: 2.6cqi; height: 2.6cqi; border: 0.55cqi solid #fff; background: var(--card-bg); }
 .sc-track__dot--you { width: 3.4cqi; height: 3.4cqi; background: var(--card-me); box-shadow: 0 0 0 0.55cqi var(--card-bg); }
-.sc-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 2cqi; margin-top: 6cqi; font-size: 2.4cqi; font-weight: 700; }
-.sc-card__demo {
+/* Footer: UZH and UZH.ai Hub logos left, website right (self-check.js draws the same) */
+.sc-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 2cqi; margin-top: 6cqi; }
+.sc-card__partners { display: flex; align-items: center; gap: 3.5cqi; }
+.sc-card__uzh { height: 5.6cqi; width: auto; max-width: none; }
+.sc-card__hub { height: 5cqi; width: auto; max-width: none; }
+.sc-card__site {
   flex: none;
-  padding: 0.8cqi 2cqi; border-radius: 99px;
+  padding: 1cqi 2.6cqi; border-radius: 99px;
   background: var(--card-me); color: var(--card-me-ink);
-  font-size: 2.2cqi; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  font-size: 3cqi; font-weight: 800; line-height: 1.2;
 }
 
 /* Rows fade in one after another */
@@ -438,23 +447,18 @@
 }
 
 /* Side panel */
-.sc .sc-result__side h2 { font-size: var(--fs-2xl); margin: 0 0 0.75rem; }
 .sc-result__side h2:focus { outline: none; }
-.sc .sc-result__side h3 { font-size: var(--fs-lg); margin: 2.25rem 0 0.85rem; }
-.sc-demo-note {
-  margin-top: 1.25rem;
-  padding: 0.85rem 1.1rem;
-  border-radius: var(--radius-m);
+.sc .sc-result__side h3 { font-size: var(--fs-lg); margin: 0 0 0.85rem; }
+/* Invitation to the UZH study platform, below the result */
+.sc-takepart {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: var(--radius-l);
   background: var(--c-accent-tint);
-  font-size: var(--fs-sm);
 }
-.sc-type-note {
-  margin-top: 1.25rem;
-  padding: 0.85rem 1.1rem;
-  border: 2px dashed color-mix(in srgb, var(--c-accent) 55%, var(--c-border));
-  border-radius: var(--radius-m);
-  font-size: var(--fs-sm);
-}
+.sc-takepart > div { flex: 1 1 26rem; max-width: 44rem; }
+.sc .sc-takepart h2 { font-size: var(--fs-xl); margin: 0 0 0.5rem; }
 .sc-card-actions { margin-top: 2.75rem; text-align: center; }
 /* Card colour switch */
 .sc-colours { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 0.6rem; margin-bottom: 1.25rem; }

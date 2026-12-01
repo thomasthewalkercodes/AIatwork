@@ -1,16 +1,16 @@
 ---
 layout: layouts/page.njk
 title: About the study
-kicker: About us
-lead: AI & People at Work is an annual survey on how artificial intelligence is changing the working lives of employees in Switzerland.
 description: Mission, story and team behind the AI & People at Work study at the University of Zurich.
 ---
+{#- Opening text from the report. XXXX = placeholder until the report is published. -#}
+<p>AI &amp; People at Work is an annual survey examining how artificial intelligence (AI) is transforming the working lives of employees in Switzerland. By AI we mean generative AI tools that people deliberately use for a work task, such as ChatGPT, Claude or Microsoft Copilot.</p>
+<p>The study is led by the <a href="{{ site.organisation.url }}">{{ site.organisation.unit }}</a> at the {{ site.organisation.name }} in cooperation with UZH collaborators from other departments and the <a href="{{ site.hub.url }}">{{ site.hub.name }}</a>. The first wave was carried out in October 2026 among XXXX employed people in the German-, French- and Italian-speaking parts of Switzerland. The sample was drawn by quotas for age, gender and language region, and all results are weighted to the Swiss workforce by occupation, education, age and gender.</p>
+<p>Beyond who uses AI and how, the study looks at what AI means for people on four levels: for themselves, for their interactions with colleagues, for how they perceive their organisation, and for society.</p>
 
-<section class="section" aria-labelledby="mission-heading">
-  <h2 id="mission-heading">Our mission</h2>
-  {% todo "Text" %}
-2–3 sentences: why this study exists and what we want to achieve (e.g. give employees a voice in the debate about AI at work; provide reliable data for organisations, policy makers and the public).
-  {% endtodo %}
+<section class="section flow" aria-labelledby="mission-heading">
+  <h2 id="mission-heading">Looking ahead</h2>
+  <p>Future waves will show how these experiences develop over time: whether AI use keeps spreading or levels off, whether teams and organisations develop shared rules for it, and whether today's worries about skills ease or grow as AI becomes more firmly established in Swiss workplaces.</p>
 </section>
 
 <section class="section" aria-labelledby="story-heading">
@@ -36,14 +36,16 @@ How the project started, who is involved, and what's planned for the coming wave
     </li>
     {%- endfor %}
   </ul>
-  {% todo "Team" %}
-Add photos (square, at least 320 × 320 px) to `src/assets/img/team/` and fill in names, roles and photo descriptions in `src/_data/team.yaml`.
-  {% endtodo %}
 </section>
 
-<section class="section" aria-labelledby="partners-heading">
+<section class="section flow" aria-labelledby="partners-heading">
   <h2 id="partners-heading">Partners</h2>
-  {% todo "Partners" %}
-Project partners and funders with logos and links (still to be confirmed).
-  {% endtodo %}
+  <p><a href="{{ site.hub.url }}"><img class="partner-logo" src="/assets/img/{{ site.hub.logo }}" alt="{{ site.hub.name }}" width="207" height="153"></a></p>
+</section>
+
+<section class="section flow" id="take-part" aria-labelledby="take-part-heading">
+  <h2 id="take-part-heading">Take part in research</h2>
+  <p>Would you like to take part in studies yourself? The Department of Psychology at the University of Zurich runs a study platform. Once you sign up, you receive invitations to new experiments and surveys, with details on rewards, location and format. You decide whether to take part.</p>
+  <p><a class="button button--primary" href="{{ site.studyPlatform.url }}">Sign up on the study platform</a></p>
+  <img class="take-part__poster" src="/assets/img/participants-needed-uzh.webp" width="1920" height="1080" loading="lazy" alt="Poster of the University of Zurich: Participants needed. Take part in interactive experiments and surveys, earn money and rewards. Receive invitations to new studies with details on rewards, location and format – you decide if you want to participate. Sign up at studien.psych.uzh.ch.">
 </section>

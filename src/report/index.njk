@@ -1,7 +1,6 @@
 ---
 layout: layouts/page.njk
 title: The report
-kicker: Report 2026 · 1st wave
 description: Download the AI & People at Work report 2026.
 ---
 
@@ -22,11 +21,6 @@ description: Download the AI & People at Work report 2026.
   </div>
 </div>
 
-{% todo "Report download" %}
-- Put the PDF into `src/assets/downloads/` and set `report.available: true` in `src/_data/site.yaml`.
-- Optional: an accessible version (tagged PDF), and a short summary in German and French.
-{% endtodo %}
-
 <section class="section" aria-labelledby="contents-heading">
   <h2 id="contents-heading">What's inside</h2>
   <ol class="contents-list">
@@ -36,13 +30,34 @@ description: Download the AI & People at Work report 2026.
   </ol>
 </section>
 
-<section class="section" aria-labelledby="method-heading">
+<section class="section flow" aria-labelledby="method-heading">
   <h2 id="method-heading">How the study works</h2>
-  <p>An online survey of employed people in the German-, French- and Italian-speaking parts of Switzerland. Results are weighted to represent the Swiss workforce. The survey is repeated every year.</p>
-  {% todo "Method in plain language" %}
-- Short, friendly explanation of sample, weighting and "what an association means" (no causal claims).
-- Small FAQ: Who was asked? What counts as "AI"? Why do other surveys show different numbers?
-  {% endtodo %}
+  {#- XX / XXXX = placeholders until the report is published -#}
+
+  <h3>Who took part</h3>
+  <p>We ran the survey online in October 2026, with a panel provided by intervista. Participants were selected by language region, age and gender. After quality checks, XXXX employed people in German-, French- and Italian-speaking Switzerland remained. Questions about experiences with AI were answered by those who use AI at work; questions about society by everyone.</p>
+
+  <h3>Careful answers only</h3>
+  <p>We removed people who did not answer carefully: those who rushed through the questionnaire faster than anyone reading the questions could, those who gave the same answer to almost every question, and those who failed a question that checks attention.</p>
+
+  <h3>Representing the Swiss workforce</h3>
+  <p>Like most online panels, ours had more people with a university degree and fewer people in physical or manual jobs than the Swiss workforce. Since these groups use AI less, the results would otherwise overstate AI use. We therefore weighted the data to the Swiss Labour Force Survey 2025 by occupation, education, age and gender. Panel members are probably more digital than average, so the shares of AI use are best read as an upper limit.</p>
+
+  <h3>How we analysed the data</h3>
+  <p>We used weighted regression models and simple statistics. We compare groups twice: among all employees, and among employees in comparable jobs (same occupation, sector and position). We only report differences that are statistically significant. If a difference disappears in comparable jobs, we say that it mainly reflects the different jobs people do.</p>
+
+  <h3>Small groups</h3>
+  <p>Only XX participants work in Italian-speaking Switzerland, so their results are only described, not tested. Romansh-speaking participants are counted with German-speaking Switzerland, and people who described their gender as diverse or other are not part of the comparisons by gender, because both groups were too small. Results for groups of 50 people or fewer are marked as indicative only.</p>
+
+  <h3>Reading the results</h3>
+  <ul>
+    <li>The survey describes one point in time. Results show associations, not cause and effect.</li>
+    <li>Most questions ask about people's own perceptions, for example how they see their organisation's AI policy, not how it is formally set up.</li>
+    <li>Percentages are weighted to the Swiss workforce. "Agree" combines "rather agree", "agree" and "strongly agree" on a six-point scale.</li>
+    <li>Type of work is based on how people describe their job: mostly office or knowledge work, a mix, or mostly physical or manual work.</li>
+    <li>This website shows a selection of the results. The full report has all figures and the details of the method.</li>
+  </ul>
+  <p>The survey is repeated every year, so changes can be followed from 2027 on.</p>
 </section>
 
 <section class="section" aria-labelledby="cite-heading">

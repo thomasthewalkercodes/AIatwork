@@ -86,7 +86,7 @@ scripts: ["/assets/js/self-check.js"]
             <text x="200" y="297" text-anchor="middle">You</text>
           </svg>
 
-          <img class="sc-card__logo" src="/assets/img/logo/ai-people-at-work-horizontal-white-transparent.svg" width="726" height="293" alt="{{ site.name }}, powered by {{ site.hub.name }}">
+          <img class="sc-card__logo" src="/assets/img/logo/ai-people-at-work-horizontal-white-no-tagline.svg" width="726" height="293" alt="{{ site.name }}">
           <p class="sc-card__kicker">My self-check · {{ site.report.published }}</p>
 
           <div class="sc-card__who">
@@ -101,10 +101,11 @@ scripts: ["/assets/js/self-check.js"]
           </div>
 
           <footer class="sc-card__foot">
-            <span class="sc-card__brand">{{ domain }} · {{ site.organisation.name }}</span>
-            {%- if selfcheck.demo %}
-            <span class="sc-card__demo">Demo data</span>
-            {%- endif %}
+            <span class="sc-card__partners">
+              <img class="sc-card__uzh" src="/assets/img/{{ site.organisation.logoWhite }}" width="121" height="41" alt="{{ site.organisation.name }}">
+              <img class="sc-card__hub" src="/assets/img/{{ site.hub.logoWhite }}" width="207" height="153" alt="{{ site.hub.name }}">
+            </span>
+            <span class="sc-card__site">{{ domain }}</span>
           </footer>
         </article>
       </div>
@@ -122,18 +123,13 @@ scripts: ["/assets/js/self-check.js"]
           <a class="button button--ghost" data-share="whatsapp" href="https://wa.me/?text={{ ('How do you compare? ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
         <p class="sc-small" data-share-status role="status"></p>
-        <p class="sc-small muted">Your answers stay on your device.</p>
+        <p class="sc-small muted">We don't store any data.</p>
       </div>
     </div>
 
     <div class="sc-result__side">
-      <p class="kicker">Your AI-at-work type</p>
-      <h2 id="sc-result-title" tabindex="-1" data-persona-name></h2>
-      <p class="lead" data-persona-text></p>
-      <p class="sc-type-note"><strong>Fictional and illustrative.</strong> Your type is a playful summary of your answers, not a real-world classification.</p>
-      {%- if selfcheck.demo %}
-      <p class="sc-demo-note"><strong>Demo version.</strong> The comparison values are invented for testing. They are not results from the survey.</p>
-      {%- endif %}
+      {#- Heading for screen readers only; the card shows the type visually -#}
+      <h2 id="sc-result-title" class="visually-hidden" tabindex="-1">Your AI-at-work type: <span data-persona-name></span></h2>
 
       <h3>Dig deeper</h3>
       <ul class="sc-links">
@@ -142,11 +138,17 @@ scripts: ["/assets/js/self-check.js"]
         {%- endif %}{% endfor %}
       </ul>
 
-      {%- if not selfcheck.demo %}
-      <p class="sc-small muted">Comparison values are weighted survey results, not a scientific assessment of you.</p>
-      {%- endif %}
       <p class="sc-restart"><button class="button button--ghost" type="button" data-action="restart">Start again</button></p>
     </div>
+
+    {#- Invitation to the UZH psychology study platform (link: site.yaml → studyPlatform) -#}
+    <aside class="sc-takepart" aria-labelledby="sc-takepart-title">
+      <div>
+        <h2 id="sc-takepart-title">Enjoy taking part in research?</h2>
+        <p>Sign up on the study platform of the UZH Department of Psychology and get invitations to new experiments and surveys, some with money or other rewards. You decide whether to take part.</p>
+      </div>
+      <a class="button button--primary" href="{{ site.studyPlatform.url }}">Go to the study platform</a>
+    </aside>
   </section>
 </div>
 

@@ -11,10 +11,10 @@
         </a>
         <p>{{ site.tagline }}.</p>
         <p>A project of the <a href="{{ site.organisation.url }}">{{ site.organisation.unit }}, {{ site.organisation.name }}</a>, powered by <a href="{{ site.hub.url }}">{{ site.hub.name }}</a>.</p>
-        {%- if site.organisation.logoWhite or site.hub.logo %}
+        {%- if site.organisation.logoWhite or site.hub.logoWhite %}
         <p class="site-footer__logos">
           {%- if site.organisation.logoWhite %}<a href="{{ site.organisation.url }}"><img src="/assets/img/{{ site.organisation.logoWhite }}" alt="{{ site.organisation.name }}" width="121" height="41"></a>{% endif %}
-          {%- if site.hub.logo %}<a href="{{ site.hub.url }}"><img class="site-footer__hub-logo" src="/assets/img/{{ site.hub.logo }}" alt="{{ site.hub.name }}" width="222" height="222"></a>{% endif %}
+          {%- if site.hub.logoWhite %}<a href="{{ site.hub.url }}"><img class="site-footer__hub-logo" src="/assets/img/{{ site.hub.logoWhite }}" alt="{{ site.hub.name }}" width="207" height="153"></a>{% endif %}
         </p>
         {%- endif %}
       </div>

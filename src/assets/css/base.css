@@ -240,9 +240,7 @@ code {
 .site-footer__logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.5rem !important; }
 .site-footer__logos a { display: block; }
 .site-footer__logos img { height: 2.6rem; width: auto; }
-/* The UZH.ai Hub logo is black on white: inverted it becomes white on black,
-   and "screen" lets the black disappear into the footer colour. */
-.site-footer__logos .site-footer__hub-logo { height: 3.4rem; filter: invert(1); mix-blend-mode: screen; }
+.site-footer__logos .site-footer__hub-logo { height: 2.3rem; }
 .site-footer__heading {
   font-family: var(--f-body);
   font-size: var(--fs-sm);

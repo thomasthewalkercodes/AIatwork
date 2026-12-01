@@ -1,14 +1,15 @@
 ---
 layout: layouts/page.njk
 title: Findings
-kicker: Report 2026 · 1st wave
 description: Key findings of the AI & People at Work study, theme by theme.
+wide: true
 ---
 {#-
   The four levels: rings graphic + list (moved here from the homepage).
   Hovering a level in the list highlights its ring and dims the others, and the
   other way round; clicking a ring opens that level. Styles: "Four levels with
-  rings" in src/assets/css/themes/warm.css. Ring 1 (inside) = first list item.
+  rings" in src/assets/css/themes/warm.css. Ring 1 (inside) = first item in
+  home.yaml; the boxes are listed from the outside in (Society first), like the graphic.
 -#}
 {%- set lv = home.levels.items %}
 <section aria-labelledby="levels-heading" class="section wm-levels">
@@ -21,8 +22,8 @@ description: Key findings of the AI & People at Work study, theme by theme.
   <div>
     <h2 id="levels-heading">{{ home.levels.title }}</h2>
     <ul class="wm-levels__list">
-      {%- for level in lv %}
-      <li><a href="{{ level.url }}"><strong>{{ level.name }}</strong><span>{{ level.text }}</span></a></li>
+      {%- for i in [3, 2, 1, 0] %}
+      <li data-ring="{{ i + 1 }}"><a href="{{ lv[i].url }}"><span class="wm-levels__dot" aria-hidden="true"></span><strong>{{ lv[i].name }}</strong><span class="wm-levels__text">{{ lv[i].text }}</span></a></li>
       {%- endfor %}
     </ul>
   </div>

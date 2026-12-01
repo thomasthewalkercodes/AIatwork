@@ -427,25 +427,31 @@
       y += 3.6 * 1.35 * U;
     }
 
-    // Footer (from the bottom up)
-    const footH = 2.4 * 1.4 * U;
+    // Footer (from the bottom up): UZH and UZH.ai Hub logos left, website right
+    const footH = 5.6 * U;
     const footY = H - pad - footH / 2; // vertical middle of the footer line
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = ink;
-    setFont(700, 2.4);
-    ctx.fillText(card.querySelector(".sc-card__brand").textContent.trim(), pad, footY);
-    const demo = card.querySelector(".sc-card__demo");
-    if (demo) {
-      setFont(800, 2.2, true);
-      const text = demo.textContent.toUpperCase();
-      const w = ctx.measureText(text).width + 4 * U;
-      const h = 2.2 * U + 1.6 * U + 0.8 * U;
-      roundRect(ctx, W - pad - w, footY - h / 2, w, h, h / 2);
-      ctx.fillStyle = me;
-      ctx.fill();
-      ctx.fillStyle = meInk;
-      ctx.fillText(text, W - pad - w + 2 * U, footY);
+    let fx = pad;
+    for (const [selector, height, gapAfter] of [[".sc-card__uzh", 5.6, 3.5], [".sc-card__hub", 5, 0]]) {
+      const img = card.querySelector(selector);
+      try {
+        await img.decode();
+        const h = height * U;
+        const w = (h * img.naturalWidth) / img.naturalHeight;
+        ctx.drawImage(img, fx, footY - h / 2, w, h);
+        fx += w + gapAfter * U;
+      } catch {
+        // logo couldn't be loaded: leave it out
+      }
     }
+    ctx.textBaseline = "middle";
+    setFont(800, 3);
+    const site = card.querySelector(".sc-card__site").textContent.trim();
+    const siteW = ctx.measureText(site).width + 5.2 * U;
+    roundRect(ctx, W - pad - siteW, footY - footH / 2, siteW, footH, footH / 2);
+    ctx.fillStyle = me;
+    ctx.fill();
+    ctx.fillStyle = meInk;
+    ctx.fillText(site, W - pad - siteW + 2.6 * U, footY);
 
     // Stats (anchored above the footer, like margin-top: auto in the CSS)
     const rowH = 2.5 * 1.4 * U + 0.6 * U + 3.7 * 1.25 * 1.2 * U + 1.6 * U + 3.4 * U;

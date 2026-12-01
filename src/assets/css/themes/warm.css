@@ -55,8 +55,9 @@
   display: inline-grid; place-items: center;
   min-width: 2.2rem; height: 2.2rem; padding-inline: 0.4rem;
   border-radius: 99px;
-  background: var(--c-accent-tint); color: var(--c-accent-strong);
+  background: var(--c-accent); color: #fff;
 }
+.theme-warm .theme-card__meta { color: var(--c-accent-strong); font-weight: 600; }
 .theme-warm .theme-card--upcoming .theme-card__num { background: var(--c-surface-2); color: var(--c-muted); }
 .theme-warm .theme-card__meta { align-items: center; }
 .theme-warm .todo { border-radius: var(--radius-m); }
@@ -91,6 +92,7 @@
 .wm-trust a { color: var(--c-text); font-size: var(--fs-lg); text-decoration: none; }
 .wm-trust a:hover { text-decoration: underline; }
 .wm-trust__logo { height: 3rem; width: auto; }
+.wm-trust .wm-trust__logo--hub { height: 2.3rem; margin-left: 0.75rem; }
 
 /* Pile of cards next to the title. Click a card (or "Next card") to see the
    next one – src/assets/js/home-deck.js moves the cards between the places. */
@@ -187,47 +189,76 @@
   font-weight: 800;
 }
 
-/* Four levels with rings (Findings page) */
-.wm-levels { margin-top: var(--section-space); display: grid; gap: 3rem; align-items: center; }
-@media (min-width: 52rem) { .wm-levels { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; } }
-.wm-levels h2 { margin: 0 0 0.75rem; }
+/* Four levels with rings (Findings page): a warm panel with the rings and a
+   2 × 2 grid of boxes, ordered like the graphic (Society first). Ring colours
+   follow the coral shades of the official logo. */
+.wm-levels {
+  --ring-4: var(--c-bg);       /* Society */
+  --ring-3: #f4c4ba;           /* Organisation */
+  --ring-2: #e58b7f;           /* Colleagues */
+  --ring-1: var(--c-accent);   /* You */
+  display: grid; gap: 2.5rem; align-items: center;
+  margin-top: var(--section-space);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius-l);
+  background: var(--c-accent-tint);
+}
+@media (min-width: 52rem) { .wm-levels { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3.5rem; } }
+.wm-levels h2 { margin: 0 0 1.25rem; }
 .wm-rings { width: 100%; max-width: 24rem; justify-self: center; }
-.wm-rings circle { stroke: var(--c-bg); stroke-width: 3; transition: fill 0.25s; }
-.wm-ring--4 circle { fill: var(--c-surface-2); }
-.wm-ring--3 circle { fill: #f7d9cc; }
-.wm-ring--2 circle { fill: #f2bfae; }
-.wm-ring--1 circle { fill: var(--c-accent); }
-.wm-rings text { font-family: var(--f-heading); font-size: 19px; font-weight: 700; fill: var(--c-text); pointer-events: none; transition: fill 0.25s; }
+.wm-rings circle { stroke: var(--c-accent-tint); stroke-width: 4; }
+.wm-ring--4 circle { fill: var(--ring-4); }
+.wm-ring--3 circle { fill: var(--ring-3); }
+.wm-ring--2 circle { fill: var(--ring-2); }
+.wm-ring--1 circle { fill: var(--ring-1); }
+.wm-rings text { font-family: var(--f-heading); font-size: 19px; font-weight: 700; fill: var(--c-text); pointer-events: none; }
 .wm-ring--1 text { fill: #fff; font-size: 22px; }
 .wm-ring { cursor: pointer; }
-/* Linked highlight: pointing at a level in the list (or tabbing to it) or at a
-   ring highlights that ring and dims the others */
-.wm-levels:has(.wm-ring:hover, .wm-levels__list a:is(:hover, :focus-visible)) .wm-ring circle { fill: #f6ece6; }
-.wm-levels:has(.wm-ring:hover, .wm-levels__list a:is(:hover, :focus-visible)) .wm-ring text { fill: var(--c-muted); }
-.wm-levels:has(.wm-ring--1:hover, .wm-levels__list li:nth-child(1) a:is(:hover, :focus-visible)) .wm-ring--1 circle,
-.wm-levels:has(.wm-ring--2:hover, .wm-levels__list li:nth-child(2) a:is(:hover, :focus-visible)) .wm-ring--2 circle,
-.wm-levels:has(.wm-ring--3:hover, .wm-levels__list li:nth-child(3) a:is(:hover, :focus-visible)) .wm-ring--3 circle,
-.wm-levels:has(.wm-ring--4:hover, .wm-levels__list li:nth-child(4) a:is(:hover, :focus-visible)) .wm-ring--4 circle { fill: var(--c-accent); }
-.wm-levels:has(.wm-ring--1:hover, .wm-levels__list li:nth-child(1) a:is(:hover, :focus-visible)) .wm-ring--1 text,
-.wm-levels:has(.wm-ring--2:hover, .wm-levels__list li:nth-child(2) a:is(:hover, :focus-visible)) .wm-ring--2 text,
-.wm-levels:has(.wm-ring--3:hover, .wm-levels__list li:nth-child(3) a:is(:hover, :focus-visible)) .wm-ring--3 text,
-.wm-levels:has(.wm-ring--4:hover, .wm-levels__list li:nth-child(4) a:is(:hover, :focus-visible)) .wm-ring--4 text { fill: #fff; }
-.wm-levels:has(.wm-ring--1:hover) .wm-levels__list li:nth-child(1) a,
-.wm-levels:has(.wm-ring--2:hover) .wm-levels__list li:nth-child(2) a,
-.wm-levels:has(.wm-ring--3:hover) .wm-levels__list li:nth-child(3) a,
-.wm-levels:has(.wm-ring--4:hover) .wm-levels__list li:nth-child(4) a { background: var(--c-accent-tint); }
-.wm-levels__list { list-style: none; padding: 0 !important; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 1.5rem; }
+
+/* Linked highlight: pointing at a box (or tabbing to it) or at a ring
+   highlights that ring and softly fades the others. Colours change slowly, and
+   going back waits a moment, so moving between boxes doesn't flicker. */
+.wm-rings circle, .wm-rings text { transition: fill 0.6s ease 0.15s; }
+.wm-levels:has(.wm-ring:hover, .wm-levels__list a:is(:hover, :focus-visible)) {
+  --ring-3: #f8dcd5; --ring-2: #f0beb6; --ring-1: #e8a49b;
+}
+.wm-levels:has(.wm-ring:hover, .wm-levels__list a:is(:hover, :focus-visible)) .wm-rings :is(circle, text) { transition: fill 0.5s ease; }
+.wm-levels:has(.wm-ring:hover, .wm-levels__list a:is(:hover, :focus-visible)) .wm-rings text { fill: var(--c-muted); }
+.wm-levels:has(.wm-ring--1:hover, .wm-levels__list [data-ring="1"] a:is(:hover, :focus-visible)) .wm-ring--1 circle,
+.wm-levels:has(.wm-ring--2:hover, .wm-levels__list [data-ring="2"] a:is(:hover, :focus-visible)) .wm-ring--2 circle,
+.wm-levels:has(.wm-ring--3:hover, .wm-levels__list [data-ring="3"] a:is(:hover, :focus-visible)) .wm-ring--3 circle,
+.wm-levels:has(.wm-ring--4:hover, .wm-levels__list [data-ring="4"] a:is(:hover, :focus-visible)) .wm-ring--4 circle { fill: var(--c-accent); }
+.wm-levels:has(.wm-ring--1:hover, .wm-levels__list [data-ring="1"] a:is(:hover, :focus-visible)) .wm-ring--1 text,
+.wm-levels:has(.wm-ring--2:hover, .wm-levels__list [data-ring="2"] a:is(:hover, :focus-visible)) .wm-ring--2 text,
+.wm-levels:has(.wm-ring--3:hover, .wm-levels__list [data-ring="3"] a:is(:hover, :focus-visible)) .wm-ring--3 text,
+.wm-levels:has(.wm-ring--4:hover, .wm-levels__list [data-ring="4"] a:is(:hover, :focus-visible)) .wm-ring--4 text { fill: #fff; }
+
+/* The four boxes: 2 × 2 (one column on phones), with a dot in the ring's colour */
+.wm-levels__list { list-style: none; padding: 0 !important; display: grid; gap: 0.9rem; }
+@media (min-width: 36rem) { .wm-levels__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .wm-levels__list li + li { margin-top: 0 !important; }
 .wm-levels__list a {
-  display: grid; gap: 0.15rem;
-  padding: 1rem 1.25rem;
+  display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; align-content: start;
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  border: 2px solid transparent;
   border-radius: var(--radius-m);
   background: var(--c-surface);
-  box-shadow: var(--shadow);
+  box-shadow: 0 8px 20px -12px rgb(90 31 24 / 0.35);
   color: var(--c-text); text-decoration: none;
+  transition: border-color 0.5s ease 0.1s, transform 0.5s ease 0.1s;
 }
-.wm-levels__list a:hover { background: var(--c-accent-tint); }
-.wm-levels__list span { color: var(--c-muted); font-size: var(--fs-sm); }
+.wm-levels__dot { grid-row: span 2; width: 1rem; height: 1rem; margin-top: 0.2rem; border-radius: 50%; background: var(--dot); box-shadow: inset 0 0 0 1.5px rgb(90 31 24 / 0.18); }
+.wm-levels__list [data-ring="4"] { --dot: var(--ring-4); }
+.wm-levels__list [data-ring="3"] { --dot: #f4c4ba; }
+.wm-levels__list [data-ring="2"] { --dot: #e58b7f; }
+.wm-levels__list [data-ring="1"] { --dot: var(--c-accent); }
+.wm-levels__text { color: var(--c-muted); font-size: var(--fs-sm); }
+.wm-levels__list a:is(:hover, :focus-visible),
+.wm-levels:has(.wm-ring--1:hover) [data-ring="1"] a,
+.wm-levels:has(.wm-ring--2:hover) [data-ring="2"] a,
+.wm-levels:has(.wm-ring--3:hover) [data-ring="3"] a,
+.wm-levels:has(.wm-ring--4:hover) [data-ring="4"] a { border-color: var(--c-accent); transform: translateY(-2px); transition-delay: 0s; }
 
 /* Map, report, newsletter */
 .wm-duo { margin-top: var(--section-space); display: grid; gap: 1.25rem; }
