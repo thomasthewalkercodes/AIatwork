@@ -105,8 +105,13 @@
     <article class="wm-card">
       <p class="kicker">{{ home.newsletter.kicker }}</p>
       <h2>{{ home.newsletter.title }}</h2>
-      <p>{{ home.newsletter.text }}</p>
-      <a class="button button--ghost" href="/newsletter/">{{ home.newsletter.cta }}</a>
+      {#- Becomes a button as soon as the LinkedIn address is set in site.yaml → social -#}
+      {%- set linkedin = site.social | selectattr("name", "equalto", "LinkedIn") | first %}
+      {%- if linkedin and linkedin.url %}
+      <a class="button button--ghost" href="{{ linkedin.url }}">{{ home.newsletter.follow }}</a>
+      {%- else %}
+      <p>{{ home.newsletter.follow }}</p>
+      {%- endif %}
     </article>
   </div>
 </section>

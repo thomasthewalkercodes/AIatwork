@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------------
 
 hero:
-  kicker: "Swiss study · 1st wave · 2026"
+  kicker: "First wave 2026"
   title: "How is AI changing work in Switzerland?"
   lead: >-
     AI & People at Work is an annual survey by the University of Zurich. We ask
@@ -109,3 +109,4 @@ newsletter:
   title: "Be the first to see the next wave"
   text: "We'll send you a short email when new results are published. No spam, no tracking."
   cta: "Sign up for updates"
+  follow: "Follow us on LinkedIn"   # warm design: shown instead of text + sign-up button
