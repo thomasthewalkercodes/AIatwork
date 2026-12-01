@@ -20,14 +20,17 @@ organisation:
   name: "University of Zurich"
   unit: "Chair of Work and Organizational Psychology"
   url: "https://www.psychologie.uzh.ch/de/bereiche/sob/wopsy.html"   # the Chair's page
-  # Logo shown on the homepage ("A study by …"). TODO: put the official UZH logo
-  # (SVG or PNG, from UZH Communications) into src/assets/img/ and enter its
-  # file name, e.g. "uzh-logo.svg". While empty, the name is shown as text.
-  logo: ""
+  # Official UZH logos, in src/assets/img/logo/. Black: homepage ("A study by …").
+  # White: footer. If logo is empty, the name is shown as text instead.
+  logo: "logo/uzh-logo.svg"
+  logoWhite: "logo/uzh-logo-white.svg"
 
 hub:
   name: "UZH.ai Hub"
   url: "https://www.ai.uzh.ch/en.html"
+  # Footer. Black lettering on a white background (PNG); the CSS turns it white
+  # for the dark footer. TODO: ask the Hub for an SVG (sharper, no background).
+  logo: "logo/uzh-ai-hub-logo.png"
 
 contact:
   general: "TODO@uzh.ch"            # TODO: general contact address

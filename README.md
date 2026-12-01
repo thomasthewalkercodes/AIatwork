@@ -110,6 +110,10 @@ The official logo files are in `src/assets/img/logo/` (unchanged copies from the
 | Header | the logo mark in full colour + the name as text: `src/_includes/components/logo-mark.njk` |
 | Footer | the logo mark in white + the name as text: `src/_includes/components/logo-mark-white.njk` |
 | Self-check card and saved image | `ai-people-at-work-horizontal-white-transparent.svg` |
+| Homepage ("A study by …") | UZH logo, black: `uzh-logo.svg` |
+| Footer | UZH logo, white: `uzh-logo-white.svg`, and the UZH.ai Hub logo `uzh-ai-hub-logo.png` (shown in white by the CSS) |
+
+The UZH and UZH.ai Hub logo files are set in `src/_data/site.yaml` (`organisation.logo`, `organisation.logoWhite`, `hub.logo`). The UZH.ai Hub logo is only a small PNG with a white background; an SVG from the Hub would be sharper.
 
 The two marks are the bars, circles and sparkles from the official files, without the wordmark, because the "Powered by UZH.ai Hub" line would be too small to read at header size. If the logo changes, replace the files in `src/assets/img/logo/` and the shapes in the two `logo-mark` files.
 
