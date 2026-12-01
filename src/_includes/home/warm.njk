@@ -23,19 +23,49 @@
       </p>
     </div>
 
-    {#- Decorative preview of the shareable result cards -#}
-    <div class="wm-stack" aria-hidden="true">
-      <div class="wm-stack__card wm-stack__card--back"></div>
-      <div class="wm-stack__card wm-stack__card--mid"></div>
-      <div class="wm-stack__card wm-stack__card--front">
-        <p class="wm-stack__kicker">My AI at work · 2026</p>
-        <p class="wm-stack__title">You're more open about AI than XX % of employees.</p>
-        <div class="wm-stack__bars">
-          <span class="wm-stack__row"><span>You</span><span class="wm-stack__bar wm-stack__bar--you"></span></span>
-          <span class="wm-stack__row"><span>Switzerland</span><span class="wm-stack__bar wm-stack__bar--avg"></span></span>
-        </div>
-        <p class="wm-stack__foot">aiatwork.ch</p>
+    {#- Pile of cards: click a card (or "Next card") to see the next one.
+        Texts: home.yaml → cards. Script: src/assets/js/home-deck.js.
+        data-pos = place in the pile (0 = front). -#}
+    {%- set cardCount = home.cards.facts.length + 1 %}
+    <div class="wm-deck" data-deck role="region" aria-label="Facts from the study">
+      <div class="wm-deck__cards" data-deck-cards>
+        {%- for card in home.cards.facts %}
+        <article class="wm-deck__card" data-pos="{{ loop.index0 }}">
+          <div class="wm-deck__content">
+            <p class="wm-deck__kicker">{{ card.kicker }}</p>
+            <p class="wm-deck__title">{{ card.title }}</p>
+            {%- if card.bars %}
+            <ul class="wm-deck__bars">
+              {%- for bar in card.bars %}
+              <li><span>{{ bar.label }}</span><span class="wm-deck__bar wm-deck__bar--{{ loop.index }}" aria-hidden="true"></span><strong>{{ bar.value }}</strong></li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+            {%- if card.link %}
+            <a class="wm-deck__link" href="{{ card.link.url }}">{{ card.link.label }} <span aria-hidden="true">→</span></a>
+            {%- endif %}
+          </div>
+        </article>
+        {%- endfor %}
+        <article class="wm-deck__card wm-deck__card--cta" data-pos="{{ cardCount - 1 }}">
+          <div class="wm-deck__content">
+            <p class="wm-deck__title">{{ home.cards.selfcheck.title }}</p>
+            <p class="wm-deck__text">{{ home.cards.selfcheck.text }}</p>
+            <p class="wm-deck__time">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 6.5V12l3.5 2.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {{ home.cards.selfcheck.duration }}
+            </p>
+            <a class="button wm-button-light" href="/self-check/#start">{{ home.cards.selfcheck.cta }}</a>
+          </div>
+        </article>
       </div>
+      <div class="wm-deck__controls" data-deck-controls hidden>
+        <span class="wm-deck__dots" aria-hidden="true">{% for i in range(0, cardCount) %}<span{% if loop.first %} class="is-active"{% endif %}></span>{% endfor %}</span>
+        <button class="wm-deck__next" type="button" data-deck-next>Next card
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <p class="visually-hidden" data-deck-status aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -43,69 +73,19 @@
 <section class="wm-selfcheck container" aria-labelledby="sc-title">
   <div class="wm-selfcheck__panel">
     <div class="wm-selfcheck__intro">
-      <p class="wm-chip wm-chip--light">{{ home.selfcheck.kicker }}</p>
       <h2 id="sc-title">{{ home.selfcheck.title }}</h2>
-      <p>{{ home.selfcheck.text }}</p>
       <a class="button wm-button-light" href="/self-check/#start">{{ home.selfcheck.cta }}</a>
     </div>
     <ol class="wm-steps">
-      <li><span><strong>Answer</strong> a few quick questions</span></li>
+      <li><span><strong>Answer</strong> a few quick questions – about 2&nbsp;minutes</span></li>
       <li><span><strong>Compare</strong> yourself with employees across Switzerland</span></li>
       <li><span><strong>Share</strong> your mini-report</span></li>
     </ol>
   </div>
 </section>
 
-<section class="wm-levels container" aria-labelledby="levels-title">
-  <svg class="wm-rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-    <circle cx="200" cy="200" r="195" class="wm-rings__4"/>
-    <circle cx="200" cy="230" r="150" class="wm-rings__3"/>
-    <circle cx="200" cy="260" r="105" class="wm-rings__2"/>
-    <circle cx="200" cy="290" r="60"  class="wm-rings__1"/>
-    <text x="200" y="40"  text-anchor="middle">Society</text>
-    <text x="200" y="115" text-anchor="middle">Organisation</text>
-    <text x="200" y="190" text-anchor="middle">Colleagues</text>
-    <text x="200" y="297" text-anchor="middle" class="wm-rings__you">You</text>
-  </svg>
-  <div>
-    <p class="kicker">{{ home.levels.kicker }}</p>
-    <h2 id="levels-title">{{ home.levels.title }}</h2>
-    <ul class="wm-levels__list">
-      {%- for level in home.levels.items %}
-      <li><a href="{{ level.url }}"><strong>{{ level.name }}</strong><span>{{ level.text }}</span></a></li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="wm-themes container" aria-labelledby="themes-title">
-  <div class="wm-section-head">
-    <p class="kicker">{{ home.themes.kicker }}</p>
-    <h2 id="themes-title">{{ home.themes.title }}</h2>
-    <p class="muted">{{ home.themes.text }}</p>
-  </div>
-  <div class="theme-grid wm-theme-grid">
-    {%- set cardTitleOnly = true %}
-    {%- for item in collections.themes %}
-    {% include "components/theme-card.njk" %}
-    {%- endfor %}
-  </div>
-</section>
-
-<section class="wm-highlights container" aria-labelledby="hl-title">
-  <h2 id="hl-title" class="visually-hidden">Key figures</h2>
-  <ul class="wm-highlights__list">
-    {%- for h in home.highlights %}
-    <li>
-      <span class="wm-highlights__value">{{ h.value }}</span>
-      <a href="{{ h.url }}">{{ h.label }}</a>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>
-
 <section class="wm-duo container" aria-label="Regions, report and newsletter">
-  <article class="wm-card">
+  <article class="wm-card" id="map">
     <p class="kicker">{{ home.map.kicker }}</p>
     <h2>{{ home.map.title }}</h2>
     <p>{{ home.map.text }}</p>

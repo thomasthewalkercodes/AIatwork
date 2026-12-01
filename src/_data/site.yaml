@@ -11,6 +11,10 @@ description: >-
 url: "https://aiatwork.ch"        # TODO: confirm final domain (used for share links / social previews)
 lang: "en"                         # TODO: decide on languages (EN / DE / FR / IT)
 
+# Search engines: true = every page asks Google, Bing & co. not to list it
+# (<meta name="robots" content="noindex, nofollow">). Set to false at launch.
+noindex: true
+
 # Visual style used by all regular pages.
 # One of: editorial | swiss | warm   (see /design-options/ to compare)
 # Chosen design: C · Warm.

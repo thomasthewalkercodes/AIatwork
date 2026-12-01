@@ -2,18 +2,30 @@
 layout: layouts/page.njk
 title: Findings
 kicker: Report 2026 · 1st wave
-lead: The key results of the study, theme by theme. Each theme summarises one chapter of the report.
 description: Key findings of the AI & People at Work study, theme by theme.
 ---
-
-<section aria-labelledby="levels-heading" class="section">
-  <h2 id="levels-heading">Four levels</h2>
-  <p>{{ home.levels.text }}</p>
-  <ul class="level-list">
-    {%- for level in home.levels.items %}
-    <li><a href="{{ level.url }}"><strong>{{ level.name }}</strong> <span>{{ level.text }}</span></a></li>
-    {%- endfor %}
-  </ul>
+{#-
+  The four levels: rings graphic + list (moved here from the homepage).
+  Hovering a level in the list highlights its ring and dims the others, and the
+  other way round; clicking a ring opens that level. Styles: "Four levels with
+  rings" in src/assets/css/themes/warm.css. Ring 1 (inside) = first list item.
+-#}
+{%- set lv = home.levels.items %}
+<section aria-labelledby="levels-heading" class="section wm-levels">
+  <svg class="wm-rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+    <a class="wm-ring wm-ring--4" href="{{ lv[3].url }}" tabindex="-1"><circle cx="200" cy="200" r="195"/><text x="200" y="40" text-anchor="middle">Society</text></a>
+    <a class="wm-ring wm-ring--3" href="{{ lv[2].url }}" tabindex="-1"><circle cx="200" cy="230" r="150"/><text x="200" y="115" text-anchor="middle">Organisation</text></a>
+    <a class="wm-ring wm-ring--2" href="{{ lv[1].url }}" tabindex="-1"><circle cx="200" cy="260" r="105"/><text x="200" y="190" text-anchor="middle">Colleagues</text></a>
+    <a class="wm-ring wm-ring--1" href="{{ lv[0].url }}" tabindex="-1"><circle cx="200" cy="290" r="60"/><text x="200" y="297" text-anchor="middle">You</text></a>
+  </svg>
+  <div>
+    <h2 id="levels-heading">{{ home.levels.title }}</h2>
+    <ul class="wm-levels__list">
+      {%- for level in lv %}
+      <li><a href="{{ level.url }}"><strong>{{ level.name }}</strong><span>{{ level.text }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
 </section>
 
 <section aria-labelledby="themes-heading" class="section">

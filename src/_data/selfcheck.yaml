@@ -27,9 +27,8 @@
 demo: true
 
 intro: >-
-  Answer four quick questions about how you work with AI and see how your
-  experience compares with employees across Switzerland. Your answers stay in
-  your browser – nothing is sent or stored.
+  See how your experience compares with employees across Switzerland. Your
+  answers are never stored.
 
 # How the result card picks your "AI-at-work type" (see `personas` below)
 result:

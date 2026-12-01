@@ -17,6 +17,31 @@ hero:
     label: "Explore the findings"
     url: "/findings/"
 
+# Cards next to the title (warm design). Visitors click them to see the next
+# one. The facts are placeholders (XX %) until the report is published; the
+# last card invites people to the self-check.
+cards:
+  facts:
+    - kicker: "Switzerland vs. Europe"
+      title: "Employees in Switzerland use AI at work more than the rest of Europe."
+      bars:
+        - label: "Switzerland"
+          value: "XX %"
+        - label: "Europe"
+          value: "XX %"
+    - kicker: "The AI Röstigraben"
+      title: "Do German- and French-speaking Switzerland see AI the same way?"
+      link:
+        label: "Explore the map"
+        url: "#map"                 # the map card further down the homepage
+    - kicker: "Job type"
+      title: "Whether people use AI at work depends mostly on their type of job."
+  selfcheck:
+    title: "Interested in how you compare?"
+    text: "Take the self-check."
+    duration: "About 2 minutes"
+    cta: "Start the self-check"
+
 # Placeholder key figures – TODO: fill in from the report (keep to 3)
 highlights:
   - value: "XX %"
@@ -33,7 +58,7 @@ selfcheck:
   kicker: "Self-check"
   title: "How do you compare?"
   text: >-
-    A shortened version of our survey: 4 quick questions, about 1 minute. See
+    A shortened version of our survey: 4 quick questions, about 2 minutes. See
     how your experience with AI compares with employees across Switzerland.
     Ready to share, nothing stored.
   cta: "Start the self-check"

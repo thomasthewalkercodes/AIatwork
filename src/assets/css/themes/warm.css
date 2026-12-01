@@ -92,26 +92,69 @@
 .wm-trust a:hover { text-decoration: underline; }
 .wm-trust__logo { height: 3rem; width: auto; }
 
-/* Stack of result cards (decorative) */
-.wm-stack { position: relative; height: clamp(22rem, 40vw, 28rem); max-width: 24rem; width: 100%; justify-self: center; }
-.wm-stack__card { position: absolute; inset: 0; border-radius: var(--radius-l); }
-.wm-stack__card--back { background: #f2bfae; transform: rotate(9deg) translate(1.5rem, 0.5rem); }
-.wm-stack__card--mid { background: var(--c-accent-tint); transform: rotate(-6deg) translate(-1rem, 0.5rem); }
-.wm-stack__card--front {
-  background: var(--c-accent); color: #fff;
-  transform: rotate(1.5deg);
-  padding: 2rem;
-  display: flex; flex-direction: column; gap: 1.25rem;
-  box-shadow: 0 24px 48px -16px rgb(90 31 24 / 0.45);
+/* Pile of cards next to the title. Click a card (or "Next card") to see the
+   next one – src/assets/js/home-deck.js moves the cards between the places. */
+.wm-deck { width: 100%; max-width: 24rem; justify-self: center; }
+.wm-deck__cards { position: relative; height: clamp(22rem, 40vw, 28rem); }
+.wm-deck__card {
+  position: absolute; inset: 0;
+  border-radius: var(--radius-l);
+  color: #fff;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.4s, box-shadow 0.4s, opacity 0.4s;
 }
-.wm-stack__kicker { font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.wm-stack__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem); font-weight: 800; line-height: 1.15; flex: 1; }
-.wm-stack__bars { display: grid; gap: 0.75rem; }
-.wm-stack__row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; font-size: var(--fs-sm); }
-.wm-stack__bar { height: 0.85rem; border-radius: 99px; background: #fff; }
-.wm-stack__bar--you { width: 82%; }
-.wm-stack__bar--avg { width: 54%; opacity: 0.55; }
-.wm-stack__foot { font-size: 0.8125rem; opacity: 0.9; }
+.wm-deck__content {
+  display: flex; flex-direction: column; gap: 1.25rem;
+  height: 100%; padding: 2rem;
+  transition: opacity 0.3s 0.15s;
+}
+/* Places in the pile: 0 = front, 1–2 = behind it, 3 = hidden at the back, out = flying away */
+.wm-deck__card[data-pos="0"] { z-index: 4; transform: rotate(1.5deg); background: var(--c-accent); box-shadow: 0 24px 48px -16px rgb(90 31 24 / 0.45); }
+.wm-deck__card[data-pos="1"] { z-index: 3; transform: rotate(-6deg) translate(-1rem, 0.5rem); background: var(--c-accent-tint); }
+.wm-deck__card[data-pos="2"] { z-index: 2; transform: rotate(9deg) translate(1.5rem, 0.5rem); background: #f2bfae; }
+.wm-deck__card[data-pos="3"] { z-index: 1; transform: rotate(9deg) translate(1.5rem, 0.5rem) scale(0.9); background: #f2bfae; opacity: 0; }
+.wm-deck__card[data-pos="out"] { z-index: 5; transform: translate(55%, -4%) rotate(16deg); background: var(--c-accent); opacity: 0; }
+.wm-deck__card--cta:is([data-pos="0"], [data-pos="out"]) { background: #5a1f18; }
+/* Only the front card shows its content; the cards behind are plain coloured shapes */
+.wm-deck__card:not([data-pos="0"], [data-pos="out"]) .wm-deck__content { opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0s 0.15s; }
+/* Clickable: pointer, the front card lifts and the cards behind fan out a little */
+.wm-deck.is-interactive .wm-deck__card[data-pos="0"] { cursor: pointer; }
+.wm-deck.is-interactive .wm-deck__cards:hover .wm-deck__card[data-pos="0"] { transform: rotate(3deg) translateY(-0.4rem); }
+.wm-deck.is-interactive .wm-deck__cards:hover .wm-deck__card[data-pos="1"] { transform: rotate(-9deg) translate(-1.75rem, 0.5rem); }
+.wm-deck.is-interactive .wm-deck__cards:hover .wm-deck__card[data-pos="2"] { transform: rotate(13deg) translate(2.25rem, 0.5rem); }
+.wm-deck__card :focus-visible { outline-color: #fff; }
+.wm-deck__kicker { font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.wm-deck__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem); font-weight: 800; line-height: 1.15; }
+.wm-deck__text { font-size: 1.125rem; }
+.wm-deck__bars { list-style: none; padding: 0; margin-top: auto; display: grid; gap: 0.75rem; font-size: var(--fs-sm); }
+.wm-deck__bars li { display: grid; grid-template-columns: 6rem 1fr auto; align-items: center; gap: 0.75rem; }
+.wm-deck__bar { height: 0.85rem; border-radius: 99px; background: #fff; }
+.wm-deck__bar--1 { width: 82%; }
+.wm-deck__bar--2 { width: 54%; opacity: 0.55; }
+.wm-deck__link { margin-top: auto; align-self: flex-start; color: #fff; font-weight: 700; }
+.wm-deck__link:hover { color: #fff; }
+.wm-deck__time {
+  display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start;
+  padding: 0.45rem 1rem; border-radius: 99px;
+  background: rgb(255 255 255 / 0.14);
+  font-size: 1.125rem; font-weight: 700;
+}
+.wm-deck__card--cta .button { margin-top: auto; align-self: flex-start; }
+/* Below the pile: which card is shown + "Next card" (only with JavaScript) */
+.wm-deck__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.25rem; margin-top: 2.25rem; }
+.wm-deck__controls[hidden] { display: none; }
+.wm-deck__dots { display: flex; gap: 0.4rem; }
+.wm-deck__dots span { width: 0.55rem; height: 0.55rem; border-radius: 99px; background: var(--c-border); transition: width 0.3s, background-color 0.3s; }
+.wm-deck__dots .is-active { width: 1.5rem; background: var(--c-accent); }
+.wm-deck__next {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--c-accent); border-radius: 99px;
+  background: var(--c-surface); color: var(--c-accent-strong);
+  font-weight: 700;
+}
+.wm-deck__next:hover { background: var(--c-accent-tint); }
+.wm-deck__next svg { transition: transform 0.4s; }
+.wm-deck__next:hover svg { transform: rotate(180deg); }
 
 /* Self-check panel */
 .wm-selfcheck__panel {
@@ -144,19 +187,37 @@
   font-weight: 800;
 }
 
-/* Four levels with rings */
+/* Four levels with rings (Findings page) */
 .wm-levels { margin-top: var(--section-space); display: grid; gap: 3rem; align-items: center; }
 @media (min-width: 52rem) { .wm-levels { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; } }
-.wm-levels h2 { margin-bottom: 0.75rem; }
+.wm-levels h2 { margin: 0 0 0.75rem; }
 .wm-rings { width: 100%; max-width: 24rem; justify-self: center; }
-.wm-rings circle { stroke: var(--c-bg); stroke-width: 3; }
-.wm-rings__4 { fill: var(--c-surface-2); }
-.wm-rings__3 { fill: #f7d9cc; }
-.wm-rings__2 { fill: #f2bfae; }
-.wm-rings__1 { fill: var(--c-accent); }
-.wm-rings text { font-family: var(--f-heading); font-size: 19px; font-weight: 700; fill: var(--c-text); }
-.wm-rings .wm-rings__you { fill: #fff; font-size: 22px; }
-.wm-levels__list { list-style: none; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 1.5rem; }
+.wm-rings circle { stroke: var(--c-bg); stroke-width: 3; transition: fill 0.25s; }
+.wm-ring--4 circle { fill: var(--c-surface-2); }
+.wm-ring--3 circle { fill: #f7d9cc; }
+.wm-ring--2 circle { fill: #f2bfae; }
+.wm-ring--1 circle { fill: var(--c-accent); }
+.wm-rings text { font-family: var(--f-heading); font-size: 19px; font-weight: 700; fill: var(--c-text); pointer-events: none; transition: fill 0.25s; }
+.wm-ring--1 text { fill: #fff; font-size: 22px; }
+.wm-ring { cursor: pointer; }
+/* Linked highlight: pointing at a level in the list (or tabbing to it) or at a
+   ring highlights that ring and dims the others */
+.wm-levels:has(.wm-ring:hover, .wm-levels__list a:is(:hover, :focus-visible)) .wm-ring circle { fill: #f6ece6; }
+.wm-levels:has(.wm-ring:hover, .wm-levels__list a:is(:hover, :focus-visible)) .wm-ring text { fill: var(--c-muted); }
+.wm-levels:has(.wm-ring--1:hover, .wm-levels__list li:nth-child(1) a:is(:hover, :focus-visible)) .wm-ring--1 circle,
+.wm-levels:has(.wm-ring--2:hover, .wm-levels__list li:nth-child(2) a:is(:hover, :focus-visible)) .wm-ring--2 circle,
+.wm-levels:has(.wm-ring--3:hover, .wm-levels__list li:nth-child(3) a:is(:hover, :focus-visible)) .wm-ring--3 circle,
+.wm-levels:has(.wm-ring--4:hover, .wm-levels__list li:nth-child(4) a:is(:hover, :focus-visible)) .wm-ring--4 circle { fill: var(--c-accent); }
+.wm-levels:has(.wm-ring--1:hover, .wm-levels__list li:nth-child(1) a:is(:hover, :focus-visible)) .wm-ring--1 text,
+.wm-levels:has(.wm-ring--2:hover, .wm-levels__list li:nth-child(2) a:is(:hover, :focus-visible)) .wm-ring--2 text,
+.wm-levels:has(.wm-ring--3:hover, .wm-levels__list li:nth-child(3) a:is(:hover, :focus-visible)) .wm-ring--3 text,
+.wm-levels:has(.wm-ring--4:hover, .wm-levels__list li:nth-child(4) a:is(:hover, :focus-visible)) .wm-ring--4 text { fill: #fff; }
+.wm-levels:has(.wm-ring--1:hover) .wm-levels__list li:nth-child(1) a,
+.wm-levels:has(.wm-ring--2:hover) .wm-levels__list li:nth-child(2) a,
+.wm-levels:has(.wm-ring--3:hover) .wm-levels__list li:nth-child(3) a,
+.wm-levels:has(.wm-ring--4:hover) .wm-levels__list li:nth-child(4) a { background: var(--c-accent-tint); }
+.wm-levels__list { list-style: none; padding: 0 !important; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 1.5rem; }
+.wm-levels__list li + li { margin-top: 0 !important; }
 .wm-levels__list a {
   display: grid; gap: 0.15rem;
   padding: 1rem 1.25rem;
@@ -167,21 +228,6 @@
 }
 .wm-levels__list a:hover { background: var(--c-accent-tint); }
 .wm-levels__list span { color: var(--c-muted); font-size: var(--fs-sm); }
-
-/* Themes */
-.wm-themes { margin-top: var(--section-space); }
-
-/* Highlights */
-.wm-highlights { margin-top: var(--section-space); }
-.wm-highlights__list { list-style: none; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-.wm-highlights__list li {
-  display: grid; gap: 0.5rem;
-  padding: 1.75rem;
-  border-radius: var(--radius-l);
-  background: var(--c-accent-tint);
-}
-.wm-highlights__value { font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); font-weight: 800; line-height: 1; color: var(--c-accent-strong); }
-.wm-highlights__list a { color: var(--c-text); }
 
 /* Map, report, newsletter */
 .wm-duo { margin-top: var(--section-space); display: grid; gap: 1.25rem; }

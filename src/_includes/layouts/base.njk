@@ -15,8 +15,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ description or site.description }}">
-  {%- if noindex %}
-  <meta name="robots" content="noindex">{% endif %}
+  {%- if noindex or site.noindex %}
+  <meta name="robots" content="noindex, nofollow">{% endif %}
 
   {#- Security & privacy: only load files from this website (no trackers,
       no third-party fonts or scripts). If you add an external service later

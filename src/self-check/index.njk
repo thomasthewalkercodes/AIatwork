@@ -1,8 +1,6 @@
 ---
 layout: layouts/page.njk
 title: How do you compare?
-kicker: Self-check
-lead: A shortened version of our survey – 4 quick questions, about 1 minute. Then a personal card shows how you compare with employees across Switzerland.
 description: Take the self-check and see how your experience with AI at work compares with employees across Switzerland.
 wide: true
 scripts: ["/assets/js/self-check.js"]
@@ -26,8 +24,7 @@ scripts: ["/assets/js/self-check.js"]
     <div>
       <ul class="sc-facts" aria-label="At a glance">
         <li>{{ questions.length }} questions</li>
-        <li>About 1 minute</li>
-        <li>Nothing stored</li>
+        <li>About 2 minutes</li>
       </ul>
       <h2 id="sc-start-title">Find your AI-at-work type</h2>
       <p>{{ selfcheck.intro }}</p>
@@ -153,8 +150,3 @@ scripts: ["/assets/js/self-check.js"]
   </section>
 </div>
 
-{% todo "Self-check – still to do" %}
-- Replace the **demo** comparison values in `src/_data/selfcheck.yaml` with the weighted survey results, then set `demo: false`.
-- Optional: compare visitors with people in a similar type of job (profile question `DG13`; needs comparison values per job type).
-- Optional: a short "Was this useful?" question after the result (see the open question on the Contact page).
-{% endtodo %}

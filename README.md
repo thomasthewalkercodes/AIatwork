@@ -78,6 +78,8 @@ src/
 | I want to… | Edit |
 |---|---|
 | Change a homepage text | `src/_data/home.yaml` |
+| Change the clickable cards next to the homepage title | `src/_data/home.yaml` → `cards:` (facts are placeholders, XX %) |
+| Let search engines list the site (at launch) | `src/_data/site.yaml` → `noindex: false` |
 | Change the menu or footer links | `src/_data/navigation.yaml` |
 | Add contact emails or social links | `src/_data/site.yaml` |
 | Write content for a theme | `src/findings/themes/<theme>.md` (Markdown) |
