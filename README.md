@@ -2,7 +2,7 @@
 
 Public website for the **AI & People at Work** study (University of Zurich, Chair of Work and Organizational Psychology). It presents the report's findings in a more accessible, interactive way: theme pages, a self-check ("How do you compare?") and an interactive language-region map.
 
-**Status:** structure and placeholders. Pages contain titles, short descriptions and dashed **"To build"** boxes that describe what still needs to be implemented. No results or numbers from the report have been added yet. The self-check works end to end, but with **invented demo values** (see below).
+**Status:** the findings pages show the first results from the media release draft (December 2026; **under embargo until it is published**). Where results are still missing, dashed **"To build"** boxes describe what still needs to be implemented. The self-check works end to end, but with **invented demo values** (see below).
 
 Built with [Eleventy](https://www.11ty.dev/), a simple static site generator. The output is plain HTML/CSS, so the site is fast and secure and doesn't need a server or a database. There are no cookies, no analytics and no third-party requests. Fonts are self-hosted.
 
@@ -29,6 +29,7 @@ src/
 │   ├── navigation.yaml     header menu + footer links
 │   ├── home.yaml           all homepage texts
 │   ├── team.yaml           research team (About page)
+│   ├── swissmap.json       canton shapes for the language map (FSO/swisstopo, generated – don't edit by hand)
 │   └── selfcheck.yaml      self-check questions, answer scales, result-card texts, comparison values (demo)
 │
 ├── findings/
@@ -40,8 +41,7 @@ src/
 │       ├── colleagues.md     4  Interpersonal level
 │       ├── organisation.md   5  Organisational level
 │       ├── society.md        6  Societal level
-│       ├── trends.md         upcoming (wave 2) – card only, no page yet
-│       └── deep-dive.md      upcoming – card only, no page yet
+│       └── trends.md         upcoming (wave 2) – card only, no page yet
 │
 ├── self-check/             /self-check/
 ├── report/                 /report/   (download, method, citation)
@@ -57,16 +57,17 @@ src/
 ├── _includes/              TEMPLATES (change the look/structure of many pages at once)
 │   ├── layouts/            base.njk (HTML shell), page.njk (normal page), theme.njk (theme page)
 │   ├── partials/           header, footer, design-switcher (temporary)
-│   ├── components/         theme card, map placeholder, self-check banner, logo
+│   ├── components/         theme card, language map, map of Europe, line drawings, charts, self-check banner, logo, LinkedIn icon
 │   └── home/               the three homepage layouts: editorial / swiss / warm
 │
 └── assets/
     ├── css/
     │   ├── base.css        reset, typography, header, footer, buttons, accessibility
-    │   ├── components.css  cards, forms, placeholders, team grid, …
+    │   ├── components.css  cards, charts, forms, placeholders, team grid, …
     │   ├── fonts.css       self-hosted fonts
     │   └── themes/         editorial.css / swiss.css / warm.css (colours, fonts, homepage)
-    ├── js/                 main.js (mobile menu), self-check.js (self-check + shareable result card)
+    ├── js/                 main.js (mobile menu), self-check.js (self-check + shareable result card),
+    │                       swiss-map.js (language map), home-deck.js (cards next to the homepage title)
     ├── img/                favicon, team photos
     └── downloads/          the report PDF goes here
 ```
@@ -78,13 +79,16 @@ src/
 | I want to… | Edit |
 |---|---|
 | Change a homepage text | `src/_data/home.yaml` |
-| Change the clickable cards next to the homepage title | `src/_data/home.yaml` → `cards:` (facts are placeholders, XX %) |
+| Change the clickable cards next to the homepage title | `src/_data/home.yaml` → `cards:` (bar values: a number such as `65` is drawn to scale; `"XX %"` = placeholder) |
+| Change the region results under the homepage map | `src/_data/home.yaml` → `map:` → `stats:` (one line per result, one value per language region) |
 | Let search engines list the site (at launch) | `src/_data/site.yaml` → `noindex: false` |
 | Change the menu or footer links | `src/_data/navigation.yaml` |
 | Add contact emails or social links | `src/_data/site.yaml` |
 | Write content for a theme | `src/findings/themes/<theme>.md` (Markdown) |
+| Change a chart or its numbers | In the theme file: the `charts.figures`, `charts.bars`, `charts.stacked` or `charts.dumbbell` call. How they work: `src/_includes/components/charts.njk` |
 | Add a new theme | Copy a file in `src/findings/themes/`, change `title`, `order`, `summary` |
 | Publish an upcoming theme | Remove `status: upcoming` and `permalink: false` from its file |
+| Announce a finding that will be added to a theme | In the theme file's front matter: `comingNext:` list. It appears under "Coming next" on /findings/ and greyed out in the theme's "On this page" list. When it's published: add the `##` section and remove it from the list |
 | Add the report PDF | Put it in `src/assets/downloads/`, set `report.available: true` in `site.yaml` |
 | Add team members or photos | `src/_data/team.yaml` + photos in `src/assets/img/team/` |
 | Choose self-check questions | `src/_data/selfcheck.yaml` → `enabled: true/false` |
@@ -123,12 +127,14 @@ The two marks are the bars, circles and sparkles from the official files, withou
 
 ## Self-check
 
-`/self-check/` asks 4 questions, one at a time (AI users get all 4, non-users skip the AI-users-only question), then shows a personal **result card** in the style of a year-in-review "wrapped" story:
+`/self-check/` asks 4 questions, one at a time (AI users skip the non-user question "Why don't you use AI at work?" – several answers possible –, non-users skip the AI-users-only question), then shows a personal **result card** in the style of a year-in-review "wrapped" story:
 
 - an "AI-at-work type" (e.g. *The Explorer*), based on how often people use AI and whether they see more benefits or risks. The card labels it "Fictional type · for illustration only";
 - one line per question ("More open than XX % of AI users") with a small track: ● me vs. ○ the average;
 - two card colours (Coral, Dark red), switched under the card. The colours are CSS variables on `.sc-deck` in `components.css`; the saved image reads them from there;
-- **Save image** creates a 1080 × 1920 PNG (Instagram story size) on the visitor's device; **Share card** opens the phone's share menu; LinkedIn and WhatsApp links.
+- The card is drawn once as a 1080 × 1920 PNG (Instagram story size) on the visitor's device; all buttons use that image. No server is involved.
+- **Share card** attaches the PNG itself through the device's share menu (Web Share API with files), so it lands in the post or message started there. Where the browser can't share files, it copies the image (or else saves it) and tells the visitor to add it by hand. **Save image** downloads it; **Copy image** (only where sharing files isn't possible) puts it on the clipboard.
+- LinkedIn, Instagram and WhatsApp: on phones and tablets they share the image itself (through the share menu); on computers the image is saved and LinkedIn / WhatsApp opens, ready for it to be added. Instagram is only offered on phones and tablets.
 
 Everything runs in the browser: answers are never sent or stored.
 

@@ -63,17 +63,6 @@
 .theme-warm .todo { border-radius: var(--radius-m); }
 
 /* 3. Homepage ------------------------------------------------------------ */
-.wm-chip {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
-  border-radius: 99px;
-  background: var(--c-accent-tint);
-  color: var(--c-accent-strong);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  margin-bottom: 1.25rem;
-}
-.wm-chip--light { background: var(--c-accent-strong); color: #fff; }
 .wm-section-head { max-width: 40rem; }
 .wm-section-head h2 { margin-bottom: 0.75rem; }
 
@@ -84,9 +73,8 @@
 .wm-hero h1 { font-size: clamp(2.5rem, 1.4rem + 4vw, 4.4rem); line-height: 1.05; margin-bottom: 1.25rem; max-width: 15ch; }
 .wm-hero .lead { margin-bottom: 2rem; color: var(--c-muted); }
 .wm-trust {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.85rem;
-  margin-top: 2.25rem; padding-top: 1.25rem;
-  border-top: 1px solid var(--c-border);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 0.85rem;
+  margin-top: 2.25rem;
   color: var(--c-muted); font-size: var(--fs-sm);
 }
 .wm-trust a { color: var(--c-text); font-size: var(--fs-lg); text-decoration: none; }
@@ -97,9 +85,10 @@
 /* Pile of cards next to the title. Click a card (or "Next card") to see the
    next one – src/assets/js/home-deck.js moves the cards between the places. */
 .wm-deck { width: 100%; max-width: 24rem; justify-self: center; }
-.wm-deck__cards { position: relative; height: clamp(22rem, 40vw, 28rem); }
+/* All cards sit in the same grid cell, so the pile is as tall as its tallest card */
+.wm-deck__cards { position: relative; display: grid; min-height: clamp(22rem, 40vw, 28rem); }
 .wm-deck__card {
-  position: absolute; inset: 0;
+  grid-area: 1 / 1;
   border-radius: var(--radius-l);
   color: #fff;
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.4s, box-shadow 0.4s, opacity 0.4s;
@@ -124,14 +113,17 @@
 .wm-deck.is-interactive .wm-deck__cards:hover .wm-deck__card[data-pos="1"] { transform: rotate(-9deg) translate(-1.75rem, 0.5rem); }
 .wm-deck.is-interactive .wm-deck__cards:hover .wm-deck__card[data-pos="2"] { transform: rotate(13deg) translate(2.25rem, 0.5rem); }
 .wm-deck__card :focus-visible { outline-color: #fff; }
-.wm-deck__kicker { font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .wm-deck__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem); font-weight: 800; line-height: 1.15; }
 .wm-deck__text { font-size: 1.125rem; }
-.wm-deck__bars { list-style: none; padding: 0; margin-top: auto; display: grid; gap: 0.75rem; font-size: var(--fs-sm); }
-.wm-deck__bars li { display: grid; grid-template-columns: 6rem 1fr auto; align-items: center; gap: 0.75rem; }
+.wm-deck__data { margin-top: auto; display: grid; gap: 0.5rem; font-size: var(--fs-sm); }
+.wm-deck__group { font-weight: 700; }
+.wm-deck__bars + .wm-deck__group { margin-top: 0.5rem; }
+.wm-deck__bars { list-style: none; padding: 0; display: grid; grid-template-columns: max-content 1fr auto; gap: 0.6rem 0.75rem; }
+.wm-deck__bars li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .wm-deck__bar { height: 0.85rem; border-radius: 99px; background: #fff; }
 .wm-deck__bar--1 { width: 82%; }
 .wm-deck__bar--2 { width: 54%; opacity: 0.55; }
+.wm-deck__bar[data-v] { width: var(--v); }   /* real value from home.yaml (rules in components.css) */
 .wm-deck__link { margin-top: auto; align-self: flex-start; color: #fff; font-weight: 700; }
 .wm-deck__link:hover { color: #fff; }
 .wm-deck__time {
@@ -141,6 +133,30 @@
   font-size: 1.125rem; font-weight: 700;
 }
 .wm-deck__card--cta .button { margin-top: auto; align-self: flex-start; }
+/* A drawing between the title and the bars sits in the middle of the free space */
+.wm-deck__content > svg { margin-block: auto; }
+.wm-deck__content > svg + .wm-deck__data { margin-top: 0; }
+/* Map of Europe in the first card (components/europe-map.njk): white
+   coastlines, Switzerland in cream; the edges fade out into the card */
+.eu-map {
+  display: block; width: 100%; height: auto;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.eu-map__land { fill: rgb(255 255 255 / 0.1); stroke: rgb(255 255 255 / 0.7); stroke-width: 0.8; stroke-linejoin: round; }
+.eu-map__ch { fill: var(--c-bg); stroke: var(--c-bg); stroke-width: 0.6; stroke-linejoin: round; }
+
+/* Line drawings (components/drawing-*.njk): white lines on the coral red;
+   shapes are filled with the red so the one in front hides the one behind */
+.wm-drawing { display: block; height: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.wm-drawing rect, .wm-drawing__tools path { fill: var(--c-accent); }
+.wm-drawing--work { width: min(100%, 15rem); margin-inline: auto; }
+.wm-drawing--card { flex: none; width: clamp(6.5rem, 11vw, 8.5rem); }
+.wm-drawing__back { opacity: 0.5; }
+.wm-drawing__bold { stroke-width: 6; }
+.wm-drawing__dot, .wm-drawing__badge { fill: var(--c-bg); stroke: none; }
+.wm-drawing__icon { stroke: var(--c-accent-strong); stroke-width: 2.5; }
+.wm-drawing__icon circle { fill: var(--c-accent-strong); }
 /* Below the pile: which card is shown + "Next card" (only with JavaScript) */
 .wm-deck__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.25rem; margin-top: 2.25rem; }
 .wm-deck__controls[hidden] { display: none; }
@@ -158,7 +174,15 @@
 .wm-deck__next svg { transition: transform 0.4s; }
 .wm-deck__next:hover svg { transform: rotate(180deg); }
 
-/* Self-check panel */
+/* Self-check panel. Its red runs on as a band across the whole screen
+   (border-image paints outside the box without widening the page). */
+.wm-selfcheck { position: relative; isolation: isolate; margin-top: var(--section-space); }
+.wm-selfcheck::before {
+  content: "";
+  position: absolute; z-index: -1;
+  inset: 0;
+  border-image: linear-gradient(var(--c-accent) 0 0) fill 0 / / 0 100vw;
+}
 .wm-selfcheck__panel {
   display: grid; gap: 2rem; align-items: center;
   padding: clamp(2rem, 5vw, 4rem);
@@ -168,7 +192,9 @@
 @media (min-width: 52rem) { .wm-selfcheck__panel { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
 .wm-selfcheck__panel :focus-visible { outline-color: #fff; }
 .wm-selfcheck h2 { font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem); margin-bottom: 1rem; }
-.wm-selfcheck__intro p:not(.wm-chip) { font-size: 1.125rem; margin-bottom: 2rem; max-width: 34rem; }
+.wm-selfcheck__intro p { font-size: 1.125rem; margin-bottom: 2rem; max-width: 34rem; }
+/* "Start the self-check" with the drawing of the card next to it */
+.wm-selfcheck__start { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .wm-button-light { background: var(--c-bg); color: var(--c-accent-strong); }
 .wm-button-light:hover { background: #fff; color: var(--c-accent-strong); }
 .wm-steps { list-style: none; padding: 0; display: grid; gap: 1rem; counter-reset: step; }
@@ -260,10 +286,9 @@
 .wm-levels:has(.wm-ring--3:hover) [data-ring="3"] a,
 .wm-levels:has(.wm-ring--4:hover) [data-ring="4"] a { border-color: var(--c-accent); transform: translateY(-2px); transition-delay: 0s; }
 
-/* Map, report, newsletter */
-.wm-duo { margin-top: var(--section-space); display: grid; gap: 1.25rem; }
+/* Map + "new findings" card */
+.wm-duo { display: grid; gap: 1.25rem; }
 @media (min-width: 52rem) { .wm-duo { grid-template-columns: 1.2fr 1fr; } }
-.wm-duo__stack { display: grid; gap: 1.25rem; }
 .wm-card {
   padding: clamp(1.5rem, 3vw, 2.25rem);
   border-radius: var(--radius-l);
@@ -271,20 +296,12 @@
   box-shadow: var(--shadow);
 }
 .wm-card h2 { font-size: var(--fs-xl); margin-bottom: 0.5rem; }
-.wm-card p + .button, .wm-card .wm-map-ph + .button { margin-top: 1.25rem; }
+.wm-card p + .button { margin-top: 1.25rem; }
 .wm-card--tint { background: var(--c-surface-2); box-shadow: none; }
-.wm-map-ph {
-  display: grid; place-items: center;
-  aspect-ratio: 16 / 10; margin-top: 1.25rem;
-  border-radius: var(--radius-m);
-  background:
-    radial-gradient(circle at 30% 45%, #f7d9cc 0 18%, transparent 19%),
-    radial-gradient(circle at 62% 38%, #f2bfae 0 22%, transparent 23%),
-    radial-gradient(circle at 55% 72%, var(--c-accent-tint) 0 15%, transparent 16%),
-    var(--c-surface-2);
-  color: var(--c-muted); font-weight: 700; font-size: var(--fs-sm);
-}
-.wm-map-ph span { background: var(--c-surface); padding: 0.35rem 0.9rem; border-radius: 99px; }
+.wm-card .ch-map { margin-block: 1.5rem 1.25rem; }
+.wm-updates { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.wm-updates p { max-width: 34rem; }
+.wm-updates__link { margin-top: 1.25rem; font-weight: 700; }
 
 /* 4. Inner pages ---------------------------------------------------------
    Same language as the homepage: pill labels, soft shadows instead of lines,
@@ -373,17 +390,6 @@
 .theme-warm .cta-band .button--primary { background: var(--c-bg); color: var(--c-accent-strong); }
 .theme-warm .cta-band .button--primary:hover { background: #fff; color: var(--c-accent-strong); }
 .theme-warm .cta-band :focus-visible { outline-color: #fff; }
-
-/* Map placeholder: same soft blobs as on the homepage */
-.theme-warm .map-placeholder__canvas {
-  border-radius: var(--radius-l);
-  background:
-    radial-gradient(circle at 30% 45%, #f7d9cc 0 18%, transparent 19%),
-    radial-gradient(circle at 62% 38%, #f2bfae 0 22%, transparent 23%),
-    radial-gradient(circle at 55% 72%, var(--c-accent-tint) 0 15%, transparent 16%),
-    var(--c-surface-2);
-}
-.theme-warm .map-placeholder__regions li { border: 0; background: var(--c-surface); box-shadow: var(--shadow); font-weight: 600; }
 
 /* Forms */
 .theme-warm .form input,

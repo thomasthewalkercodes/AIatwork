@@ -4,6 +4,8 @@
 
 # Main menu (header)
 main:
+  - title: "Home"
+    url: "/"
   - title: "Findings"
     url: "/findings/"
   - title: "Self-check"
@@ -23,7 +25,7 @@ footer:
         url: "/findings/"
       - title: "Self-check"
         url: "/self-check/"
-      - title: "Download the report"
+      - title: "The report"
         url: "/report/"
   - heading: "Project"
     links:

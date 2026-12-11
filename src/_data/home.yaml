@@ -4,8 +4,8 @@
 # ---------------------------------------------------------------------------
 
 hero:
-  kicker: "First wave 2026"
-  title: "How is AI changing work in Switzerland? V1.0"
+  kicker: "First wave 2026"        # not shown in the warm design
+  title: "How Switzerland's workforce uses and experiences AI at work. V2.0"
   lead: >-
     AI & People at Work is an annual survey by the University of Zurich. We ask
     employees across Switzerland how generative AI is changing their work: for
@@ -18,40 +18,62 @@ hero:
     url: "/findings/"
 
 # Cards next to the title (warm design). Visitors click them to see the next
-# one. The facts are placeholders (XX %) until the report is published; the
-# last card invites people to the self-check.
+# one. Each card: a title, optionally a short text, then bars – either one
+# list (bars) or several small lists with a heading each (groups). A number
+# (e.g. 65) is drawn to scale and shown as "65%"; text such as "XX %" is a
+# placeholder (fixed bar length). Optional `visual` = a line drawing between
+# the title and the bars: "europe" (map of Europe, Switzerland highlighted) or
+# "work" (computer and carpenter's tools). The last card invites people to the
+# self-check.
 cards:
   facts:
-    - kicker: "Switzerland vs. Europe"
-      title: "Employees in Switzerland use AI at work more than the rest of Europe."
+    - title: "Switzerland uses AI at work more than the international average."
+      visual: "europe"
       bars:
         - label: "Switzerland"
-          value: "XX %"
-        - label: "Europe"
-          value: "XX %"
-    - kicker: "The AI Röstigraben"
-      title: "Do German- and French-speaking Switzerland see AI the same way?"
+          value: 68
+        - label: "47-country average"
+          value: 58
+    - title: "Usage is similar across the country."
+      groups:
+        - title: "Use AI at work"
+          bars:
+            - label: "French-speaking"
+              value: 71
+            - label: "German-speaking"
+              value: 68
+        - title: "Report a clear AI policy"
+          bars:
+            - label: "French-speaking"
+              value: 34
+            - label: "German-speaking"
+              value: 50
       link:
         label: "Explore the map"
         url: "#map"                 # the map card further down the homepage
-    - kicker: "Job type"
-      title: "Whether people use AI at work depends mostly on their type of job."
+    - title: "Whether people use AI at work depends mostly on their type of job."
+      visual: "work"
+      bars:
+        - label: "Office work"
+          value: 65
+        - label: "Physical work"
+          value: 10
   selfcheck:
     title: "Interested in how you compare?"
-    text: "Take the self-check."
+    text: "Take the self-check and share your result afterwards."
     duration: "About 2 minutes"
     cta: "Start the self-check"
 
-# Placeholder key figures – TODO: fill in from the report (keep to 3)
+# Key figures (keep to 3) – only shown by the editorial and swiss designs
 highlights:
-  - value: "XX %"
+  - value: "68%"
     label: "of employees use AI at work"
     url: "/findings/ai-use/"
-  - value: "XX %"
-    label: "say they openly share when they have used AI"
+  - value: "76%"
+    label: "of AI users say they openly share when they have used AI"
     url: "/findings/colleagues/"
-  - value: "XX %"
-    label: "want workers to have more say in how AI is introduced"
+  - value: "74%"
+    label: "of AI users want workers to have more say in how AI is introduced"
     url: "/findings/organisation/"
 
 selfcheck:
@@ -90,14 +112,36 @@ themes:
   text: "Each theme summarises one chapter of the report. New themes follow with every wave."
 
 map:
-  kicker: "Across Switzerland"
+  kicker: "Across Switzerland"     # kickers: not shown in the warm design
   title: "Is there an AI Röstigraben?"
   text: >-
     Explore how employees in the German-, French- and Italian-speaking parts of
     Switzerland see AI at work.
   cta: "Explore the regions"
   url: "/findings/differences/#the-ai-roestigraben"
+  # Results per language region, shown below the map when someone points at a
+  # region (or at its name under the map). Same numbers as on the findings page
+  # "Gender, age and language region". A number (e.g. 68) is shown as "68%";
+  # text such as "XX %" is a placeholder.
+  stats:
+    - label: "Use AI at work"
+      de: 68
+      fr: 71
+      it: "XX %"
+    - label: "Say the benefits of AI at work outweigh the risks"
+      de: 57
+      fr: 46
+      it: 54
+    - label: "Worry that AI could make their job redundant"
+      de: 18
+      fr: 25
+      it: 15
+  # Shown under the Italian-speaking results
+  notes:
+    it: "Only 69 participants: indicative results."
 
+# report + newsletter: used by the editorial and swiss designs. The warm design
+# shows one card instead (updates, below).
 report:
   kicker: "Report 2026"
   title: "Read the full report"
@@ -109,4 +153,16 @@ newsletter:
   title: "Be the first to see the next wave"
   text: "We'll send you a short email when new results are published. No spam, no tracking."
   cta: "Sign up for updates"
-  follow: "Follow us on LinkedIn"   # warm design: shown instead of text + sign-up button
+
+# Warm design: one card for the report and "stay up to date". Findings come out
+# step by step; the report follows later.
+updates:
+  title: "New findings, step by step"
+  text: >-
+    What you see here is what we have so far. We keep adding new findings as
+    they are ready, and the full report follows later. Follow us on LinkedIn
+    to see when something new is out.
+  follow: "Follow us on LinkedIn"   # button once the LinkedIn address is set in site.yaml
+  next:
+    label: "See what's coming next"
+    url: "/findings/#coming-next"

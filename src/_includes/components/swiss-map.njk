@@ -1,21 +1,94 @@
-{#- Interactive language-region map – placeholder until the real SVG map is built. -#}
-<figure class="map-placeholder" aria-labelledby="map-caption">
-  <div class="map-placeholder__canvas">
-    <p class="map-placeholder__label">Interactive map of Switzerland's language regions</p>
-    <ul class="map-placeholder__regions" aria-label="Regions that will be selectable">
-      <li>German-speaking (incl. Romansh)</li>
-      <li>French-speaking</li>
-      <li>Italian-speaking</li>
-    </ul>
+{#-
+  Map of Switzerland's cantons, coloured by official language. Bilingual and
+  trilingual cantons are striped. Pointing at (or tapping) a canton, or at a
+  language under the map, lifts that whole language region and shows a small
+  pop-up with its name next to the pointer. Bilingual cantons belong to both
+  of their regions. Nothing else on the page moves or changes.
+  Results per region in the pop-up (optional): set `mapStats` (and `mapNotes`)
+  before the include, e.g. {% set mapStats = home.map.stats %} – see home.yaml → map.
+  Shapes: src/_data/swissmap.json (official FSO boundaries, see "source" there).
+  Script: src/assets/js/swiss-map.js – add it to the page's `scripts`.
+  Styles: "Language map" in src/assets/css/components.css.
+  Only one map per page (the ids are fixed).
+-#}
+{#- side = where the pop-up opens next to the pointer, so it covers as little of
+    the region as possible. at = where it points when the language is picked in
+    the legend (map coordinates, 1000 × 640): Zurich, Lausanne, Ticino -#}
+{%- set regions = [
+  { key: "de", label: "German", name: "German-speaking Switzerland", side: "below", at: "585 150" },
+  { key: "fr", label: "French", name: "French-speaking Switzerland", side: "right", at: "175 400" },
+  { key: "it", label: "Italian", name: "Italian-speaking Switzerland", side: "above", at: "600 470" }
+] %}
+{#- The language regions each canton belongs to. For bilingual cantons the first
+    one is the language most people there speak: pointing at Fribourg or Valais
+    first lifts the French-speaking region, Bern or Graubünden the German-speaking one. -#}
+{%- set regionsOf = { "de": "de", "fr": "fr", "it": "it", "de-fr": "de fr", "de-it": "de it" } %}
+{%- set cantons = [] %}
+{%- for c in swissmap.cantons %}
+{%- set rs = "fr de" if c.abbr in ["FR", "VS"] else regionsOf[c.group] %}
+{%- set _ = cantons.push({ c: c, regions: rs.split(" ") }) %}
+{%- endfor %}
+<figure class="ch-map" data-swiss-map>
+  <svg class="ch-map__svg" viewBox="0 0 {{ swissmap.width }} {{ swissmap.height }}" role="img" aria-labelledby="ch-map-title" focusable="false">
+    <title id="ch-map-title">Map of Switzerland's cantons by official language</title>
+    <defs>
+      <pattern id="ch-map-de-fr" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="ch-map__stripe--de" width="9" height="18"/><rect class="ch-map__stripe--fr" x="9" width="9" height="18"/></pattern>
+      <pattern id="ch-map-de-it" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="ch-map__stripe--de" width="9" height="18"/><rect class="ch-map__stripe--it" x="9" width="9" height="18"/></pattern>
+    </defs>
+    {#- The map: one group per canton (land + its lakes) -#}
+    <g class="ch-map__cantons">
+      {%- for item in cantons %}{% set c = item.c %}
+      <g class="ch-map__canton{% for r in item.regions %} in-{{ r }}{% endfor %}" id="ch-map-{{ c.abbr }}" data-regions="{{ item.regions | join(' ') }}"><path id="ch-map-{{ c.abbr }}-land" class="ch-map__land ch-map__land--{{ c.group }}" d="{{ c.d }}"/>{% if c.water %}<path id="ch-map-{{ c.abbr }}-water" class="ch-map__water" d="{{ c.water }}"/>{% endif %}</g>
+      {%- endfor %}
+    </g>
+    {#- One raised copy of each language region, shown when the region is picked -#}
+    {%- for r in regions %}
+    <g class="ch-map__lift" data-lift="{{ r.key }}">
+      {%- for item in cantons %}{% if r.key in item.regions %}<use href="#ch-map-{{ item.c.abbr }}-land"/>{% if item.c.water %}<use href="#ch-map-{{ item.c.abbr }}-water"/>{% endif %}{% endif %}{% endfor %}
+    </g>
+    {%- endfor %}
+    {#- What the pointer touches: an invisible copy of each canton that never moves,
+        so a raised region can't slip away from under the pointer -#}
+    <g class="ch-map__hits">
+      {%- for c in swissmap.cantons %}
+      <use href="#ch-map-{{ c.abbr }}-land" data-canton="ch-map-{{ c.abbr }}"><title>{{ c.name }} · {{ c.label }}</title></use>
+      {%- endfor %}
+    </g>
+  </svg>
+  {#- Pop-up next to the pointer: the region's name (and results). It floats over
+      the map, so nothing else moves. Screen readers get the same text from
+      [data-map-say] below. -#}
+  <div class="ch-map__tip" data-map-tip aria-hidden="true">
+    <p class="ch-map__tip-title" data-map-title{% for r in regions %} data-{{ r.key }}="{{ r.name }}" data-{{ r.key }}-side="{{ r.side }}"{% endfor %}></p>
+    {%- if mapStats %}
+    <dl class="ch-map__stats">
+      {%- for s in mapStats %}
+      <div data-map-stat{% for r in regions %} data-{{ r.key }}="{{ s[r.key] }}{% if s[r.key] is number %}%{% endif %}"{% endfor %}><dt>{{ s.label }}</dt><dd></dd></div>
+      {%- endfor %}
+    </dl>
+    <p class="ch-map__note" data-map-note{% for r in regions %}{% if mapNotes and mapNotes[r.key] %} data-{{ r.key }}="{{ mapNotes[r.key] }}"{% endif %}{% endfor %}></p>
+    {%- endif %}
   </div>
-  <figcaption id="map-caption">
-    {% todo "Interactive map" %}
-- SVG map of Switzerland with the language regions as separate shapes (open data, e.g. from the Federal Statistical Office or swisstopo).
-- Hover **or keyboard focus** on a region highlights it and shows that region's key results in a side panel.
-- Every region also reachable by Tab key; results announced to screen readers (`aria-live`).
-- Below the map: the same numbers as a simple table, for people who can't use the map.
-- Italian-speaking region marked as "indicative only" (small sample); Romansh is counted with German-speaking in the report.
-- Data source: report figures 12–13.
-    {% endtodo %}
+  <figcaption class="ch-map__caption">
+    {#- The three languages are buttons too, so the regions also work with the keyboard -#}
+    <ul class="ch-map__legend" aria-label="Official languages">
+      {%- for r in regions %}
+      <li><button class="ch-map__pick" type="button" data-region="{{ r.key }}" data-at="{{ r.at }}"><span class="ch-map__key ch-map__key--{{ r.key }}" aria-hidden="true"></span>{{ r.label }}</button></li>
+      {%- endfor %}
+      <li><span class="ch-map__key ch-map__key--de-fr" aria-hidden="true"></span>Bilingual or trilingual</li>
+    </ul>
+    <p class="ch-map__hint">Point at a language region{% if mapStats %} to see its results{% endif %}.</p>
+    <p class="visually-hidden" data-map-say aria-live="polite"></p>
+    {#- The same information as text, for screen readers -#}
+    <p class="visually-hidden">
+      {%- for g in regions.concat([{ key: "de-fr", label: "Bilingual or trilingual" }]) %}
+      {%- set names = [] %}
+      {%- for c in swissmap.cantons %}
+        {%- if g.key == "de-fr" and c.group in ["de-fr", "de-it"] %}{% set _ = names.push(c.name + " (" + (c.label | replace("Bilingual: ", "") | replace("Trilingual: ", "")) + ")") %}
+        {%- elif c.group == g.key %}{% set _ = names.push(c.name) %}{% endif %}
+      {%- endfor %}
+      {{ g.label }}{% if g.key == "de-fr" %} cantons{% endif %}: {{ names | join(", ") }}.
+      {%- endfor %}
+    </p>
   </figcaption>
 </figure>

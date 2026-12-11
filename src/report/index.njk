@@ -1,8 +1,9 @@
 ---
 layout: layouts/page.njk
 title: The report
-description: Download the AI & People at Work report 2026.
+description: The AI & People at Work report 2026 – what's in it and when it comes out.
 ---
+{%- set linkedin = (site.social | groupby("name")).LinkedIn | first %}
 
 <div class="download-card">
   <div class="download-card__cover" aria-hidden="true">
@@ -15,8 +16,18 @@ description: Download the AI & People at Work report 2026.
     {%- if site.report.available %}
     <a class="button button--primary" href="{{ site.report.file }}" download>Download the report (PDF)</a>
     {%- else %}
-    <p><button class="button button--primary" type="button" disabled>Download the report (PDF)</button></p>
-    <p class="muted">Coming soon. <a href="/newsletter/">Sign up</a> to be notified.</p>
+    {#- Until the PDF is ready (site.yaml → report.available) -#}
+    <p>The report comes out later. Until then, we publish the findings step by step on this website, and the report will grow the same way: it starts with what we have so far, and we keep adding to it.</p>
+    {#- The report so far: the PDF goes to site.yaml → report.file -#}
+    <div class="button-row">
+      {%- if linkedin and linkedin.url %}
+      <a class="button button--primary" href="{{ linkedin.url }}">{% include "components/icon-linkedin.njk" %}Follow us on LinkedIn</a>
+      {%- endif %}
+      <a class="button button--ghost" href="{{ site.report.file }}" download>Download the report (PDF)</a>
+    </div>
+    {%- if linkedin and linkedin.url %}
+    <p class="muted">We post there whenever something new is out.</p>
+    {%- endif %}
     {%- endif %}
   </div>
 </div>
@@ -32,10 +43,9 @@ description: Download the AI & People at Work report 2026.
 
 <section class="section flow" aria-labelledby="method-heading">
   <h2 id="method-heading">How the study works</h2>
-  {#- XX / XXXX = placeholders until the report is published -#}
 
   <h3>Who took part</h3>
-  <p>We ran the survey online in October 2026, with a panel provided by intervista. Participants were selected by language region, age and gender. After quality checks, XXXX employed people in German-, French- and Italian-speaking Switzerland remained. Questions about experiences with AI were answered by those who use AI at work; questions about society by everyone.</p>
+  <p>We ran the survey online between 16 and 29 October 2026, with a panel provided by intervista. Participants were selected by language region, age and gender. After quality checks, 2,036 employed people in German-, French- and Italian-speaking Switzerland remained. Questions about experiences with AI were answered by those who use AI at work (1,615 people); questions about society by everyone.</p>
 
   <h3>Careful answers only</h3>
   <p>We removed people who did not answer carefully: those who rushed through the questionnaire faster than anyone reading the questions could, those who gave the same answer to almost every question, and those who failed a question that checks attention.</p>
@@ -47,7 +57,7 @@ description: Download the AI & People at Work report 2026.
   <p>We used weighted regression models and simple statistics. We compare groups twice: among all employees, and among employees in comparable jobs (same occupation, sector and position). We only report differences that are statistically significant. If a difference disappears in comparable jobs, we say that it mainly reflects the different jobs people do.</p>
 
   <h3>Small groups</h3>
-  <p>Only XX participants work in Italian-speaking Switzerland, so their results are only described, not tested. Romansh-speaking participants are counted with German-speaking Switzerland, and people who described their gender as diverse or other are not part of the comparisons by gender, because both groups were too small. Results for groups of 50 people or fewer are marked as indicative only.</p>
+  <p>Only 69 participants work in Italian-speaking Switzerland, so their results are only described, not tested. Romansh-speaking participants are counted with German-speaking Switzerland, and people who described their gender as diverse or other are not part of the comparisons by gender, because both groups were too small. Results for groups of 50 people or fewer are marked as indicative only.</p>
 
   <h3>Reading the results</h3>
   <ul>
@@ -62,8 +72,9 @@ description: Download the AI & People at Work report 2026.
 
 <section class="section" aria-labelledby="cite-heading">
   <h2 id="cite-heading">How to cite</h2>
+  <p>Meier, L. L., Tušl, M., Kabrel, N., Dépraz, S., Walker, T., Bittner, E., Memmert, L., Howe, L., &amp; Bauer, G. (2026). <cite>AI &amp; People at Work. Swiss monitor on employees' experiences of working with AI – 2026.</cite> University of Zurich. {{ site.url | replace("https://", "") }}</p>
   {% todo "Citation" %}
-Recommended citation (APA) with a "copy" button, plus DOI if the report gets one.
+A "copy" button for the citation, plus DOI if the report gets one.
   {% endtodo %}
 </section>
 

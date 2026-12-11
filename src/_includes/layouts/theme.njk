@@ -4,7 +4,8 @@ layout: layouts/base.njk
 {#-
   Layout for one findings theme (one chapter of the report).
   Front matter (set in each file in src/findings/themes/):
-    title, order, level, summary, reportChapter, status (published | upcoming)
+    title, order, level, summary, reportChapter, status (published | upcoming),
+    comingNext (list of findings that will be added to this theme later)
 -#}
 {%- set toc = content | toc -%}
 {%- set nav = collections.themes | neighbours(page.url) -%}
@@ -21,12 +22,15 @@ layout: layouts/base.njk
 </header>
 
 <div class="container theme-layout">
-  {%- if toc.length %}
+  {%- if toc.length or comingNext %}
   <nav class="toc" aria-labelledby="toc-heading">
     <h2 id="toc-heading" class="toc__heading">On this page</h2>
     <ol>
       {%- for item in toc %}
       <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+      {%- endfor %}
+      {%- for next in comingNext %}
+      <li class="toc__soon"><span>{{ next }} <span class="toc__badge">Coming next</span></span></li>
       {%- endfor %}
     </ol>
   </nav>
@@ -37,7 +41,7 @@ layout: layouts/base.njk
 
     <p class="theme-source">
       Source: AI &amp; People at Work, Report 2026{% if reportChapter %}, chapter {{ reportChapter }}{% endif %}.
-      <a href="/report/">Download the full report</a>.
+      <a href="/report/">About the report</a>.
     </p>
   </article>
 </div>

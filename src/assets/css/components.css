@@ -2,7 +2,7 @@
    components.css – reusable building blocks
    --------------------------------------------------------------------------
    Placeholder ("todo") box · Theme cards & grid · Theme page layout ·
-   Call-to-action band · Map placeholder · Forms · Download card ·
+   Call-to-action band · Language map · Charts · Forms · Download card ·
    Team · Contact · Self-check · Lists · Design preview tools
    ========================================================================== */
 
@@ -102,6 +102,9 @@
 .toc li::before { content: counter(toc); color: var(--c-muted); font-variant-numeric: tabular-nums; min-width: 1ch; }
 .toc a { color: var(--c-text); text-decoration: none; }
 .toc a:hover { color: var(--c-accent); text-decoration: underline; }
+/* Findings that will be added to this theme later */
+.toc .toc__soon { color: var(--c-muted); }
+.toc__badge { display: inline-block; margin-left: 0.3rem; padding: 0 0.5rem; border: 1px dashed currentColor; border-radius: 99px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
 .theme-content h2:first-child { margin-top: 0; }
 .footnote { font-size: var(--fs-sm); color: var(--c-muted); }
 .take-part__poster { width: 100%; height: auto; border-radius: var(--radius-l); box-shadow: var(--shadow); }
@@ -143,21 +146,202 @@
 .cta-band__inner > div { max-width: 40rem; }
 .cta-band h2 { font-size: var(--fs-xl); margin-bottom: 0.5rem; }
 
-/* Map placeholder ------------------------------------------------------- */
-.map-placeholder { margin-block: 1.5rem; }
-.map-placeholder__canvas {
-  display: grid; place-content: center; gap: 1rem;
-  min-height: 18rem;
-  padding: 2rem;
-  text-align: center;
-  border-radius: var(--radius-m);
-  background:
-    repeating-linear-gradient(45deg, transparent 0 10px, color-mix(in srgb, var(--c-accent) 7%, transparent) 10px 11px),
-    var(--c-surface-2);
+/* Language map ---------------------------------------------------------- */
+/* Cantons coloured by official language (components/swiss-map.njk). Light
+   coral = German, coral red = French, dark red = Italian; bilingual and
+   trilingual cantons are striped. The three colours differ clearly in
+   lightness, so they also stay apart for colour-blind visitors and in print.
+   Picking a region (swiss-map.js sets data-active on the figure) shows its
+   raised copy (.ch-map__lift), fades the rest of the map, colours the cantons
+   underneath like a shadow and shows a pop-up (.ch-map__tip) over the map.
+   Nothing outside the map changes, so the page doesn't move. The fills go through --land-fill / --water-fill so the raised copies
+   (<use> elements) keep their colours: they don't inherit from the cantons. */
+.ch-map {
+  --lang-de: #f4c4ba;
+  --lang-fr: #b8322a;
+  --lang-it: #5a1f18;
+  --lang-water: #d3e6ef;
+  --lang-ground: #dcc3bb;
+  position: relative;
+  margin-block: 1.5rem;
 }
-.map-placeholder__label { font-weight: 700; }
-.map-placeholder__regions { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
-.map-placeholder__regions li { margin: 0 !important; padding: 0.3rem 0.8rem; border: 1px solid var(--c-border); border-radius: 99px; background: var(--c-bg); font-size: var(--fs-sm); }
+.ch-map__svg { width: 100%; height: auto; overflow: visible; }
+.ch-map__land { stroke: #fff; stroke-width: 1.25px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ch-map__land--de { fill: var(--land-fill, var(--lang-de)); }
+.ch-map__land--fr { fill: var(--land-fill, var(--lang-fr)); }
+.ch-map__land--it { fill: var(--land-fill, var(--lang-it)); }
+.ch-map__land--de-fr { fill: var(--land-fill, url(#ch-map-de-fr)); }
+.ch-map__land--de-it { fill: var(--land-fill, url(#ch-map-de-it)); }
+.ch-map__stripe--de { fill: var(--lang-de); }
+.ch-map__stripe--fr { fill: var(--lang-fr); }
+.ch-map__stripe--it { fill: var(--lang-it); }
+.ch-map__water { fill: var(--water-fill, var(--lang-water)); }
+.ch-map__hits { opacity: 0; }
+.ch-map__cantons { transition: opacity 0.3s; }
+.ch-map[data-active] .ch-map__cantons { opacity: 0.4; }
+.ch-map__lift {
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 10px 8px rgb(90 31 24 / 0.35));
+  transition: opacity 0.25s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ch-map[data-active="de"] [data-lift="de"],
+.ch-map[data-active="fr"] [data-lift="fr"],
+.ch-map[data-active="it"] [data-lift="it"] { opacity: 1; transform: translateY(-14px) scale(1.02); }
+.ch-map[data-active="de"] .ch-map__cantons .in-de,
+.ch-map[data-active="fr"] .ch-map__cantons .in-fr,
+.ch-map[data-active="it"] .ch-map__cantons .in-it { --land-fill: var(--lang-ground); --water-fill: var(--lang-ground); }
+@media (prefers-reduced-motion: reduce) { .ch-map__lift, .ch-map__cantons { transition: none; } }
+.ch-map__caption { display: grid; gap: 0.75rem; margin-top: 1rem; font-size: var(--fs-sm); }
+.ch-map__legend { list-style: none; padding: 0 !important; margin: 0 !important; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+.ch-map__legend li { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 !important; }
+.ch-map__key { flex: none; width: 1rem; height: 1rem; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(90 31 24 / 0.2); }
+.ch-map__key--de { background: var(--lang-de); }
+.ch-map__key--fr { background: var(--lang-fr); }
+.ch-map__key--it { background: var(--lang-it); }
+.ch-map__key--de-fr { background: repeating-linear-gradient(45deg, var(--lang-de) 0 3px, var(--lang-fr) 3px 6px); }
+/* The three languages are buttons: they pick their region, like the map */
+.ch-map__pick {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-inline: -0.6rem -0.35rem;
+  padding: 0.3rem 0.6rem;
+  border: 0; border-radius: 99px;
+  background: none; color: inherit; font: inherit;
+  cursor: pointer;
+}
+.ch-map__pick:hover { background: var(--c-surface-2); }
+.ch-map__hint { margin: 0 !important; color: var(--c-muted); }
+/* Pop-up over the map: the picked region's name and results */
+.ch-map__tip {
+  position: absolute; z-index: 2; left: 0; top: 0;
+  width: max-content; max-width: min(16.5rem, 100%);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-m);
+  background: var(--c-surface); color: var(--c-text);
+  box-shadow: 0 0 0 1px var(--c-border), 0 14px 30px -12px rgb(90 31 24 / 0.45);
+  font-size: var(--fs-sm); line-height: 1.35;
+  pointer-events: none;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.15s, visibility 0s 0.15s;
+}
+.ch-map[data-active] .ch-map__tip { opacity: 1; visibility: visible; transition: opacity 0.15s; }
+.ch-map__tip > * { margin: 0 !important; }
+.ch-map__tip-title { font-weight: 800; }
+.ch-map__tip .ch-map__stats { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.6rem; margin-top: 0.5rem !important; }
+.ch-map__stats > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; margin: 0 !important; }
+.ch-map__stats dt { font-size: 0.8125rem; }
+.ch-map__stats dd { order: -1; margin: 0; color: var(--c-accent-strong); font-size: var(--fs-lg); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ch-map__tip .ch-map__note { margin-top: 0.5rem !important; color: var(--c-muted); font-size: 0.8rem; }
+.ch-map__note:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .ch-map__tip { transition: none; } }
+
+/* Charts on the findings pages ------------------------------------------- */
+/* Built with the macros in src/_includes/components/charts.njk. Plain HTML:
+   every value is also written out as text (screen readers, printing). */
+.chart { margin-block: 1.75rem; }
+.chart__title { font-size: var(--fs-sm); font-weight: 700; line-height: 1.35; margin-bottom: 0.75rem; }
+.chart__caption { margin-top: 0.9rem; font-size: var(--fs-sm); color: var(--c-muted); }
+.prose .chart ul { list-style: none; padding-left: 0; }
+.prose .chart li + li { margin-top: 0; }
+
+/* Colour steps, lightest to darkest (stacked bar, legend, grid) */
+.chart-tone-1 { --tone: #eadfd8; --tone-ink: var(--c-text); }
+.chart-tone-2 { --tone: #f4c4ba; --tone-ink: var(--c-text); }
+.chart-tone-3 { --tone: #e58b7f; --tone-ink: var(--c-text); }
+.chart-tone-4 { --tone: #b8322a; --tone-ink: #fff; }
+.chart-tone-5 { --tone: #5a1f18; --tone-ink: #fff; }
+
+/* Key figures: big number + one sentence */
+.key-figures { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.key-figures li { padding: 1.1rem 1.25rem 1.25rem; border-radius: var(--radius-m); background: var(--c-surface-2); }
+.key-figures strong { display: block; font-family: var(--f-heading); font-size: var(--fs-2xl); font-weight: 800; line-height: 1.05; color: var(--c-accent-strong); font-variant-numeric: tabular-nums; }
+.key-figures span { display: block; margin-top: 0.4rem; font-size: var(--fs-sm); line-height: 1.45; }
+
+/* Horizontal bars – one small chart per group, side by side on wide screens.
+   The bars of all groups line up, even when the titles wrap differently. */
+.chart-multiples { display: grid; gap: 1.75rem 2rem; }
+.chart-multiples--n1 { max-width: 34rem; }
+.chart-multiples--n2, .chart-multiples--n4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.chart-multiples--n3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); }
+.chart-multiples__item { display: flex; flex-direction: column; }
+.chart-multiples__item .chart-bars { margin-top: auto; }
+.chart-bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 0.55rem 0.6rem; font-size: var(--fs-sm); }
+.chart-bars__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.chart-bars__track { height: 0.8rem; border-radius: 0 4px 4px 0; background: var(--c-surface-2); }
+.chart-bars__bar { display: block; width: var(--v); height: 100%; border-radius: 0 4px 4px 0; background: var(--c-accent); }
+.chart-bars__value { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+/* Small group ("indicative only"): hatched bar, grey text */
+.is-indicative .chart-bars__bar { background: repeating-linear-gradient(135deg, var(--c-accent) 0 3px, #f4c4ba 3px 6px); }
+.is-indicative .chart-bars__label, .is-indicative .chart-bars__value { color: var(--c-muted); }
+
+/* Legend (stacked bar, dot chart) */
+.chart-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-bottom: 1rem; font-size: var(--fs-sm); }
+.chart-legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.chart-legend__swatch { width: 0.85rem; height: 0.85rem; border-radius: 3px; background: var(--tone); }
+
+/* Stacked bar that adds up to 100 %, with "Any use: 68 %"-style brackets */
+.chart-stack__bar { display: flex; height: 2.75rem; border-radius: var(--radius-s); overflow: hidden; }
+.chart-stack__bar li { display: grid; place-items: center; flex: none; width: var(--v); min-width: 0; overflow: hidden; background: var(--tone); color: var(--tone-ink); font-size: var(--fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chart-stack__bar li + li { border-left: 2px solid var(--c-bg); }
+.chart-stack__bracket { width: var(--v); margin: 0 0 0.45rem auto; padding-bottom: 0.3rem; border-bottom: 2px solid var(--c-text); font-size: var(--fs-sm); font-weight: 700; text-align: center; }
+.chart-stack__bracket--below { margin: 0.45rem 0 0 auto; padding: 0.3rem 0 0; border-bottom: 0; border-top: 2px solid var(--c-muted); color: var(--c-muted); }
+
+/* Dot chart: two groups (◆ and ●) per statement, joined by a line */
+.chart-mark { --mark: 0.95rem; display: inline-block; flex: none; width: var(--mark); height: var(--mark); }
+.chart-mark--a { background: var(--c-accent); rotate: 45deg; scale: 0.82; }
+.chart-mark--b { border: 2px solid var(--c-accent-strong); border-radius: 50%; background: #f4c4ba; }
+.chart-dumbbell { display: grid; gap: 1rem; }
+.chart-dumbbell__row { display: grid; gap: 0.35rem; align-items: center; }
+.chart-dumbbell__label { font-size: var(--fs-sm); line-height: 1.35; }
+@media (min-width: 40rem) {
+  .chart-dumbbell__row { grid-template-columns: 13rem minmax(0, 1fr); gap: 1.25rem; }
+  .chart-dumbbell__label { text-align: right; }
+}
+.chart-dumbbell__track { display: block; padding-inline: 2.6rem; }
+.chart-dumbbell__scale { position: relative; display: block; height: 1.6rem; }
+.chart-dumbbell__scale::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--c-surface-2); }
+.chart-dumbbell__line { position: absolute; top: 50%; left: var(--v); width: var(--w); height: 4px; margin-top: -2px; background: #e2cfc5; }
+.chart-dumbbell__point { position: absolute; top: 50%; left: var(--v); }
+.chart-dumbbell__point .chart-mark { position: absolute; top: 0; left: 0; margin: calc(var(--mark) / -2) 0 0 calc(var(--mark) / -2); box-shadow: 0 0 0 2px var(--c-bg); }
+.chart-dumbbell__value { position: absolute; top: 0; transform: translateY(-50%); font-size: var(--fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chart-dumbbell__point.is-high .chart-dumbbell__value { left: 0.75rem; }
+.chart-dumbbell__point.is-low .chart-dumbbell__value { right: 0.75rem; }
+
+/* 2 × 2 grid (table) */
+.chart-crosstab-wrap { overflow-x: auto; }
+.chart-crosstab { border-collapse: separate; border-spacing: 4px; font-size: var(--fs-sm); text-align: center; }
+.chart-crosstab th { padding: 0.35rem 0.5rem; font-weight: 600; line-height: 1.3; }
+.chart-crosstab thead th[colspan] { font-weight: 700; border-bottom: 1px solid var(--c-border); }
+.chart-crosstab th[rowspan] { width: 9rem; font-weight: 700; text-align: right; }
+.chart-crosstab tbody td { width: 7.5rem; height: 5rem; border-radius: var(--radius-s); background: var(--tone); color: var(--tone-ink); font-size: var(--fs-xl); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Bar lengths and positions: data-v="0" … "100" → --v, data-w → --w (in %).
+   The site's security rules block inline styles, so each value has its own rule. */
+[data-v="0"]{--v:0%}[data-v="1"]{--v:1%}[data-v="2"]{--v:2%}[data-v="3"]{--v:3%}[data-v="4"]{--v:4%}[data-v="5"]{--v:5%}[data-v="6"]{--v:6%}[data-v="7"]{--v:7%}[data-v="8"]{--v:8%}[data-v="9"]{--v:9%}
+[data-v="10"]{--v:10%}[data-v="11"]{--v:11%}[data-v="12"]{--v:12%}[data-v="13"]{--v:13%}[data-v="14"]{--v:14%}[data-v="15"]{--v:15%}[data-v="16"]{--v:16%}[data-v="17"]{--v:17%}[data-v="18"]{--v:18%}[data-v="19"]{--v:19%}
+[data-v="20"]{--v:20%}[data-v="21"]{--v:21%}[data-v="22"]{--v:22%}[data-v="23"]{--v:23%}[data-v="24"]{--v:24%}[data-v="25"]{--v:25%}[data-v="26"]{--v:26%}[data-v="27"]{--v:27%}[data-v="28"]{--v:28%}[data-v="29"]{--v:29%}
+[data-v="30"]{--v:30%}[data-v="31"]{--v:31%}[data-v="32"]{--v:32%}[data-v="33"]{--v:33%}[data-v="34"]{--v:34%}[data-v="35"]{--v:35%}[data-v="36"]{--v:36%}[data-v="37"]{--v:37%}[data-v="38"]{--v:38%}[data-v="39"]{--v:39%}
+[data-v="40"]{--v:40%}[data-v="41"]{--v:41%}[data-v="42"]{--v:42%}[data-v="43"]{--v:43%}[data-v="44"]{--v:44%}[data-v="45"]{--v:45%}[data-v="46"]{--v:46%}[data-v="47"]{--v:47%}[data-v="48"]{--v:48%}[data-v="49"]{--v:49%}
+[data-v="50"]{--v:50%}[data-v="51"]{--v:51%}[data-v="52"]{--v:52%}[data-v="53"]{--v:53%}[data-v="54"]{--v:54%}[data-v="55"]{--v:55%}[data-v="56"]{--v:56%}[data-v="57"]{--v:57%}[data-v="58"]{--v:58%}[data-v="59"]{--v:59%}
+[data-v="60"]{--v:60%}[data-v="61"]{--v:61%}[data-v="62"]{--v:62%}[data-v="63"]{--v:63%}[data-v="64"]{--v:64%}[data-v="65"]{--v:65%}[data-v="66"]{--v:66%}[data-v="67"]{--v:67%}[data-v="68"]{--v:68%}[data-v="69"]{--v:69%}
+[data-v="70"]{--v:70%}[data-v="71"]{--v:71%}[data-v="72"]{--v:72%}[data-v="73"]{--v:73%}[data-v="74"]{--v:74%}[data-v="75"]{--v:75%}[data-v="76"]{--v:76%}[data-v="77"]{--v:77%}[data-v="78"]{--v:78%}[data-v="79"]{--v:79%}
+[data-v="80"]{--v:80%}[data-v="81"]{--v:81%}[data-v="82"]{--v:82%}[data-v="83"]{--v:83%}[data-v="84"]{--v:84%}[data-v="85"]{--v:85%}[data-v="86"]{--v:86%}[data-v="87"]{--v:87%}[data-v="88"]{--v:88%}[data-v="89"]{--v:89%}
+[data-v="90"]{--v:90%}[data-v="91"]{--v:91%}[data-v="92"]{--v:92%}[data-v="93"]{--v:93%}[data-v="94"]{--v:94%}[data-v="95"]{--v:95%}[data-v="96"]{--v:96%}[data-v="97"]{--v:97%}[data-v="98"]{--v:98%}[data-v="99"]{--v:99%}
+[data-v="100"]{--v:100%}
+[data-w="0"]{--w:0%}[data-w="1"]{--w:1%}[data-w="2"]{--w:2%}[data-w="3"]{--w:3%}[data-w="4"]{--w:4%}[data-w="5"]{--w:5%}[data-w="6"]{--w:6%}[data-w="7"]{--w:7%}[data-w="8"]{--w:8%}[data-w="9"]{--w:9%}
+[data-w="10"]{--w:10%}[data-w="11"]{--w:11%}[data-w="12"]{--w:12%}[data-w="13"]{--w:13%}[data-w="14"]{--w:14%}[data-w="15"]{--w:15%}[data-w="16"]{--w:16%}[data-w="17"]{--w:17%}[data-w="18"]{--w:18%}[data-w="19"]{--w:19%}
+[data-w="20"]{--w:20%}[data-w="21"]{--w:21%}[data-w="22"]{--w:22%}[data-w="23"]{--w:23%}[data-w="24"]{--w:24%}[data-w="25"]{--w:25%}[data-w="26"]{--w:26%}[data-w="27"]{--w:27%}[data-w="28"]{--w:28%}[data-w="29"]{--w:29%}
+[data-w="30"]{--w:30%}[data-w="31"]{--w:31%}[data-w="32"]{--w:32%}[data-w="33"]{--w:33%}[data-w="34"]{--w:34%}[data-w="35"]{--w:35%}[data-w="36"]{--w:36%}[data-w="37"]{--w:37%}[data-w="38"]{--w:38%}[data-w="39"]{--w:39%}
+[data-w="40"]{--w:40%}[data-w="41"]{--w:41%}[data-w="42"]{--w:42%}[data-w="43"]{--w:43%}[data-w="44"]{--w:44%}[data-w="45"]{--w:45%}[data-w="46"]{--w:46%}[data-w="47"]{--w:47%}[data-w="48"]{--w:48%}[data-w="49"]{--w:49%}
+[data-w="50"]{--w:50%}[data-w="51"]{--w:51%}[data-w="52"]{--w:52%}[data-w="53"]{--w:53%}[data-w="54"]{--w:54%}[data-w="55"]{--w:55%}[data-w="56"]{--w:56%}[data-w="57"]{--w:57%}[data-w="58"]{--w:58%}[data-w="59"]{--w:59%}
+[data-w="60"]{--w:60%}[data-w="61"]{--w:61%}[data-w="62"]{--w:62%}[data-w="63"]{--w:63%}[data-w="64"]{--w:64%}[data-w="65"]{--w:65%}[data-w="66"]{--w:66%}[data-w="67"]{--w:67%}[data-w="68"]{--w:68%}[data-w="69"]{--w:69%}
+[data-w="70"]{--w:70%}[data-w="71"]{--w:71%}[data-w="72"]{--w:72%}[data-w="73"]{--w:73%}[data-w="74"]{--w:74%}[data-w="75"]{--w:75%}[data-w="76"]{--w:76%}[data-w="77"]{--w:77%}[data-w="78"]{--w:78%}[data-w="79"]{--w:79%}
+[data-w="80"]{--w:80%}[data-w="81"]{--w:81%}[data-w="82"]{--w:82%}[data-w="83"]{--w:83%}[data-w="84"]{--w:84%}[data-w="85"]{--w:85%}[data-w="86"]{--w:86%}[data-w="87"]{--w:87%}[data-w="88"]{--w:88%}[data-w="89"]{--w:89%}
+[data-w="90"]{--w:90%}[data-w="91"]{--w:91%}[data-w="92"]{--w:92%}[data-w="93"]{--w:93%}[data-w="94"]{--w:94%}[data-w="95"]{--w:95%}[data-w="96"]{--w:96%}[data-w="97"]{--w:97%}[data-w="98"]{--w:98%}[data-w="99"]{--w:99%}
+[data-w="100"]{--w:100%}
+
 
 /* Forms ------------------------------------------------------------------ */
 .form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 1rem; max-width: 34rem; }
@@ -208,6 +392,7 @@
   margin-top: 1.5rem !important;
 }
 .team-grid li + li { margin-top: 0 !important; }
+.team-group { margin-top: 2rem; font-size: var(--fs-lg); }
 .team-card__photo {
   width: 7.5rem; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
   margin-bottom: 0.75rem;
@@ -305,6 +490,7 @@
   text-wrap: balance;
 }
 .sc-question__text:focus { outline: none; }
+.sc-question__hint { display: block; margin-top: -0.25rem; color: var(--c-muted); font-size: var(--fs-sm); font-weight: 600; }
 .sc-options { display: grid; gap: 0.6rem; }
 .sc-option {
   display: flex; align-items: center; gap: 0.85rem;
@@ -331,6 +517,9 @@
 .sc-option input:checked { border-color: var(--c-accent); }
 .sc-option input:checked::before { transform: scale(1); }
 .sc-option input:focus-visible { outline: none; }
+/* Several answers possible: square boxes */
+.sc-option input[type="checkbox"] { border-radius: 6px; }
+.sc-option input[type="checkbox"]::before { border-radius: 2px; }
 @media (forced-colors: active) {
   .sc-option input { appearance: auto; }
   .sc-option input::before { display: none; }
@@ -482,6 +671,15 @@
 .sc-colour__swatch--dark { background: #5a1f18; }
 .sc-colour:has(input:checked) .sc-colour__swatch::after { content: "✓"; }
 .sc-share { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+/* While the image is still being drawn: a small spinner in the button */
+.sc-share [aria-busy="true"]::before {
+  content: "";
+  width: 1em; height: 1em;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: sc-spin 0.8s linear infinite;
+}
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sc-share [aria-busy="true"]::before { animation-duration: 2.4s; } }
 .sc-small { margin-top: 0.85rem; font-size: var(--fs-sm); }
 .sc-small:empty { display: none; }
 .sc-links { list-style: none; display: grid; gap: 0.6rem; }

@@ -13,6 +13,8 @@ scripts: ["/assets/js/self-check.js"]
   Styles: "Self-check" section in src/assets/css/components.css.
 -#}
 {%- set questions = (selfcheck.profile | selectattr("enabled")).concat(selfcheck.items | selectattr("enabled")) -%}
+{#- How many questions one visitor answers: AI users skip the non-user questions (and the other way round) -#}
+{%- set askedCount = (questions | rejectattr("nonUsersOnly")).length -%}
 {%- set domain = site.url | replace("https://", "") | replace("http://", "") -%}
 {%- set shareUrl = site.url + "/self-check/" -%}
 
@@ -23,7 +25,7 @@ scripts: ["/assets/js/self-check.js"]
   <section class="sc-start" data-screen="start" aria-labelledby="sc-start-title">
     <div>
       <ul class="sc-facts" aria-label="At a glance">
-        <li>{{ questions.length }} questions</li>
+        <li>{{ askedCount }} questions</li>
         <li>About 2 minutes</li>
       </ul>
       <h2 id="sc-start-title">Find your AI-at-work type</h2>
@@ -32,7 +34,7 @@ scripts: ["/assets/js/self-check.js"]
       <button class="button sc-button-light" type="button" data-action="start" hidden>Start the self-check</button>
     </div>
     <ol class="sc-steps">
-      <li><span><strong>Answer</strong> {{ questions.length }} quick questions</span></li>
+      <li><span><strong>Answer</strong> {{ askedCount }} quick questions</span></li>
       <li><span><strong>Compare</strong> yourself with employees across Switzerland</span></li>
       <li><span><strong>Share</strong> your personal card</span></li>
     </ol>
@@ -41,20 +43,23 @@ scripts: ["/assets/js/self-check.js"]
   {#- 2. Questions (one at a time) ------------------------------------- -#}
   <form class="sc-quiz" data-screen="quiz" aria-label="Self-check questions" novalidate hidden>
     <div class="sc-progress">
-      <p class="sc-progress__label" data-progress-label>Question 1 of {{ questions.length }}</p>
+      <p class="sc-progress__label" data-progress-label>Question 1 of {{ askedCount }}</p>
       <div class="sc-progress__track" aria-hidden="true"><span class="sc-progress__fill" data-progress-fill></span></div>
     </div>
 
     {%- for q in questions %}
-    <fieldset class="sc-question" data-code="{{ q.code }}"{% if q.usersOnly %} data-users-only{% endif %} hidden>
+    <fieldset class="sc-question" data-code="{{ q.code }}"{% if q.usersOnly %} data-users-only{% endif %}{% if q.nonUsersOnly %} data-non-users-only{% endif %}{% if q.multiple %} data-multiple{% endif %} hidden>
       <legend class="sc-question__legend">
         <span class="sc-question__topic">{{ q.construct }}</span>
         <span class="sc-question__text" tabindex="-1">{{ q.text }}</span>
+        {%- if q.hint %}
+        <span class="sc-question__hint">{{ q.hint }}</span>
+        {%- endif %}
       </legend>
       <div class="sc-options">
         {%- for option in selfcheck.scales[q.scale] %}
         <label class="sc-option">
-          <input type="radio" name="{{ q.code }}" value="{{ loop.index0 }}">
+          <input type="{{ "checkbox" if q.multiple else "radio" }}" name="{{ q.code }}" value="{{ loop.index0 }}">
           <span>{{ option }}</span>
         </label>
         {%- endfor %}
@@ -117,10 +122,19 @@ scripts: ["/assets/js/self-check.js"]
           <label class="sc-colour"><input type="radio" name="card-colour" value="dark"><span class="sc-colour__swatch sc-colour__swatch--dark" aria-hidden="true"></span>Dark red</label>
         </div>
         <div class="sc-share">
-          <button class="button button--primary" type="button" data-action="share" hidden>Share card</button>
-          <button class="button button--primary" type="button" data-action="download">Save image</button>
-          <a class="button button--ghost" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ shareUrl | urlencode }}" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-          <a class="button button--ghost" data-share="whatsapp" href="https://wa.me/?text={{ ('How do you compare? ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+          {#- Share card: attaches the PNG itself through the device's share menu where
+              the browser can share files; otherwise it copies or saves the image and
+              says that it has to be added by hand. Copy image: only shown where the
+              browser can't share files but can copy images. See self-check.js. -#}
+          <button class="button button--primary" type="button" data-action="share">Share card</button>
+          <button class="button button--ghost" type="button" data-action="download">Save image</button>
+          <button class="button button--ghost" type="button" data-action="copy" hidden>Copy image</button>
+          {#- Phones and tablets: these share the image itself through the share menu.
+              Computers: the image is saved and LinkedIn / WhatsApp opens, ready for
+              it to be added (data-saved = the note shown then). -#}
+          <a class="button button--ghost" data-share="linkedin" data-saved="Image saved to your downloads. In LinkedIn, add it to your post with the image button." href="https://www.linkedin.com/feed/?shareActive=true&amp;text={{ ('How do you compare? ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <button class="button button--ghost" type="button" data-share="instagram" hidden>Instagram</button>
+          <a class="button button--ghost" data-share="whatsapp" data-saved="Image saved to your downloads. In WhatsApp, attach it to your message." href="https://wa.me/?text={{ ('How do you compare? ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
         <p class="sc-small" data-share-status role="status"></p>
         <p class="sc-small muted">We don't store any data.</p>

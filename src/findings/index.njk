@@ -30,7 +30,7 @@ wide: true
 </section>
 
 <section aria-labelledby="themes-heading" class="section">
-  <h2 id="themes-heading">All themes</h2>
+  <h2 id="themes-heading">Explore all themes</h2>
   <div class="theme-grid">
     {%- set cardTitleOnly = true %}
     {%- for item in collections.themes %}{% if item.data.status != "upcoming" %}
@@ -39,10 +39,17 @@ wide: true
   </div>
 </section>
 
-<section aria-labelledby="upcoming-heading" class="section">
+{#- Coming next: new findings for the themes above (each theme's `comingNext`
+    list in its front matter), then themes of later waves (status: upcoming). -#}
+<section aria-labelledby="upcoming-heading" class="section" id="coming-next">
   <h2 id="upcoming-heading">Coming next</h2>
-  <p>Future waves of the survey will add new themes and show how things change over time.</p>
   <div class="theme-grid">
+    {%- for theme in collections.themes %}{% for next in theme.data.comingNext %}
+    <article class="theme-card theme-card--upcoming">
+      <p class="theme-card__meta"><span class="theme-card__num">{{ theme.data.order | pad }}</span> {{ theme.data.level or "Overview" }}</p>
+      <h3 class="theme-card__title">{{ next }}</h3>
+    </article>
+    {%- endfor %}{% endfor %}
     {%- for item in collections.themes %}{% if item.data.status == "upcoming" %}
     {% include "components/theme-card.njk" %}
     {%- endif %}{% endfor %}

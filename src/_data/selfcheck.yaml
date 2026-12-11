@@ -10,6 +10,8 @@
 #   text:      question wording as shown to visitors
 #   scale:     which answer scale to use (defined under `scales` below)
 #   usersOnly: true = only asked if the visitor uses AI at work (as in the survey)
+#   nonUsersOnly: true = only asked if the visitor doesn't use AI at work
+#   multiple:  true = several answers possible (tick boxes)
 #   card:      sentence on the result card. {p} is replaced by a percentage.
 #              more = the visitor is above most people, less = below most people
 #   link:      finding to read more about it (+ linkLabel = link text)
@@ -58,6 +60,18 @@ items:
     linkLabel: "How often people use AI at work"
     benchmark:                       # DEMO – invented numbers
       distribution: [40, 10, 10, 15, 15, 10]
+
+  # Asked right after the first question, only to visitors who don't use AI.
+  # No comparison on the result card (no benchmark).
+  - code: "NU01"
+    construct: "Reasons for not using AI"
+    text: "Why don't you use AI at work?"
+    hint: "Choose all that apply."
+    scale: "nonuse"
+    multiple: true
+    nonUsersOnly: true
+    enabled: true
+    benchmark: null
 
   - code: "BP01_02"
     construct: "Quality of work"
@@ -122,8 +136,8 @@ items:
     card:
       more: "More worried than {p} of employees"
       less: "More relaxed than {p} of employees"
-    link: "/findings/personal/#which-sectors-feel-most-threatened"
-    linkLabel: "Which sectors feel most threatened"
+    link: "/findings/differences/#age"
+    linkLabel: "Job worries by age and region"
     benchmark:                       # DEMO – invented numbers
       distribution: [20, 30, 20, 15, 10, 5]
 
@@ -218,6 +232,15 @@ scales:
     - "About once a week"
     - "Several times a week"
     - "Daily"
+  nonuse:                            # NU01_01 … NU01_09 (there is no NU01_04)
+    - "AI is not relevant to my type of work"
+    - "I don't have access to AI tools"
+    - "My organisation does not allow or encourage it"
+    - "I don't trust AI tools"
+    - "I prefer to work without AI"
+    - "I haven't had the opportunity to learn how to use AI effectively"
+    - "I don't want to be dependent on AI for my work"
+    - "Other"
   jobtype:
     - "Mostly office or knowledge-based work"
     - "A mix of physical/manual and office/knowledge-based tasks"

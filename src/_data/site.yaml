@@ -53,7 +53,7 @@ contact:
 # Social media profiles. Leave url empty ("") to hide an entry.
 social:
   - name: "LinkedIn"
-    url: ""
+    url: "https://www.linkedin.com/company/ai-and-people-at-work"
   - name: "Instagram"
     url: ""
   - name: "Bluesky"

@@ -1,68 +1,81 @@
 # ---------------------------------------------------------------------------
 # Research team (shown on /about/). Order here = order on the page.
+#   group: chair = Chair of Work and Organizational Psychology
+#          uzh   = UZH collaborators from other departments
+#   affiliation: shown under the name (left empty for the chair's team, whose
+#          group heading already says it)
 #   photo: file name in src/assets/img/team/ (leave empty to show initials)
 #   alt:   short description of the photo for screen readers (required if photo is set)
 # ---------------------------------------------------------------------------
 
 - name: "Prof. Laurenz L. Meier"
   initials: "LM"
-  affiliation: "Work and Organizational Psychology"
-  role: "TODO: role in the project"
-  photo: ""
-  alt: ""
-
-- name: "Prof. Eva Bittner"
-  initials: "EB"
-  affiliation: "Human-Centered Information Systems Engineering"
-  role: "TODO: role in the project"
-  photo: ""
-  alt: ""
-
-- name: "Prof. Georg Bauer"
-  initials: "GB"
-  affiliation: "Epidemiology, Biostatistics and Prevention"
-  role: "TODO: role in the project"
-  photo: ""
-  alt: ""
-
-- name: "Prof. Lauren Howe"
-  initials: "LH"
-  affiliation: "Business Administration"
+  group: "chair"
+  affiliation: ""
   role: "TODO: role in the project"
   photo: ""
   alt: ""
 
 - name: "Dr. Martin Tušl"
   initials: "MT"
-  affiliation: "TODO: affiliation"
-  role: "TODO: role in the project"
-  photo: ""
-  alt: ""
-
-- name: "Dr. Lucas Memmert"
-  initials: "LM"
-  affiliation: "TODO: affiliation"
+  group: "chair"
+  affiliation: ""
   role: "TODO: role in the project"
   photo: ""
   alt: ""
 
 - name: "Nick Kabrel"
   initials: "NK"
-  affiliation: "TODO: affiliation"
+  group: "chair"
+  affiliation: ""
   role: "TODO: role in the project"
   photo: ""
   alt: ""
 
 - name: "Salomé Dépraz"
   initials: "SD"
-  affiliation: "TODO: affiliation"
+  group: "chair"
+  affiliation: ""
   role: "TODO: role in the project"
   photo: ""
   alt: ""
 
 - name: "Thomas Walker"
   initials: "TW"
-  affiliation: "TODO: affiliation"
+  group: "chair"
+  affiliation: ""
+  role: "TODO: role in the project"
+  photo: ""
+  alt: ""
+
+- name: "Prof. Eva Bittner"
+  initials: "EB"
+  group: "uzh"
+  affiliation: "Human-Centered Information Systems Engineering"
+  role: "TODO: role in the project"
+  photo: ""
+  alt: ""
+
+- name: "Dr. Lucas Memmert"
+  initials: "LM"
+  group: "uzh"
+  affiliation: "Human-Centered Information Systems Engineering"
+  role: "TODO: role in the project"
+  photo: ""
+  alt: ""
+
+- name: "Prof. Lauren Howe"
+  initials: "LH"
+  group: "uzh"
+  affiliation: "Department of Business Administration and Center for Leadership in the Future of Work"
+  role: "TODO: role in the project"
+  photo: ""
+  alt: ""
+
+- name: "Prof. Georg Bauer"
+  initials: "GB"
+  group: "uzh"
+  affiliation: "Division of Public & Organizational Health, EBPI"
   role: "TODO: role in the project"
   photo: ""
   alt: ""

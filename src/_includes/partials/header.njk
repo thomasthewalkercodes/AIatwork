@@ -21,7 +21,7 @@
         <li>
           <a href="{{ item.url }}"
             {%- if page.url == item.url %} aria-current="page"
-            {%- elif page.url and page.url.startsWith(item.url) %} aria-current="true"{% endif %}>{{ item.title }}</a>
+            {%- elif page.url and item.url != "/" and page.url.startsWith(item.url) %} aria-current="true"{% endif %}>{{ item.title }}</a>
         </li>
         {%- endfor %}
       </ul>

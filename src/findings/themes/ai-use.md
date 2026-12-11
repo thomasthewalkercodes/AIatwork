@@ -3,15 +3,24 @@ title: AI use at work
 order: 1
 level: Overview
 reportChapter: 1
+comingNext:
+  - "Why some people don't use AI"
 summary: How widespread AI is in Swiss workplaces, how often people use it, which tools they rely on – and why some people don't use it at all.
 ---
+{% import "components/charts.njk" as charts %}
 
 ## How many employees use AI
 
 How common AI use at work is in Switzerland, and how this compares with other surveys at home and abroad.
 
-{% todo "Key figure + chart" %}
-- Large headline figure: share of employees who use AI at work.
+{{ charts.figures([
+  { value: 68, text: "of employees in Switzerland use AI tools such as ChatGPT, Microsoft Copilot or Claude at work" },
+  { value: 46, text: "use them regularly: daily or several times a week" }
+], "All respondents, n = 2,036.") }}
+
+For many, AI at work is still new: more than half of all users only started within the past year.
+
+{% todo "Chart" %}
 - Bar chart comparing recent surveys in Switzerland and other countries (report figure 1).
 - Short "Why surveys differ" info box in plain language (who was asked, what counts as use, weighting).
 {% endtodo %}
@@ -20,35 +29,19 @@ How common AI use at work is in Switzerland, and how this compares with other su
 
 How often users work with AI, and how this differs by type of work and position in the organisation.
 
+{{ charts.stacked([
+  { label: "No use", value: 32 },
+  { label: "Monthly or less", value: 14 },
+  { label: "About once a week", value: 8 },
+  { label: "Several times a week", value: 27 },
+  { label: "Every day", value: 19 }
+], [
+  { label: "Any use", value: 68 },
+  { label: "Regular use", value: 46, below: true }
+], "How often employees in Switzerland use AI at work. All respondents, n = 2,036.") }}
+
+Regular use is most common in office and knowledge work (65%) and rare in mostly physical work (10%).
+
 {% todo "Interactive chart" %}
-- Stacked bar: how often users work with AI (report figure 2).
 - Toggle buttons to switch the view: *by type of work* / *by position* (figures 3–4).
-{% endtodo %}
-
-## Tools and tasks
-
-Which AI tools people use, what they use them for, and how the size of the organisation shapes the tool landscape.
-
-{% todo "Chart" %}
-- Ranked bar chart of tools (figure 5).
-- Short list of the most common tasks (writing, research, summarising …).
-- Optional: small vs. large organisations side by side.
-{% endtodo %}
-
-## Asking vs. delegating
-
-Most people use AI conversationally. Letting AI complete multi-step tasks on its own ("agentic" use) is still less common.
-
-{% todo "Chart + explainer" %}
-- One-sentence explainer: what is the difference between conversational and agentic use?
-- Comparison chart plus breakdown by sector (figure 6).
-{% endtodo %}
-
-## Why some people don't use AI
-
-The reasons non-users give – and what might change their minds.
-
-{% todo "Chart" %}
-- Bar chart of reasons (figure 7).
-- Openness of non-users to start using AI, e.g. with training (figure 8).
 {% endtodo %}

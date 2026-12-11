@@ -3,11 +3,24 @@
 // How it works
 //   1. The questions are a normal form on the page (built from
 //      src/_data/selfcheck.yaml). This script shows them one at a time.
-//   2. Visitors who don't use AI skip the questions only AI users were asked.
+//   2. Visitors who don't use AI skip the questions only AI users were asked,
+//      and get the questions for non-users instead (data-non-users-only).
 //   3. The result card compares each answer with the benchmark values from the
 //      YAML file and picks an "AI-at-work type" (personas in the YAML file).
-//   4. "Save image" draws the same card on a canvas (1080 × 1920 px, the size of
-//      an Instagram story). "Share card" opens the phone's share menu.
+//   4. The same card is drawn once as a PNG on a canvas (1080 × 1920 px, the
+//      size of an Instagram story), again only if the card colour changes. All
+//      buttons below use this one image.
+//   5. "Share card" attaches the PNG itself through the device's share menu
+//      (Web Share API with files), so it lands in the post or message the
+//      visitor starts there. Browsers that can't share files: the image is
+//      copied (or else saved), with a note that it has to be added by hand.
+//      "Save image" downloads it; "Copy image" (only where sharing files isn't
+//      possible) puts it on the clipboard.
+//   6. LinkedIn, Instagram, WhatsApp: on phones and tablets they open the share
+//      menu with the image itself. On computers the image is saved and LinkedIn
+//      / WhatsApp opens in a new tab, ready for the image to be added (a website
+//      can't attach an image to a post on another website). Instagram is only
+//      offered on phones and tablets.
 //
 // Privacy: everything stays in the browser. Answers are never sent anywhere
 // and nothing is stored (no cookies, no localStorage).
@@ -41,7 +54,10 @@
   const startButton = start.querySelector('[data-action="start"]');
   const shareButton = result.querySelector('[data-action="share"]');
   const downloadButton = result.querySelector('[data-action="download"]');
+  const copyButton = result.querySelector('[data-action="copy"]');
+  const linkedinLink = result.querySelector('[data-share="linkedin"]');
   const whatsappLink = result.querySelector('[data-share="whatsapp"]');
+  const appButtons = [...result.querySelectorAll("[data-share]")];
   const shareStatus = result.querySelector("[data-share-status]");
   const statList = result.querySelector("[data-stats]");
   const deck = result.querySelector(".sc-deck");
@@ -49,6 +65,7 @@
   let step = 0;          // position in the list of questions this visitor is asked
   let current = null;    // { persona, stats } of the last result
   let image = null;      // Promise of the PNG of the last result
+  let imageBlob = null;  // the same PNG once it is ready
 
   // JavaScript works: swap the "needs JavaScript" note for the start button
   start.querySelector("[data-nojs]").hidden = true;
@@ -63,9 +80,10 @@
   };
   const isNonUser = () => answerOf(data.result?.usageItem) === 0;
 
-  // The questions this visitor is asked (AI users get a few more)
+  // The questions this visitor is asked (AI users and non-users get different ones)
   const activeQuestions = () =>
-    questions.filter((fs) => !("usersOnly" in fs.dataset) || !isNonUser());
+    questions.filter((fs) => !((isNonUser() ? "usersOnly" : "nonUsersOnly") in fs.dataset));
+  const isAnswered = (fs) => fs.querySelector("input:checked") !== null;
 
   // ---------------------------------------------------------------------------
   // Screens and steps
@@ -100,8 +118,10 @@
     event.preventDefault();
     const active = activeQuestions();
     const question = active[step];
-    if (answerOf(question.dataset.code) === null) {
-      hint.textContent = "Please choose an answer to continue.";
+    if (!isAnswered(question)) {
+      hint.textContent = "multiple" in question.dataset
+        ? "Please choose at least one answer to continue."
+        : "Please choose an answer to continue.";
       question.querySelector("input").focus();
       return;
     }
@@ -254,9 +274,9 @@
     const asked = new Set(activeQuestions().map((fs) => fs.dataset.code));
     for (const li of result.querySelectorAll(".sc-links [data-code]")) li.hidden = !asked.has(li.dataset.code);
 
-    whatsappLink.href =
-      "https://wa.me/?text=" +
-      encodeURIComponent(`My AI-at-work type: ${persona.name}. How do you compare? ${shareUrl}`);
+    const text = encodeURIComponent(shareText(persona));
+    whatsappLink.href = `https://wa.me/?text=${text}`;
+    linkedinLink.href = `https://www.linkedin.com/feed/?shareActive=true&text=${text}`;
     shareStatus.textContent = "";
 
     result.classList.remove("is-revealed");
@@ -274,7 +294,7 @@
     );
 
     // Prepare the image now, so "Share" can open the share menu right away
-    image = renderImage(current);
+    prepareImage();
   };
 
   // Card colour (coral | dark): the colours themselves are set in the CSS
@@ -282,7 +302,7 @@
     radio.addEventListener("change", () => {
       deck.dataset.variant = radio.value;
       shareStatus.textContent = "";
-      if (current) image = renderImage(current);
+      if (current) prepareImage();
     });
   }
 
@@ -540,8 +560,30 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Share & download
+  // Share, save, copy
   // ---------------------------------------------------------------------------
+  function shareText(persona) {
+    return `My AI-at-work type: ${persona.name}. How do you compare? ${shareUrl}`;
+  }
+
+  // Draws the PNG once; `image` is the Promise, `imageBlob` the finished file
+  function prepareImage() {
+    imageBlob = null;
+    const promise = renderImage(current).then((blob) => {
+      if (!blob) throw new Error("The image couldn't be created.");
+      if (image === promise) imageBlob = blob;
+      return blob;
+    });
+    promise.catch(() => {}); // errors are reported when a button is used
+    image = promise;
+  }
+
+  const toFile = (blob) => new File([blob], fileName, { type: "image/png" });
+  const say = (text) => {
+    shareStatus.textContent = text;
+  };
+
+  // What this browser can do
   const canShareFiles = (() => {
     try {
       return !!navigator.canShare?.({ files: [new File([""], fileName, { type: "image/png" })] });
@@ -549,36 +591,112 @@
       return false;
     }
   })();
-  if (canShareFiles) {
-    shareButton.hidden = false;
-    downloadButton.classList.replace("button--primary", "button--ghost");
-  }
+  const canCopyImage = !!(navigator.clipboard?.write && window.ClipboardItem);
+  // Phones and tablets: their share menu lists the apps (LinkedIn, Instagram, …)
+  const isPhone = canShareFiles && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  copyButton.hidden = canShareFiles || !canCopyImage;
 
-  shareButton.addEventListener("click", async () => {
+  // The finished PNG. If it is still being drawn, the button shows a spinner.
+  const getImage = async (button) => {
+    if (imageBlob) return imageBlob;
+    button.setAttribute("aria-busy", "true");
+    say("Preparing your image …");
     try {
-      const blob = await image;
-      await navigator.share({
-        files: [new File([blob], fileName, { type: "image/png" })],
-        title: "My AI at work",
-        text: `My AI-at-work type: ${current.persona.name}. How do you compare? ${shareUrl}`,
-      });
-    } catch (error) {
-      if (error.name !== "AbortError") shareStatus.textContent = "Sharing didn't work. Try “Save image” instead.";
+      return await image;
+    } finally {
+      button.removeAttribute("aria-busy");
     }
-  });
+  };
 
-  downloadButton.addEventListener("click", async () => {
+  const saveImage = async (button, done = "Image saved. Look for it in your downloads.") => {
     try {
-      const blob = await image;
+      const blob = await getImage(button);
       const url = URL.createObjectURL(blob);
       const link = Object.assign(document.createElement("a"), { href: url, download: fileName });
       document.body.append(link);
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
-      shareStatus.textContent = "Image saved. Look for it in your downloads.";
+      say(done);
+      return true;
     } catch {
-      shareStatus.textContent = "Sorry, the image couldn't be created in this browser.";
+      say("Sorry, the image couldn't be created in this browser.");
+      return false;
     }
-  });
+  };
+
+  // The clipboard gets the image (or the promise of it) right away, while the
+  // click still counts as the visitor's action – some browsers require that
+  const copyImage = async (button, done = "Image copied. Paste it into your post or message (Ctrl+V, or ⌘V on a Mac).") => {
+    const ready = !!imageBlob;
+    if (!ready) {
+      button.setAttribute("aria-busy", "true");
+      say("Preparing your image …");
+    }
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": imageBlob || image })]);
+      say(done);
+      return true;
+    } catch (error) {
+      say(error?.name === "NotAllowedError"
+        ? "Your browser didn't allow copying the image. Use “Save image” instead."
+        : "Copying didn't work in this browser. Use “Save image” instead.");
+      return false;
+    } finally {
+      if (!ready) button.removeAttribute("aria-busy");
+    }
+  };
+
+  // Without file sharing: copy the image (or else save it) and say what to do
+  const shareByHand = (button) => {
+    const note = "Your browser can't attach the image to a post directly.";
+    if (canCopyImage) {
+      return copyImage(button, `${note} It's copied instead: paste it into your post or message (Ctrl+V, or ⌘V on a Mac).`);
+    }
+    return saveImage(button, `${note} It's saved to your downloads instead: add it to your post by hand.`);
+  };
+
+  // Opens the share menu with the PNG itself as a file (not a link)
+  const shareImage = async (button, appName) => {
+    if (!canShareFiles) return shareByHand(button);
+    let data;
+    try {
+      // No waiting if the image is ready: the share menu must open straight from the click
+      const blob = imageBlob || (await getImage(button));
+      data = { files: [toFile(blob)], title: "My AI at work", text: shareText(current.persona) };
+    } catch {
+      say("Sorry, the image couldn't be created in this browser.");
+      return;
+    }
+    // e.g. the file is too big for this device's share menu
+    if (!navigator.canShare(data)) return shareByHand(button);
+    say(appName ? `Choose ${appName} in the share menu.` : "");
+    try {
+      await navigator.share(data);
+      say("Done. Finish your post or message in the app you chose.");
+    } catch (error) {
+      if (error.name === "AbortError") say("Sharing cancelled.");
+      else if (error.name === "NotAllowedError") say("Your browser didn't allow sharing just now. Try again, or use “Save image”.");
+      else say("Sharing didn't work. Use “Save image” instead.");
+    }
+  };
+
+  shareButton.addEventListener("click", () => shareImage(shareButton));
+  downloadButton.addEventListener("click", () => saveImage(downloadButton));
+  copyButton.addEventListener("click", () => copyImage(copyButton));
+
+  // LinkedIn, Instagram, WhatsApp
+  const appNames = { linkedin: "LinkedIn", instagram: "Instagram", whatsapp: "WhatsApp" };
+  for (const button of appButtons) {
+    if (button.dataset.share === "instagram") button.hidden = !isPhone;
+    button.addEventListener("click", (event) => {
+      if (isPhone) {
+        event.preventDefault();
+        shareImage(button, appNames[button.dataset.share]);
+      } else {
+        // The link opens in a new tab as usual; the image goes to the downloads
+        saveImage(button, button.dataset.saved);
+      }
+    });
+  }
 })();

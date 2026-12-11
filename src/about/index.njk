@@ -1,46 +1,46 @@
 ---
 layout: layouts/page.njk
-title: About the study
-description: Mission, story and team behind the AI & People at Work study at the University of Zurich.
+title: About
+description: The team and partners behind the AI & People at Work study at the University of Zurich.
 ---
-{#- Opening text from the report. XXXX = placeholder until the report is published. -#}
+{#- Opening text from the report. -#}
 <p>AI &amp; People at Work is an annual survey examining how artificial intelligence (AI) is transforming the working lives of employees in Switzerland. By AI we mean generative AI tools that people deliberately use for a work task, such as ChatGPT, Claude or Microsoft Copilot.</p>
-<p>The study is led by the <a href="{{ site.organisation.url }}">{{ site.organisation.unit }}</a> at the {{ site.organisation.name }} in cooperation with UZH collaborators from other departments and the <a href="{{ site.hub.url }}">{{ site.hub.name }}</a>. The first wave was carried out in October 2026 among XXXX employed people in the German-, French- and Italian-speaking parts of Switzerland. The sample was drawn by quotas for age, gender and language region, and all results are weighted to the Swiss workforce by occupation, education, age and gender.</p>
-<p>Beyond who uses AI and how, the study looks at what AI means for people on four levels: for themselves, for their interactions with colleagues, for how they perceive their organisation, and for society.</p>
-
-<section class="section flow" aria-labelledby="mission-heading">
-  <h2 id="mission-heading">Looking ahead</h2>
-  <p>Future waves will show how these experiences develop over time: whether AI use keeps spreading or levels off, whether teams and organisations develop shared rules for it, and whether today's worries about skills ease or grow as AI becomes more firmly established in Swiss workplaces.</p>
-</section>
-
-<section class="section" aria-labelledby="story-heading">
-  <h2 id="story-heading">Our story</h2>
-  {% todo "Text" %}
-How the project started, who is involved, and what's planned for the coming waves. Optional: a simple timeline (first wave 2026 → annual repetition).
-  {% endtodo %}
-</section>
+<p>The study is led by the <a href="{{ site.organisation.url }}">{{ site.organisation.unit }}</a> at the {{ site.organisation.name }} in cooperation with UZH collaborators from other departments and the <a href="{{ site.hub.url }}">{{ site.hub.name }}</a>.</p>
 
 <section class="section" aria-labelledby="team-heading">
   <h2 id="team-heading">The team</h2>
-  <p>The study is led by the <a href="{{ site.organisation.url }}">{{ site.organisation.unit }}</a> at the {{ site.organisation.name }} in cooperation with partner research groups and the <a href="{{ site.hub.url }}">{{ site.hub.name }}</a>.</p>
+  {#- Two groups, as in the report: the chair's team and UZH collaborators (team.yaml → group) -#}
+  {%- for group in [{ key: "chair", title: site.organisation.unit | replace("Chair of ", "") }, { key: "uzh", title: "UZH collaborators" }] %}
+  <h3 class="team-group">{{ group.title }}</h3>
   <ul class="team-grid">
-    {%- for person in team %}
+    {%- for person in team %}{% if person.group == group.key %}
     <li class="team-card">
       {%- if person.photo %}
       <img class="team-card__photo" src="/assets/img/team/{{ person.photo }}" alt="{{ person.alt }}" width="160" height="160" loading="lazy">
       {%- else %}
       <span class="team-card__photo team-card__photo--initials" aria-hidden="true">{{ person.initials }}</span>
       {%- endif %}
-      <h3 class="team-card__name">{{ person.name }}</h3>
+      <h4 class="team-card__name">{{ person.name }}</h4>
+      {%- if person.affiliation %}
       <p class="team-card__affiliation">{{ person.affiliation }}</p>
+      {%- endif %}
     </li>
-    {%- endfor %}
+    {%- endif %}{% endfor %}
   </ul>
+  {%- endfor %}
 </section>
 
 <section class="section flow" aria-labelledby="partners-heading">
   <h2 id="partners-heading">Partners</h2>
   <p><a href="{{ site.hub.url }}"><img class="partner-logo" src="/assets/img/{{ site.hub.logo }}" alt="{{ site.hub.name }}" width="207" height="153"></a></p>
+  {#- Text from UZH.ai -#}
+  <h3>About UZH.ai</h3>
+  <p>AI &amp; People at Work is supported by <strong>UZH.ai</strong>, the University of Zurich's central hub for artificial intelligence. UZH.ai connects researchers, educators and students across all seven faculties and works with external partners to put AI research into practice.</p>
+  <p>Work is one area where this breadth matters. Understanding how AI changes a job takes technical expertise, insight into how people and organizations work, and the experience of the people doing the job. AI &amp; People at Work brings these perspectives together to study where employees find AI useful, what makes adoption difficult and how managers can support their teams.</p>
+  <p><a href="{{ site.hub.url }}">Explore what we do</a></p>
+  <h3>Partner with us</h3>
+  <p>UZH.ai works with companies, public institutions and other organizations on questions they want to investigate with UZH. Through AI &amp; People at Work, employers can discuss findings with the research team, contribute questions from their own workplaces and explore how to track changes in employee experience over time. Across UZH.ai's wider partnerships, organizations can collaborate with researchers in fields ranging from computer science and medicine to business, law and the humanities. Joint projects bring together UZH's research expertise, computing infrastructure and student talent with partners' practical experience.</p>
+  <p><a href="https://www.ai.uzh.ch/en/contact.html">Discuss a partnership with UZH.ai</a></p>
 </section>
 
 <section class="section flow" id="take-part" aria-labelledby="take-part-heading">

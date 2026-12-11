@@ -7,7 +7,6 @@
 <section class="wm-hero" aria-labelledby="hero-title">
   <div class="container wm-hero__grid">
     <div class="wm-hero__text">
-      <p class="wm-chip">{{ home.hero.kicker }}</p>
       <h1 id="hero-title">{{ home.hero.title }}</h1>
       <p class="lead">{{ home.hero.lead }}</p>
       <div class="button-row">
@@ -35,14 +34,30 @@
         {%- for card in home.cards.facts %}
         <article class="wm-deck__card" data-pos="{{ loop.index0 }}">
           <div class="wm-deck__content">
-            <p class="wm-deck__kicker">{{ card.kicker }}</p>
             <p class="wm-deck__title">{{ card.title }}</p>
-            {%- if card.bars %}
-            <ul class="wm-deck__bars">
-              {%- for bar in card.bars %}
-              <li><span>{{ bar.label }}</span><span class="wm-deck__bar wm-deck__bar--{{ loop.index }}" aria-hidden="true"></span><strong>{{ bar.value }}</strong></li>
+            {%- if card.text %}
+            <p class="wm-deck__text">{{ card.text }}</p>
+            {%- endif %}
+            {%- if card.visual == "europe" %}
+            {% include "components/europe-map.njk" %}
+            {%- elif card.visual == "work" %}
+            {% include "components/drawing-work.njk" %}
+            {%- endif %}
+            {%- if card.bars or card.groups %}
+            <div class="wm-deck__data">
+              {%- for group in (card.groups or [{ bars: card.bars }]) %}
+              {%- if group.title %}<p class="wm-deck__group">{{ group.title }}</p>{% endif %}
+              <ul class="wm-deck__bars">
+                {%- for bar in group.bars %}
+                {%- if bar.value is number %}
+                <li><span>{{ bar.label }}</span><span class="wm-deck__bar wm-deck__bar--{{ loop.index }}" data-v="{{ bar.value }}" aria-hidden="true"></span><strong>{{ bar.value }}%</strong></li>
+                {%- else %}
+                <li><span>{{ bar.label }}</span><span class="wm-deck__bar wm-deck__bar--{{ loop.index }}" aria-hidden="true"></span><strong>{{ bar.value }}</strong></li>
+                {%- endif %}
+                {%- endfor %}
+              </ul>
               {%- endfor %}
-            </ul>
+            </div>
             {%- endif %}
             {%- if card.link %}
             <a class="wm-deck__link" href="{{ card.link.url }}">{{ card.link.label }} <span aria-hidden="true">→</span></a>
@@ -73,45 +88,43 @@
   </div>
 </section>
 
+<section class="wm-duo container" aria-label="Regions and new findings">
+  <article class="wm-card" id="map">
+    <h2>{{ home.map.title }}</h2>
+    <p>{{ home.map.text }}</p>
+    {%- set mapStats = home.map.stats %}
+    {%- set mapNotes = home.map.notes %}
+    {% include "components/swiss-map.njk" %}
+    <a class="button button--ghost" href="{{ home.map.url }}">{{ home.map.cta }}</a>
+  </article>
+  {#- Report + "stay up to date" in one card: findings come out step by step -#}
+  <article class="wm-card wm-card--tint wm-updates">
+    <h2>{{ home.updates.title }}</h2>
+    <p>{{ home.updates.text }}</p>
+    {#- Becomes a button as soon as the LinkedIn address is set in site.yaml → social -#}
+    {%- set linkedin = (site.social | groupby("name")).LinkedIn | first %}
+    {%- if linkedin and linkedin.url %}
+    <a class="button button--primary" href="{{ linkedin.url }}">{% include "components/icon-linkedin.njk" %}{{ home.updates.follow }}</a>
+    {%- else %}
+    <p>{{ home.updates.follow }}</p>
+    {%- endif %}
+    <a class="wm-updates__link" href="{{ home.updates.next.url }}">{{ home.updates.next.label }} <span aria-hidden="true">→</span></a>
+  </article>
+</section>
+
 <section class="wm-selfcheck container" aria-labelledby="sc-title">
   <div class="wm-selfcheck__panel">
     <div class="wm-selfcheck__intro">
       <h2 id="sc-title">{{ home.selfcheck.title }}</h2>
-      <a class="button wm-button-light" href="/self-check/#start">{{ home.selfcheck.cta }}</a>
+      <div class="wm-selfcheck__start">
+        <a class="button wm-button-light" href="/self-check/#start">{{ home.selfcheck.cta }}</a>
+        {% include "components/drawing-card.njk" %}
+      </div>
     </div>
     <ol class="wm-steps">
       <li><span><strong>Answer</strong> a few quick questions – about 2&nbsp;minutes</span></li>
       <li><span><strong>Compare</strong> yourself with employees across Switzerland</span></li>
       <li><span><strong>Share</strong> your mini-report</span></li>
     </ol>
-  </div>
-</section>
-
-<section class="wm-duo container" aria-label="Regions, report and newsletter">
-  <article class="wm-card" id="map">
-    <p class="kicker">{{ home.map.kicker }}</p>
-    <h2>{{ home.map.title }}</h2>
-    <p>{{ home.map.text }}</p>
-    <div class="wm-map-ph" aria-hidden="true"><span>Interactive map – coming soon</span></div>
-    <a class="button button--ghost" href="{{ home.map.url }}">{{ home.map.cta }}</a>
-  </article>
-  <div class="wm-duo__stack">
-    <article class="wm-card wm-card--tint">
-      <p class="kicker">{{ home.report.kicker }}</p>
-      <h2>{{ home.report.title }}</h2>
-      <p>{{ home.report.text }}</p>
-      <a class="button button--primary" href="/report/">{{ home.report.cta }}</a>
-    </article>
-    <article class="wm-card">
-      <p class="kicker">{{ home.newsletter.kicker }}</p>
-      <h2>{{ home.newsletter.title }}</h2>
-      {#- Becomes a button as soon as the LinkedIn address is set in site.yaml → social -#}
-      {%- set linkedin = site.social | selectattr("name", "equalto", "LinkedIn") | first %}
-      {%- if linkedin and linkedin.url %}
-      <a class="button button--ghost" href="{{ linkedin.url }}">{{ home.newsletter.follow }}</a>
-      {%- else %}
-      <p>{{ home.newsletter.follow }}</p>
-      {%- endif %}
-    </article>
   </div>
 </section>
