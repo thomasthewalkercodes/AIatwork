@@ -124,17 +124,9 @@ scripts: ["/assets/js/self-check.js"]
         <div class="sc-share">
           {#- Share card: attaches the PNG itself through the device's share menu where
               the browser can share files; otherwise it copies or saves the image and
-              says that it has to be added by hand. Copy image: only shown where the
-              browser can't share files but can copy images. See self-check.js. -#}
+              says that it has to be added by hand. See self-check.js. -#}
           <button class="button button--primary" type="button" data-action="share">Share card</button>
           <button class="button button--ghost" type="button" data-action="download">Save image</button>
-          <button class="button button--ghost" type="button" data-action="copy" hidden>Copy image</button>
-          {#- Phones and tablets: these share the image itself through the share menu.
-              Computers: the image is saved and LinkedIn / WhatsApp opens, ready for
-              it to be added (data-saved = the note shown then). -#}
-          <a class="button button--ghost" data-share="linkedin" data-saved="Image saved to your downloads. In LinkedIn, add it to your post with the image button." href="https://www.linkedin.com/feed/?shareActive=true&amp;text={{ ('How do you compare? ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-          <button class="button button--ghost" type="button" data-share="instagram" hidden>Instagram</button>
-          <a class="button button--ghost" data-share="whatsapp" data-saved="Image saved to your downloads. In WhatsApp, attach it to your message." href="https://wa.me/?text={{ ('How do you compare? ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
         <p class="sc-small" data-share-status role="status"></p>
         <p class="sc-small muted">We don't store any data.</p>

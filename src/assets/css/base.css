@@ -267,6 +267,7 @@ code {
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
 }
 .page-header h1 { max-width: 20ch; margin-bottom: 1rem; }
+.page-header--hidden-title { padding-bottom: 0; }   /* hideTitle: only the space above stays */
 .page-body { padding-bottom: 1rem; }
 
 .prose { max-width: 46rem; }

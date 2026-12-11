@@ -4,7 +4,7 @@ order: 1
 level: Overview
 reportChapter: 1
 comingNext:
-  - "Why some people don't use AI"
+  - "Why some employees don't use AI"
 summary: How widespread AI is in Swiss workplaces, how often people use it, which tools they rely on – and why some people don't use it at all.
 ---
 {% import "components/charts.njk" as charts %}

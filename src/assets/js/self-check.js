@@ -12,15 +12,11 @@
 //      buttons below use this one image.
 //   5. "Share card" attaches the PNG itself through the device's share menu
 //      (Web Share API with files), so it lands in the post or message the
-//      visitor starts there. Browsers that can't share files: the image is
-//      copied (or else saved), with a note that it has to be added by hand.
-//      "Save image" downloads it; "Copy image" (only where sharing files isn't
-//      possible) puts it on the clipboard.
-//   6. LinkedIn, Instagram, WhatsApp: on phones and tablets they open the share
-//      menu with the image itself. On computers the image is saved and LinkedIn
-//      / WhatsApp opens in a new tab, ready for the image to be added (a website
-//      can't attach an image to a post on another website). Instagram is only
-//      offered on phones and tablets.
+//      visitor starts there (LinkedIn, Instagram, WhatsApp, … – whatever the
+//      device offers). Browsers that can't share files: the image is copied
+//      (or else saved), with a note that it has to be added by hand. A website
+//      can't attach an image to a post on another website. "Save image"
+//      downloads it.
 //
 // Privacy: everything stays in the browser. Answers are never sent anywhere
 // and nothing is stored (no cookies, no localStorage).
@@ -54,10 +50,6 @@
   const startButton = start.querySelector('[data-action="start"]');
   const shareButton = result.querySelector('[data-action="share"]');
   const downloadButton = result.querySelector('[data-action="download"]');
-  const copyButton = result.querySelector('[data-action="copy"]');
-  const linkedinLink = result.querySelector('[data-share="linkedin"]');
-  const whatsappLink = result.querySelector('[data-share="whatsapp"]');
-  const appButtons = [...result.querySelectorAll("[data-share]")];
   const shareStatus = result.querySelector("[data-share-status]");
   const statList = result.querySelector("[data-stats]");
   const deck = result.querySelector(".sc-deck");
@@ -274,9 +266,6 @@
     const asked = new Set(activeQuestions().map((fs) => fs.dataset.code));
     for (const li of result.querySelectorAll(".sc-links [data-code]")) li.hidden = !asked.has(li.dataset.code);
 
-    const text = encodeURIComponent(shareText(persona));
-    whatsappLink.href = `https://wa.me/?text=${text}`;
-    linkedinLink.href = `https://www.linkedin.com/feed/?shareActive=true&text=${text}`;
     shareStatus.textContent = "";
 
     result.classList.remove("is-revealed");
@@ -360,7 +349,7 @@
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d");
-    const pad = 9 * U;
+    const pad = 12 * U;   // same as the padding of .sc-card in the CSS
     const inner = W - 2 * pad;
     const canSpace = "letterSpacing" in ctx;
 
@@ -418,7 +407,7 @@
     ctx.globalAlpha = 1;
 
     // Dashed label "Fictional type …"
-    y += 2.6 * 1.4 * U + 8 * U;
+    y += 2.6 * 1.4 * U + 5 * U;
     setFont(700, 2.9);
     const label = card.querySelector(".sc-card__label").textContent.trim();
     const labelW = ctx.measureText(label).width + 5.4 * U;  // padding 2 × 2.2 + border 2 × 0.5
@@ -475,9 +464,9 @@
 
     // Stats (anchored above the footer, like margin-top: auto in the CSS)
     const rowH = 2.5 * 1.4 * U + 0.6 * U + 3.7 * 1.25 * 1.2 * U + 1.6 * U + 3.4 * U;
-    const gap = 3.4 * U;
+    const gap = 2.4 * U;
     const legendH = 2.4 * 1.4 * U + 3 * U;
-    y = H - pad - footH - 6 * U - stats.length * rowH - (stats.length - 1) * gap - legendH;
+    y = H - pad - footH - 4 * U - stats.length * rowH - (stats.length - 1) * gap - legendH;
 
     // Legend
     setFont(700, 2.4);
@@ -592,9 +581,7 @@
     }
   })();
   const canCopyImage = !!(navigator.clipboard?.write && window.ClipboardItem);
-  // Phones and tablets: their share menu lists the apps (LinkedIn, Instagram, …)
-  const isPhone = canShareFiles && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-  copyButton.hidden = canShareFiles || !canCopyImage;
+  let copyRefused = false; // set once the browser refuses to copy an image
 
   // The finished PNG. If it is still being drawn, the button shows a spinner.
   const getImage = async (button) => {
@@ -627,7 +614,8 @@
 
   // The clipboard gets the image (or the promise of it) right away, while the
   // click still counts as the visitor's action – some browsers require that
-  const copyImage = async (button, done = "Image copied. Paste it into your post or message (Ctrl+V, or ⌘V on a Mac).") => {
+  // quiet = don't report a failure (Share then saves the image instead)
+  const copyImage = async (button, done = "Image copied. Paste it into your post or message (Ctrl+V, or ⌘V on a Mac).", quiet = false) => {
     const ready = !!imageBlob;
     if (!ready) {
       button.setAttribute("aria-busy", "true");
@@ -638,26 +626,33 @@
       say(done);
       return true;
     } catch (error) {
-      say(error?.name === "NotAllowedError"
-        ? "Your browser didn't allow copying the image. Use “Save image” instead."
-        : "Copying didn't work in this browser. Use “Save image” instead.");
+      // Some browsers (e.g. those built into other apps) refuse to copy images:
+      // don't try again there
+      if (error?.name === "NotAllowedError") copyRefused = true;
+      if (!quiet) {
+        say(error?.name === "NotAllowedError"
+          ? "Your browser didn't allow copying the image. Use “Save image” instead."
+          : "Copying didn't work in this browser. Use “Save image” instead.");
+      }
       return false;
     } finally {
       if (!ready) button.removeAttribute("aria-busy");
     }
   };
 
-  // Without file sharing: copy the image (or else save it) and say what to do
-  const shareByHand = (button) => {
+  // Without file sharing: copy the image (or, if that's not possible or not
+  // allowed, save it) and say what to do
+  const shareByHand = async (button) => {
     const note = "Your browser can't attach the image to a post directly.";
-    if (canCopyImage) {
-      return copyImage(button, `${note} It's copied instead: paste it into your post or message (Ctrl+V, or ⌘V on a Mac).`);
+    if (canCopyImage && !copyRefused) {
+      const copied = await copyImage(button, `${note} It's copied instead: paste it into your post or message (Ctrl+V, or ⌘V on a Mac).`, true);
+      if (copied) return true;
     }
     return saveImage(button, `${note} It's saved to your downloads instead: add it to your post by hand.`);
   };
 
   // Opens the share menu with the PNG itself as a file (not a link)
-  const shareImage = async (button, appName) => {
+  const shareImage = async (button) => {
     if (!canShareFiles) return shareByHand(button);
     let data;
     try {
@@ -670,7 +665,7 @@
     }
     // e.g. the file is too big for this device's share menu
     if (!navigator.canShare(data)) return shareByHand(button);
-    say(appName ? `Choose ${appName} in the share menu.` : "");
+    say("");
     try {
       await navigator.share(data);
       say("Done. Finish your post or message in the app you chose.");
@@ -683,20 +678,4 @@
 
   shareButton.addEventListener("click", () => shareImage(shareButton));
   downloadButton.addEventListener("click", () => saveImage(downloadButton));
-  copyButton.addEventListener("click", () => copyImage(copyButton));
-
-  // LinkedIn, Instagram, WhatsApp
-  const appNames = { linkedin: "LinkedIn", instagram: "Instagram", whatsapp: "WhatsApp" };
-  for (const button of appButtons) {
-    if (button.dataset.share === "instagram") button.hidden = !isPhone;
-    button.addEventListener("click", (event) => {
-      if (isPhone) {
-        event.preventDefault();
-        shareImage(button, appNames[button.dataset.share]);
-      } else {
-        // The link opens in a new tab as usual; the image goes to the downloads
-        saveImage(button, button.dataset.saved);
-      }
-    });
-  }
 })();

@@ -4,12 +4,13 @@ layout: layouts/base.njk
 {#-
   Standard content page.
   Front matter: title, kicker (small label above the title), lead (intro sentence),
-  wide (true = content may use the full page width instead of a reading column)
+  wide (true = content may use the full page width instead of a reading column),
+  hideTitle (true = the title is only read out by screen readers, not shown)
 -#}
-<header class="page-header">
+<header class="page-header{% if hideTitle %} page-header--hidden-title{% endif %}">
   <div class="container">
     {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
-    <h1>{{ title }}</h1>
+    <h1{% if hideTitle %} class="visually-hidden"{% endif %}>{{ title }}</h1>
     {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
   </div>
 </header>

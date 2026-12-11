@@ -108,7 +108,7 @@
 .theme-content h2:first-child { margin-top: 0; }
 .footnote { font-size: var(--fs-sm); color: var(--c-muted); }
 .take-part__poster { width: 100%; height: auto; border-radius: var(--radius-l); box-shadow: var(--shadow); }
-.partner-logo { height: 3.5rem; width: auto; }
+.partner-logo { height: 6rem; width: auto; }
 /* Space between paragraphs, lists, buttons and images inside a longer section */
 .flow > * + * { margin-top: 1rem; }
 .flow > h3 + * { margin-top: 0.35rem; }
@@ -556,7 +556,7 @@
   position: relative; z-index: 1;
   display: flex; flex-direction: column;
   min-height: 177.78cqi;              /* 9 : 16, like an Instagram story */
-  padding: 2rem; padding: 9cqi;
+  padding: 2rem; padding: 12cqi;   /* wide red margin, so the shared image isn't cut off */
   overflow: hidden;
   border-radius: var(--radius-l);
   background: var(--card-bg); color: var(--card-ink);
@@ -581,7 +581,7 @@
    (4.1 % left, 9.9 % top), so the logo lines up with the text. self-check.js uses the same numbers. */
 .sc-card__logo { width: 58cqi; max-width: none; height: auto; margin: -2.32cqi 0 0 -2.4cqi; }
 .sc-card__kicker { font-size: 2.6cqi; opacity: 0.85; }
-.sc-card__who { margin-top: 8cqi; }
+.sc-card__who { margin-top: 5cqi; }
 /* Dashed label: the type is made up, not a real classification */
 .sc-card__label {
   width: fit-content;
@@ -602,7 +602,7 @@
 .sc-key { display: inline-block; flex: none; width: 2.4cqi; height: 2.4cqi; border-radius: 50%; }
 .sc-key--you { background: var(--card-me); }
 .sc-key--avg { margin-left: 2cqi; border: 0.5cqi solid #fff; }
-.sc-card__list { list-style: none; display: grid; gap: 3.4cqi; }
+.sc-card__list { list-style: none; display: grid; gap: 2.4cqi; }
 .sc-stat__label { font-size: 2.5cqi; opacity: 0.85; }
 .sc-stat__phrase { margin-top: 0.6cqi !important; font-size: 3.7cqi; font-weight: 700; line-height: 1.2; }
 .sc-stat__num { font-size: 1.25em; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -613,7 +613,7 @@
 .sc-track__dot--avg { width: 2.6cqi; height: 2.6cqi; border: 0.55cqi solid #fff; background: var(--card-bg); }
 .sc-track__dot--you { width: 3.4cqi; height: 3.4cqi; background: var(--card-me); box-shadow: 0 0 0 0.55cqi var(--card-bg); }
 /* Footer: UZH and UZH.ai Hub logos left, website right (self-check.js draws the same) */
-.sc-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 2cqi; margin-top: 6cqi; }
+.sc-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 2cqi; margin-top: 4cqi; }
 .sc-card__partners { display: flex; align-items: center; gap: 3.5cqi; }
 .sc-card__uzh { height: 5.6cqi; width: auto; max-width: none; }
 .sc-card__hub { height: 5cqi; width: auto; max-width: none; }

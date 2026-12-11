@@ -94,6 +94,7 @@
     <p>{{ home.map.text }}</p>
     {%- set mapStats = home.map.stats %}
     {%- set mapNotes = home.map.notes %}
+    {%- set mapHint = false %}{# the text above the map already says it #}
     {% include "components/swiss-map.njk" %}
     <a class="button button--ghost" href="{{ home.map.url }}">{{ home.map.cta }}</a>
   </article>
@@ -104,7 +105,7 @@
     {#- Becomes a button as soon as the LinkedIn address is set in site.yaml → social -#}
     {%- set linkedin = (site.social | groupby("name")).LinkedIn | first %}
     {%- if linkedin and linkedin.url %}
-    <a class="button button--primary" href="{{ linkedin.url }}">{% include "components/icon-linkedin.njk" %}{{ home.updates.follow }}</a>
+    <a class="button button--primary" href="{{ linkedin.url }}">{{ home.updates.follow }}{% include "components/icon-linkedin.njk" %}</a>
     {%- else %}
     <p>{{ home.updates.follow }}</p>
     {%- endif %}

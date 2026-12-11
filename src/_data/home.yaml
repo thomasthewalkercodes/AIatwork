@@ -116,7 +116,7 @@ map:
   title: "Is there an AI Röstigraben?"
   text: >-
     Explore how employees in the German-, French- and Italian-speaking parts of
-    Switzerland see AI at work.
+    Switzerland see AI at work by pointing at a language region.
   cta: "Explore the regions"
   url: "/findings/differences/#the-ai-roestigraben"
   # Results per language region, shown below the map when someone points at a

@@ -2,6 +2,7 @@
 layout: layouts/page.njk
 title: The report
 description: The AI & People at Work report 2026 – what's in it and when it comes out.
+hideTitle: true
 ---
 {%- set linkedin = (site.social | groupby("name")).LinkedIn | first %}
 
@@ -12,34 +13,22 @@ description: The AI & People at Work report 2026 – what's in it and when it co
   </div>
   <div class="download-card__body">
     <h2>{{ site.report.title }}</h2>
-    <p>Swiss Study on Employees' Experiences of Working with AI · {{ site.report.wave }} · PDF</p>
+    <p>Study on the Swiss employee workforce · {{ site.report.wave }}</p>
     {%- if site.report.available %}
     <a class="button button--primary" href="{{ site.report.file }}" download>Download the report (PDF)</a>
     {%- else %}
     {#- Until the PDF is ready (site.yaml → report.available) -#}
-    <p>The report comes out later. Until then, we publish the findings step by step on this website, and the report will grow the same way: it starts with what we have so far, and we keep adding to it.</p>
+    <p>The first part of the report is already public. We publish further findings step by step on this website, and the report will grow the same way: it starts with what we have so far, and we keep adding to it. Follow us on LinkedIn to get notified whenever something new is out.</p>
     {#- The report so far: the PDF goes to site.yaml → report.file -#}
     <div class="button-row">
       {%- if linkedin and linkedin.url %}
-      <a class="button button--primary" href="{{ linkedin.url }}">{% include "components/icon-linkedin.njk" %}Follow us on LinkedIn</a>
+      <a class="button button--primary" href="{{ linkedin.url }}">Follow us on LinkedIn{% include "components/icon-linkedin.njk" %}</a>
       {%- endif %}
       <a class="button button--ghost" href="{{ site.report.file }}" download>Download the report (PDF)</a>
     </div>
-    {%- if linkedin and linkedin.url %}
-    <p class="muted">We post there whenever something new is out.</p>
-    {%- endif %}
     {%- endif %}
   </div>
 </div>
-
-<section class="section" aria-labelledby="contents-heading">
-  <h2 id="contents-heading">What's inside</h2>
-  <ol class="contents-list">
-    {%- for item in collections.themes %}{% if item.data.status != "upcoming" %}
-    <li><a href="{{ item.url }}">{{ item.data.title }}</a>{% if item.data.level and item.data.level != "Overview" %} <span class="muted">· {{ item.data.level }}</span>{% endif %}</li>
-    {%- endif %}{% endfor %}
-  </ol>
-</section>
 
 <section class="section flow" aria-labelledby="method-heading">
   <h2 id="method-heading">How the study works</h2>
@@ -81,7 +70,7 @@ A "copy" button for the citation, plus DOI if the report gets one.
 <section class="section" aria-labelledby="waves-heading">
   <h2 id="waves-heading">All waves</h2>
   <ul class="wave-list">
-    <li><strong>Wave 1 · 2026</strong> – {% if site.report.available %}<a href="{{ site.report.file }}">PDF</a>{% else %}coming soon{% endif %}</li>
+    <li><strong>Wave 1 · 2026</strong> – {% if site.report.available %}<a href="{{ site.report.file }}">PDF</a>{% else %}the first part is out, and more is added step by step{% endif %}</li>
     <li class="muted"><strong>Wave 2 · 2027</strong> – planned</li>
   </ul>
 </section>

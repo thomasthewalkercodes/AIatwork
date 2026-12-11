@@ -309,6 +309,7 @@
 
 /* Page header: kicker as a pill, big friendly headline */
 .theme-warm .page-header { padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem); }
+.theme-warm .page-header--hidden-title { padding-bottom: 0; }
 .theme-warm .page-header .kicker {
   display: inline-block;
   padding: 0.35rem 0.9rem;

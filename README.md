@@ -132,9 +132,8 @@ The two marks are the bars, circles and sparkles from the official files, withou
 - an "AI-at-work type" (e.g. *The Explorer*), based on how often people use AI and whether they see more benefits or risks. The card labels it "Fictional type · for illustration only";
 - one line per question ("More open than XX % of AI users") with a small track: ● me vs. ○ the average;
 - two card colours (Coral, Dark red), switched under the card. The colours are CSS variables on `.sc-deck` in `components.css`; the saved image reads them from there;
-- The card is drawn once as a 1080 × 1920 PNG (Instagram story size) on the visitor's device; all buttons use that image. No server is involved.
-- **Share card** attaches the PNG itself through the device's share menu (Web Share API with files), so it lands in the post or message started there. Where the browser can't share files, it copies the image (or else saves it) and tells the visitor to add it by hand. **Save image** downloads it; **Copy image** (only where sharing files isn't possible) puts it on the clipboard.
-- LinkedIn, Instagram and WhatsApp: on phones and tablets they share the image itself (through the share menu); on computers the image is saved and LinkedIn / WhatsApp opens, ready for it to be added. Instagram is only offered on phones and tablets.
+- The card is drawn once as a 1080 × 1920 PNG (Instagram story size) on the visitor's device; both buttons use that image. No server is involved.
+- **Share card** attaches the PNG itself through the device's share menu (Web Share API with files), so it lands in the post or message started there (LinkedIn, Instagram, WhatsApp, … – whatever the device offers). Where the browser can't share files, it copies the image (or else saves it) and tells the visitor to add it by hand. **Save image** downloads it.
 
 Everything runs in the browser: answers are never sent or stored.
 
