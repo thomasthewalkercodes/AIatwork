@@ -50,7 +50,6 @@ scripts: ["/assets/js/self-check.js"]
     {%- for q in questions %}
     <fieldset class="sc-question" data-code="{{ q.code }}"{% if q.usersOnly %} data-users-only{% endif %}{% if q.nonUsersOnly %} data-non-users-only{% endif %}{% if q.multiple %} data-multiple{% endif %} hidden>
       <legend class="sc-question__legend">
-        <span class="sc-question__topic">{{ q.construct }}</span>
         <span class="sc-question__text" tabindex="-1">{{ q.text }}</span>
         {%- if q.hint %}
         <span class="sc-question__hint">{{ q.hint }}</span>

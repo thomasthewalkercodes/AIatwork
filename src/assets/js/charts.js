@@ -9,6 +9,9 @@
 // Lists with data-better="higher" or "lower" also get a colour for each
 // number (data-tone): good = best of the rows, mid = in between, bad = worst.
 // Escape or tapping somewhere else closes the sentence again.
+// The language map (swiss-map.js) sends "map:region" when a region is picked:
+// charts with rows for the regions (.chart-big) then show that region's number
+// large over their faded bars.
 
 (() => {
   let current = null; // the part that is lit up
@@ -70,5 +73,12 @@
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") close();
+  });
+
+  const bigs = document.querySelectorAll(".chart-big");
+  document.addEventListener("map:region", (event) => {
+    const { region } = event.detail;
+    if (region && bigs.length) close();
+    for (const big of bigs) big.classList.toggle("is-on", big.dataset.region === region);
   });
 })();

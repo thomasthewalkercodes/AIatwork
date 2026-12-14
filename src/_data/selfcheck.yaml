@@ -6,14 +6,16 @@
 # 4 questions below (keep it short – about a minute).
 #
 #   code:      item code in the survey data set
-#   construct: short label (shown on the result card)
+#   construct: short label (for the visit statistics; not shown on the card)
 #   text:      question wording as shown to visitors
 #   scale:     which answer scale to use (defined under `scales` below)
 #   usersOnly: true = only asked if the visitor uses AI at work (as in the survey)
 #   nonUsersOnly: true = only asked if the visitor doesn't use AI at work
 #   multiple:  true = several answers possible (tick boxes)
 #   card:      sentence on the result card. {p} is replaced by a percentage.
-#              more = the visitor is above most people, less = below most people
+#              more = the visitor's answer is higher than most people's
+#              ({p} = share with a lower answer), less = lower than most
+#              ({p} = share with a higher answer)
 #   link:      finding to read more about it (+ linkLabel = link text)
 #   benchmark: comparison values – share of people (in %) who chose each
 #              answer, in the same order as the answer scale.
@@ -55,8 +57,8 @@ items:
     usersOnly: false
     enabled: true
     card:
-      more: "More often than {p} of employees"
-      less: "Less often than {p} of employees"
+      more: "{p} use AI less often than you"
+      less: "{p} use AI more often than you"
     link: "/findings/ai-use/#ai-in-everyday-work"
     linkLabel: "How often people use AI at work"
     benchmark:                       # DEMO – invented numbers
@@ -113,8 +115,8 @@ items:
     usersOnly: false
     enabled: true
     card:
-      more: "More optimistic than {p} of employees"
-      less: "More cautious than {p} of employees"
+      more: "{p} see more risks in AI than you"
+      less: "{p} see more benefits in AI than you"
     link: "/findings/differences/#the-ai-roestigraben"
     linkLabel: "Benefits vs. risks by language region"
     benchmark:                       # DEMO – invented numbers
@@ -135,8 +137,8 @@ items:
     usersOnly: false
     enabled: true
     card:
-      more: "More worried than {p} of employees"
-      less: "More relaxed than {p} of employees"
+      more: "{p} feel safer in their job than you"
+      less: "{p} worry more about their job than you"
     link: "/findings/differences/#age"
     linkLabel: "Job worries by age and region"
     benchmark:                       # DEMO – invented numbers
@@ -173,8 +175,8 @@ items:
     usersOnly: true
     enabled: true
     card:
-      more: "More open than {p} of AI users"
-      less: "More discreet than {p} of AI users"
+      more: "{p} are more discreet about AI than you"
+      less: "{p} are more open about AI than you"
     link: "/findings/colleagues/#hide-and-seek"
     linkLabel: "Hide and seek: how open people are about AI"
     benchmark:                       # DEMO – invented numbers

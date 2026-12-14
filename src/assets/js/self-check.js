@@ -196,7 +196,6 @@
         return {
           ...c,
           code: item.code,
-          label: item.construct,
           ends: data.scaleEnds?.[item.scale] || [scale[0], scale[scale.length - 1]],
           answerText: scale[answer],
           avgText: scale[c.avgIndex],
@@ -240,7 +239,7 @@
     line.append(avg, you);
     track.append(el("span", "sc-track__end", s.ends[0]), line, el("span", "sc-track__end", s.ends[1]));
 
-    li.append(el("p", "sc-stat__label", s.label), phrase, track);
+    li.append(phrase, track);
     return li;
   };
 
@@ -463,10 +462,11 @@
     }
 
     // Footer (from the bottom up): UZH and UZH.ai Hub logos left, website right
-    const footH = 5.6 * U;
+    const whoEnd = y; // end of the type's description
+    const footH = 3.8 * 1.2 * U + 2 * 1.2 * U; // website pill: text + padding (CSS .sc-card__site)
     const footY = H - pad - footH / 2; // vertical middle of the footer line
     let fx = pad;
-    for (const [selector, height, gapAfter] of [[".sc-card__uzh", 5.6, 3.5], [".sc-card__hub", 5, 0]]) {
+    for (const [selector, height, gapAfter] of [[".sc-card__uzh", 7, 4], [".sc-card__hub", 6.2, 0]]) {
       const img = card.querySelector(selector);
       try {
         await img.decode();
@@ -479,20 +479,23 @@
       }
     }
     ctx.textBaseline = "middle";
-    setFont(800, 3);
+    setFont(800, 3.8);
     const site = card.querySelector(".sc-card__site").textContent.trim();
-    const siteW = ctx.measureText(site).width + 5.2 * U;
+    const siteW = ctx.measureText(site).width + 6 * U;
     roundRect(ctx, W - pad - siteW, footY - footH / 2, siteW, footH, footH / 2);
     ctx.fillStyle = me;
     ctx.fill();
     ctx.fillStyle = meInk;
-    ctx.fillText(site, W - pad - siteW + 2.6 * U, footY);
+    ctx.fillText(site, W - pad - siteW + 3 * U, footY);
 
-    // Stats (anchored above the footer, like margin-top: auto in the CSS)
-    const rowH = 2.5 * 1.4 * U + 0.6 * U + 3.7 * 1.25 * 1.2 * U + 1.6 * U + 3.4 * U;
+    // Stats: the free space is shared between above the stats and above the
+    // footer, like the two margin-top: auto in the CSS (at least 6 U and 4 U)
+    const rowH = 3.7 * 1.25 * 1.2 * U + 1.6 * U + 3.4 * U;
     const gap = 2.4 * U;
     const legendH = 2.4 * 1.4 * U + 3 * U;
-    y = H - pad - footH - 4 * U - stats.length * rowH - (stats.length - 1) * gap - legendH;
+    const statsH = legendH + stats.length * rowH + (stats.length - 1) * gap;
+    const free = Math.max(0, H - pad - footH - 4 * U - statsH - 6 * U - whoEnd);
+    y = whoEnd + 6 * U + free / 2;
 
     // Legend
     setFont(700, 2.4);
@@ -511,16 +514,8 @@
     y += legendH;
 
     for (const st of stats) {
-      // Label
-      ctx.fillStyle = ink;
-      ctx.globalAlpha = 0.85;
-      ctx.textBaseline = "top";
-      setFont(700, 2.5, true);
-      ctx.fillText(st.label.toUpperCase(), pad, y);
-      ctx.globalAlpha = 1;
-      y += 2.5 * 1.4 * U + 0.6 * U;
-
       // Sentence with a bigger number (shrinks to fit if needed)
+      ctx.fillStyle = ink;
       const [before, after = ""] = st.template.split("{p}");
       const num = percent(st.p);
       let size = 3.7;

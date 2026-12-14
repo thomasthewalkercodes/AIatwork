@@ -7,6 +7,9 @@
   Results per region in the pop-up (optional): set `mapStats` (and `mapNotes`)
   before the include, e.g. {% set mapStats = home.map.stats %} – see home.yaml → map.
   Set `mapHint = false` to leave out "Point at a language region" under the map.
+  The regions wiggle very slightly each time the map scrolls into view.
+  Bar charts with rows for the regions (charts.bars, `map: "de"`) show the
+  picked region's numbers large.
   Shapes: src/_data/swissmap.json (official FSO boundaries, see "source" there).
   Script: src/assets/js/swiss-map.js – add it to the page's `scripts`.
   Styles: "Language map" in src/assets/css/components.css.

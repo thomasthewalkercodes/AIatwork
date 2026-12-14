@@ -29,8 +29,10 @@
 {%- endmacro %}
 
 {#- Horizontal bars, one small chart per group (side by side on wide screens).
-    groups: [{ title, say, better, rows: [{ label, value, indicative }] }]
+    groups: [{ title, say, better, rows: [{ label, value, indicative, map }] }]
     indicative: true = small group, shown hatched and greyed out
+    map: "de", "fr" or "it" = this row is a language region: pointing at that
+      region on the language map shows its number large over the faded bars
     say: sentence shown over this group's bars
     options (optional): { rows: { "<row label>": "sentence", … }, hint: "…" }
       Pointing at a row lights up the rows with the same label in all groups
@@ -46,7 +48,9 @@
 {%- for r in g.rows -%}
 <li class="chart-bars__row{% if r.indicative %} is-indicative{% endif %}" data-value="{{ r.value }}"{% if rowSay[r.label] %} data-show="{{ r.label }}" data-key="{{ r.label }}"{% if firstGroup %} tabindex="0"{% endif %}{% endif %}><span class="chart-bars__label">{{ r.label }}</span><span class="chart-bars__track" aria-hidden="true"><span class="chart-bars__bar" data-v="{{ r.value }}"></span></span><span class="chart-bars__value">{{ r.value }}%</span></li>
 {%- endfor -%}
-</ul>{% if g.say %}<p class="chart-say">{{ g.say | safe }}</p>{% endif %}</div></div>
+</ul>{% if g.say %}<p class="chart-say">{{ g.say | safe }}</p>{% endif %}
+{%- for r in g.rows %}{% if r.map %}<p class="chart-big" data-region="{{ r.map }}" aria-hidden="true">{{ r.value }}%{% if r.indicative %}*{% endif %}</p>{% endif %}{% endfor -%}
+</div></div>
 {%- endfor -%}
 </div>
 {%- if rowSay -%}

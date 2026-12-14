@@ -4,8 +4,17 @@
 // results, if the page has them) next to the pointer. The raising itself is
 // CSS: the figure gets data-active="de|fr|it" ("Language map" in components.css).
 // On touch screens the pop-up stays until you tap somewhere else; Escape closes it.
+// Each change is also sent as a "map:region" event (detail.region = "de", "fr",
+// "it" or null), so charts.js can show that region's numbers in the charts.
+//
+// Wiggle: each time the map scrolls into view, the language regions wiggle very
+// slightly, to show that the map can be explored. No wiggling for people who
+// have reduced motion turned on.
 
 (() => {
+  const WIGGLE_MS = 1000; // length of the wiggle incl. delays (CSS ch-map-wiggle)
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
   for (const map of document.querySelectorAll("[data-swiss-map]")) {
     const svg = map.querySelector("svg");
     const tip = map.querySelector("[data-map-tip]");
@@ -20,6 +29,7 @@
     const show = (region) => {
       if (region === active) return;
       active = region;
+      map.dispatchEvent(new CustomEvent("map:region", { bubbles: true, detail: { region } }));
       if (!region) {
         delete map.dataset.active;
         say.textContent = "";
@@ -111,5 +121,26 @@
       pick.addEventListener("click", open);
       pick.addEventListener("blur", () => show(null));
     }
+
+    // Wiggle each time the map comes into view (see the top of this file): once
+    // most of it is on screen, and again only after it has left the screen
+    let stopTimer = 0;
+    let inView = false;
+    const wiggle = () => {
+      if (active || calm.matches) return;
+      map.classList.remove("is-wiggling");
+      void map.offsetWidth; // restart the animation
+      map.classList.add("is-wiggling");
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => map.classList.remove("is-wiggling"), WIGGLE_MS);
+    };
+    new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.6 && !inView) {
+        inView = true;
+        wiggle();
+      } else if (!entry.isIntersecting) {
+        inView = false;
+      }
+    }, { threshold: [0, 0.6] }).observe(svg);
   }
 })();

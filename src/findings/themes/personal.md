@@ -19,12 +19,10 @@ AI helps people work faster. But is the time they save really theirs?
   { value: 42, text: "say the time they save is mostly absorbed by more work or higher expectations" }
 ]) }}
 
-Those whose saved time is absorbed by more work or higher expectations also more often report feeling mentally exhausted (37% compared with 26% of the other users).
-
 {{ charts.barList([
-  { say: "Most work faster with AI, but for many the time saved goes into more work.", rows: [
-    { label: "AI tools allow me to complete tasks faster than before", value: 88 },
-    { label: "The time I save through AI is mostly absorbed by increased workload or expectations", value: 42 },
-    { label: "My manager or clients expect more output from me because I have access to AI tools", value: 19 }
+  { title: "Faster work and where the saved time goes", say: "Most work faster with AI, but for many the time saved goes into more work.", rows: [
+    { label: "Complete tasks faster with AI", value: 88 },
+    { label: "Saved time mostly goes into more work or higher expectations", value: 42 },
+    { label: "Manager or clients expect more output because of AI", value: 19 }
   ] }
-], "Share who agree. AI users, n = 1,615.") }}
+], "Share of AI users who agree, n = 1,615.") }}

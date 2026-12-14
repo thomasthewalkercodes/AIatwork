@@ -43,6 +43,7 @@ Among AI users, 85% of those aged 16 to 34 feel confident using AI tools effecti
 
 Employees in German- and French-speaking Switzerland\* use AI at work about equally often (68% and 71%). But they see it differently: 74% in German-speaking Switzerland view the use of AI at work positively, compared with 65% in French-speaking Switzerland. Employees in French-speaking Switzerland are also more likely to worry that AI could make their job redundant (25% versus 18%), and they less often report clear rules and adequate training at work.
 
+{% set mapHint = false %}
 {% include "components/swiss-map.njk" %}
 
 {% todo "Map" %}
@@ -51,16 +52,16 @@ Employees in German- and French-speaking Switzerland\* use AI at work about equa
 
 {{ charts.bars([
   { title: "Overall, I view the use of AI at work positively", say: "Most view AI positively, German-speaking regions the most.", rows: [
-    { label: "German-speaking", value: 74 }, { label: "French-speaking", value: 65 }, { label: "Italian-speaking*", value: 81, indicative: true }
+    { label: "German-speaking", value: 74, map: "de" }, { label: "French-speaking", value: 65, map: "fr" }, { label: "Italian-speaking*", value: 81, indicative: true, map: "it" }
   ] },
   { title: "The benefits of AI at work outweigh the risks", say: "French-speaking regions see fewer benefits that outweigh the risks.", rows: [
-    { label: "German-speaking", value: 57 }, { label: "French-speaking", value: 46 }, { label: "Italian-speaking*", value: 54, indicative: true }
+    { label: "German-speaking", value: 57, map: "de" }, { label: "French-speaking", value: 46, map: "fr" }, { label: "Italian-speaking*", value: 54, indicative: true, map: "it" }
   ] },
   { title: "I am worried that AI could make my current job redundant", say: "The French-speaking region is more worried about job redundancy.", rows: [
-    { label: "German-speaking", value: 18 }, { label: "French-speaking", value: 25 }, { label: "Italian-speaking*", value: 15, indicative: true }
+    { label: "German-speaking", value: 18, map: "de" }, { label: "French-speaking", value: 25, map: "fr" }, { label: "Italian-speaking*", value: 15, indicative: true, map: "it" }
   ] },
   { title: "I am concerned about the environmental impact of AI (e.g., energy and water use)", say: "Both regions are highly concerned about the environmental impact of AI.", rows: [
-    { label: "German-speaking", value: 71 }, { label: "French-speaking", value: 75 }, { label: "Italian-speaking*", value: 67, indicative: true }
+    { label: "German-speaking", value: 71, map: "de" }, { label: "French-speaking", value: 75, map: "fr" }, { label: "Italian-speaking*", value: 67, indicative: true, map: "it" }
   ] }
 ], "Share who agree, by language region. All respondents, n = 2,036.") }}
 
