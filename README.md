@@ -4,7 +4,7 @@ Public website for the **AI & People at Work** study (University of Zurich, Chai
 
 **Status:** the findings pages show the first results from the media release draft (December 2026; **under embargo until it is published**). Where results are still missing, dashed **"To build"** boxes describe what still needs to be implemented. The self-check works end to end, but with **invented demo values** (see below).
 
-Built with [Eleventy](https://www.11ty.dev/), a simple static site generator. The output is plain HTML/CSS, so the site is fast and secure and doesn't need a server or a database. There are no cookies, no analytics and no third-party requests. Fonts are self-hosted.
+Built with [Eleventy](https://www.11ty.dev/), a simple static site generator. The output is plain HTML/CSS, so the site is fast and secure and doesn't need a server or a database. There are no cookies and no third-party requests apart from GoatCounter's visit statistics (no cookies, no personal data). Fonts are self-hosted.
 
 ---
 
@@ -135,7 +135,7 @@ The two marks are the bars, circles and sparkles from the official files, withou
 - The card is drawn once as a 1080 × 1920 PNG (Instagram story size) on the visitor's device; both buttons use that image. No server is involved.
 - **Share card** attaches the PNG itself through the device's share menu (Web Share API with files), so it lands in the post or message started there (LinkedIn, Instagram, WhatsApp, … – whatever the device offers). Where the browser can't share files, it copies the image (or else saves it) and tells the visitor to add it by hand. **Save image** downloads it.
 
-Everything runs in the browser: answers are never sent or stored.
+The card is made in the browser. Answers are only counted anonymously with GoatCounter (how often each answer was chosen), see Privacy below.
 
 **Demo data:** the comparison values in `selfcheck.yaml` are invented round numbers, clearly marked there. The card and the result page no longer say "Demo data" (the card shows the website address instead), so shared cards don't show that the values are invented. Replace them with the weighted survey results before launch, then set `demo: false`.
 
@@ -155,6 +155,6 @@ One-time setup on GitHub:
 
 ## Principles
 
-- **Privacy:** no cookies, no analytics, no external scripts, fonts or embeds. A Content Security Policy in `src/_includes/layouts/base.njk` blocks anything that isn't loaded from this website. If you add a service later (form, newsletter), add its domain there and describe it on the privacy page.
+- **Privacy:** no cookies and no external fonts or embeds. The only external script is GoatCounter's visit counter (`site.yaml` → `goatcounter`; empty = off), which uses no cookies and stores no personal data. It also counts self-check events, without anything that identifies the visitor: card shown (`self-check-card`), Share card pressed (`self-check-share`) and each answer given (`self-check-answer/<question code>/<answer number>`, sent when the card is shown). Details: top of `src/assets/js/self-check.js`. A Content Security Policy in `src/_includes/layouts/base.njk` blocks anything else that isn't loaded from this website. If you add a service later (form, newsletter), add its domain there and describe it on the privacy page.
 - **Accessibility (WCAG 2.2 AA):** semantic HTML, skip link, keyboard navigation, visible focus, AA colour contrast in all three designs, reduced motion respected. Every chart needs a text summary and a data table, and must never rely on colour alone.
 - **Works without JavaScript:** JavaScript only adds extras (mobile menu, self-check, map).

@@ -50,6 +50,11 @@ contact:
   media: "TODO@uzh.ch"              # TODO: media contact address
   mediaPerson: "TODO: name, role"   # TODO: who answers media requests
 
+# Visit statistics with GoatCounter (no cookies, no personal data). The address
+# comes from goatcounter.com → Site code. Leave empty ("") to switch it off.
+# Visits from localhost (the preview on your computer) are not counted.
+goatcounter: "https://dangernoodle.goatcounter.com/count"
+
 # Social media profiles. Leave url empty ("") to hide an entry.
 social:
   - name: "LinkedIn"

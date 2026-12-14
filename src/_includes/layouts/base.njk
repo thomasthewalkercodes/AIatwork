@@ -18,10 +18,12 @@
   {%- if noindex or site.noindex %}
   <meta name="robots" content="noindex, nofollow">{% endif %}
 
-  {#- Security & privacy: only load files from this website (no trackers,
-      no third-party fonts or scripts). If you add an external service later
-      (e.g. a form provider), add its domain here. -#}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  {#- Security & privacy: only load files from this website (no third-party
+      fonts), plus GoatCounter's visit statistics if site.yaml → goatcounter is
+      set. If you add an external service later (e.g. a form provider), add its
+      domain here. -#}
+  {%- set gcHost = site.goatcounter | replace("/count", "") if site.goatcounter else "" %}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:{% if gcHost %} {{ gcHost }}{% endif %}; style-src 'self'; script-src 'self'{% if gcHost %} https://gc.zgo.at{% endif %}; font-src 'self'; connect-src 'self'{% if gcHost %} {{ gcHost }}{% endif %}; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   {#- Social previews (LinkedIn, WhatsApp, …). TODO: add a 1200×630 share image. -#}
@@ -38,6 +40,10 @@
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/themes/{{ activeTheme }}.css">
+  {%- if site.goatcounter %}
+  {#- Visit statistics (site.yaml → goatcounter): no cookies, no personal data -#}
+  <script data-goatcounter="{{ site.goatcounter }}" async src="https://gc.zgo.at/count.js"></script>
+  {%- endif %}
 </head>
 <body class="theme-{{ activeTheme }}{% if bodyClass %} {{ bodyClass }}{% endif %}">
   <a class="skip-link" href="#main">Skip to content</a>

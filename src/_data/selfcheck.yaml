@@ -29,8 +29,9 @@
 demo: true
 
 intro: >-
-  See how your experience compares with employees across Switzerland. Your
-  answers are never stored.
+  See how your experience compares with employees across Switzerland. We
+  count the answers anonymously for our statistics, without anything that
+  identifies you.
 
 # How the result card picks your "AI-at-work type" (see `personas` below)
 result:

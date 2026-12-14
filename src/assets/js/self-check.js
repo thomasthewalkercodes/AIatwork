@@ -18,10 +18,23 @@
 //      can't attach an image to a post on another website. "Save image"
 //      downloads it.
 //
-// Privacy: everything stays in the browser. Answers are never sent anywhere
-// and nothing is stored (no cookies, no localStorage).
+// Privacy: the card is made in the browser; nothing is stored on the device
+// (no cookies, no localStorage).
+//
+// Statistics: GoatCounter (see base.njk) counts events, each one on its own and
+// without anything that identifies the visitor:
+//   "self-check-card"               someone got their card
+//   "self-check-share"              someone pressed Share card
+//   "self-check-answer/<code>/<n>"  an answer, sent when the card is shown
+//                                   (e.g. self-check-answer/AI03_01/4; the
+//                                   title says the question and answer in words)
+// They show up as events in the GoatCounter dashboard. Nothing is counted if
+// the counter is switched off (site.yaml → goatcounter), blocked, or on the
+// preview (localhost). Privacy texts: privacy page, selfcheck.yaml → intro.
 
 (() => {
+  const countEvent = (path, title) => window.goatcounter?.count?.({ path, title, event: true });
+
   const app = document.getElementById("self-check-app");
   const dataEl = document.getElementById("selfcheck-data");
   if (!app || !dataEl) return;
@@ -253,7 +266,20 @@
     requestAnimationFrame(tick);
   };
 
+  // One event per answer given (several for "choose all that apply")
+  const countAnswers = () => {
+    for (const fs of activeQuestions()) {
+      const item = itemsByCode.get(fs.dataset.code);
+      const scale = data.scales[item?.scale] || [];
+      for (const input of fs.querySelectorAll("input:checked")) {
+        countEvent(`self-check-answer/${fs.dataset.code}/${input.value}`, `${item?.construct || fs.dataset.code}: ${scale[input.value] ?? input.value}`);
+      }
+    }
+  };
+
   const showResult = () => {
+    countEvent("self-check-card", "Self-check: card shown");
+    countAnswers();
     const persona = personaFor();
     const stats = buildStats();
     current = { persona, stats };
@@ -676,6 +702,9 @@
     }
   };
 
-  shareButton.addEventListener("click", () => shareImage(shareButton));
+  shareButton.addEventListener("click", () => {
+    countEvent("self-check-share", "Self-check: Share card pressed");
+    shareImage(shareButton);
+  });
   downloadButton.addEventListener("click", () => saveImage(downloadButton));
 })();
