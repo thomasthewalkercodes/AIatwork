@@ -46,9 +46,13 @@ layout: layouts/base.njk
   </article>
 </div>
 
-<nav class="container theme-pager" aria-label="More themes">
-  {% if nav.prev %}<a class="theme-pager__link theme-pager__link--prev" href="{{ nav.prev.url }}"><span>Previous theme</span>{{ nav.prev.data.title }}</a>{% else %}<span></span>{% endif %}
-  {% if nav.next %}<a class="theme-pager__link theme-pager__link--next" href="{{ nav.next.url }}"><span>Next theme</span>{{ nav.next.data.title }}</a>{% endif %}
+<nav class="container theme-pager" aria-labelledby="pager-heading">
+  <h2 id="pager-heading" class="theme-pager__title">Want to know more?</h2>
+  <div class="theme-pager__links">
+    {% if nav.prev %}<a class="theme-pager__link theme-pager__link--prev" href="{{ nav.prev.url }}"><span>Previous theme</span>{{ nav.prev.data.title }}</a>{% else %}<span></span>{% endif %}
+    <a class="theme-pager__link theme-pager__link--all" href="/findings/"><span>Overview</span>All themes</a>
+    {% if nav.next %}<a class="theme-pager__link theme-pager__link--next" href="{{ nav.next.url }}"><span>Next theme</span>{{ nav.next.data.title }}</a>{% else %}<span></span>{% endif %}
+  </div>
 </nav>
 
 {% include "components/selfcheck-cta.njk" %}

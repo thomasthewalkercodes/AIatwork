@@ -71,16 +71,16 @@
 .wm-hero__grid { display: grid; gap: 3rem; align-items: center; }
 @media (min-width: 60rem) { .wm-hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; } }
 .wm-hero h1 { font-size: clamp(2.5rem, 1.4rem + 4vw, 4.4rem); line-height: 1.05; margin-bottom: 1.25rem; max-width: 15ch; }
-.wm-hero .lead { margin-bottom: 2rem; color: var(--c-muted); }
+.wm-hero .lead { margin-bottom: 2.75rem; color: var(--c-muted); }
 .wm-trust {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 0.85rem;
-  margin-top: 2.25rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem;
+  margin-top: 3rem;
   color: var(--c-muted); font-size: var(--fs-sm);
 }
 .wm-trust a { color: var(--c-text); font-size: var(--fs-lg); text-decoration: none; }
 .wm-trust a:hover { text-decoration: underline; }
-.wm-trust__logo { height: 3rem; width: auto; }
-.wm-trust .wm-trust__logo--hub { height: 2.3rem; margin-left: 0.75rem; }
+.wm-trust__logo { height: 3.5rem; width: auto; }
+.wm-trust .wm-trust__logo--hub { height: 2.7rem; margin-left: 1rem; }
 
 /* Pile of cards next to the title. Click a card (or "Next card") to see the
    next one – src/assets/js/home-deck.js moves the cards between the places. */
@@ -150,7 +150,12 @@
    shapes are filled with the red so the one in front hides the one behind */
 .wm-drawing { display: block; height: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .wm-drawing rect, .wm-drawing__tools path { fill: var(--c-accent); }
-.wm-drawing--work { width: min(100%, 15rem); margin-inline: auto; }
+.wm-drawing--work { width: min(100%, 7.5rem); }
+/* "Type of job" card: the label above each drawing, its number below */
+.wm-work { list-style: none; padding: 0; margin-block: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center; }
+.wm-work li { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.wm-work__label { font-size: 1.125rem; font-weight: 700; }
+.wm-work__value { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .wm-drawing--card { flex: none; width: clamp(6.5rem, 11vw, 8.5rem); }
 .wm-drawing__back { opacity: 0.5; }
 .wm-drawing__bold { stroke-width: 6; }

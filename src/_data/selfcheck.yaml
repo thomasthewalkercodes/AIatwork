@@ -115,8 +115,8 @@ items:
     card:
       more: "More optimistic than {p} of employees"
       less: "More cautious than {p} of employees"
-    link: "/findings/society/#different-verdicts"
-    linkLabel: "How users and non-users judge AI"
+    link: "/findings/differences/#the-ai-roestigraben"
+    linkLabel: "Benefits vs. risks by language region"
     benchmark:                       # DEMO – invented numbers
       distribution: [5, 10, 20, 35, 20, 10]
 

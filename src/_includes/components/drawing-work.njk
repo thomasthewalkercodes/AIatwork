@@ -1,23 +1,37 @@
 {#-
-  Line drawing for the "type of job" card on the homepage: a computer (office
-  work) and a carpenter's hammer and saw (physical work). Decorative.
-  Styles: .wm-drawing in src/assets/css/themes/warm.css.
+  Line drawings for the "type of job" card on the homepage: a computer (office
+  work) and a carpenter's hammer and saw (physical work). The card's first two
+  bars (home.yaml) give the label above each drawing and the number below it.
+  Styles: .wm-drawing and .wm-work in src/assets/css/themes/warm.css.
 -#}
-<svg class="wm-drawing wm-drawing--work" viewBox="0 0 240 100" aria-hidden="true" focusable="false">
-  <g class="wm-drawing__pc">
-    <rect x="14" y="12" width="92" height="60" rx="7"/>
-    <path d="M30 30h44M30 42h58M30 54h30"/>
-    <path d="M52 72l-3 12M68 72l3 12M38 86h44"/>
-  </g>
-  <g class="wm-drawing__tools">
-    <g transform="translate(182 52) rotate(-38)">
-      <rect x="-14" y="-46" width="28" height="24" rx="8"/>
-      <rect x="-6" y="-40" width="12" height="10" rx="4"/>
-      <path d="M-11 -22V46L5 46L9.3 42.9L5.5 39.8L9.8 36.7L6.1 33.6L10.4 30.5L6.6 27.5L10.9 24.4L7.2 21.3L11.5 18.2L7.7 15.1L12 12L8.3 8.9L12.5 5.8L8.8 2.7L13.1 -0.4L9.4 -3.5L13.6 -6.5L9.9 -9.6L14.2 -12.7L10.5 -15.8L14.7 -18.9L11 -22Z"/>
-    </g>
-    <g transform="translate(182 52) rotate(38)">
-      <rect x="-4.5" y="-32" width="9" height="78" rx="4.5"/>
-      <path d="M-20 -46h28l12 5v4l-12 5h-28z"/>
-    </g>
-  </g>
-</svg>
+{%- set work = card.bars %}
+<ul class="wm-work">
+  <li>
+    <span class="wm-work__label">{{ work[0].label }}</span>
+    <svg class="wm-drawing wm-drawing--work" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+      <g class="wm-drawing__pc">
+        <rect x="14" y="12" width="92" height="60" rx="7"/>
+        <path d="M30 30h44M30 42h58M30 54h30"/>
+        <path d="M52 72l-3 12M68 72l3 12M38 86h44"/>
+      </g>
+    </svg>
+    <strong class="wm-work__value">{{ work[0].value }}{% if work[0].value is number %}%{% endif %}</strong>
+  </li>
+  <li>
+    <span class="wm-work__label">{{ work[1].label }}</span>
+    <svg class="wm-drawing wm-drawing--work" viewBox="124 0 120 100" aria-hidden="true" focusable="false">
+      <g class="wm-drawing__tools">
+        <g transform="translate(182 52) rotate(-38)">
+          <rect x="-14" y="-46" width="28" height="24" rx="8"/>
+          <rect x="-6" y="-40" width="12" height="10" rx="4"/>
+          <path d="M-11 -22V46L5 46L9.3 42.9L5.5 39.8L9.8 36.7L6.1 33.6L10.4 30.5L6.6 27.5L10.9 24.4L7.2 21.3L11.5 18.2L7.7 15.1L12 12L8.3 8.9L12.5 5.8L8.8 2.7L13.1 -0.4L9.4 -3.5L13.6 -6.5L9.9 -9.6L14.2 -12.7L10.5 -15.8L14.7 -18.9L11 -22Z"/>
+        </g>
+        <g transform="translate(182 52) rotate(38)">
+          <rect x="-4.5" y="-32" width="9" height="78" rx="4.5"/>
+          <path d="M-20 -46h28l12 5v4l-12 5h-28z"/>
+        </g>
+      </g>
+    </svg>
+    <strong class="wm-work__value">{{ work[1].value }}{% if work[1].value is number %}%{% endif %}</strong>
+  </li>
+</ul>

@@ -2,7 +2,7 @@
 
 Public website for the **AI & People at Work** study (University of Zurich, Chair of Work and Organizational Psychology). It presents the report's findings in a more accessible, interactive way: theme pages, a self-check ("How do you compare?") and an interactive language-region map.
 
-**Status:** the findings pages show the first results from the media release draft (December 2026; **under embargo until it is published**). Where results are still missing, dashed **"To build"** boxes describe what still needs to be implemented. The self-check works end to end, but with **invented demo values** (see below).
+**Status:** the findings pages show the first results from the media release draft (December 2026; **under embargo until it is published**). Notes on what still needs to be built are kept as **"To build"** boxes in the source; they are hidden on the website for now (see "Find everything that still needs work" below). The self-check works end to end, but with **invented demo values** (see below).
 
 Built with [Eleventy](https://www.11ty.dev/), a simple static site generator. The output is plain HTML/CSS, so the site is fast and secure and doesn't need a server or a database. There are no cookies and no third-party requests apart from GoatCounter's visit statistics (no cookies, no personal data). Fonts are self-hosted.
 
@@ -67,7 +67,8 @@ src/
     │   ├── fonts.css       self-hosted fonts
     │   └── themes/         editorial.css / swiss.css / warm.css (colours, fonts, homepage)
     ├── js/                 main.js (mobile menu), self-check.js (self-check + shareable result card),
-    │                       swiss-map.js (language map), home-deck.js (cards next to the homepage title)
+    │                       swiss-map.js (language map), home-deck.js (cards next to the homepage title),
+    │                       charts.js (findings charts: the short sentence when pointing at a chart)
     ├── img/                favicon, team photos
     └── downloads/          the report PDF goes here
 ```
@@ -85,7 +86,8 @@ src/
 | Change the menu or footer links | `src/_data/navigation.yaml` |
 | Add contact emails or social links | `src/_data/site.yaml` |
 | Write content for a theme | `src/findings/themes/<theme>.md` (Markdown) |
-| Change a chart or its numbers | In the theme file: the `charts.figures`, `charts.bars`, `charts.stacked` or `charts.dumbbell` call. How they work: `src/_includes/components/charts.njk` |
+| Change a chart or its numbers | In the theme file: the `charts.figures`, `charts.bars`, `charts.barList`, `charts.stacked` or `charts.dumbbell` call. How they work: `src/_includes/components/charts.njk` |
+| Change the short sentence that appears when pointing at a chart | In the same chart call: `say: "…"` (bars, barList: per group; stacked, dumbbell: the last value). The age chart lights up one age group instead: its sentences are in `rows:` at the end of the call |
 | Add a new theme | Copy a file in `src/findings/themes/`, change `title`, `order`, `summary` |
 | Publish an upcoming theme | Remove `status: upcoming` and `permalink: false` from its file |
 | Announce a finding that will be added to a theme | In the theme file's front matter: `comingNext:` list. It appears under "Coming next" on /findings/ and greyed out in the theme's "On this page" list. When it's published: add the `##` section and remove it from the list |
@@ -96,7 +98,7 @@ src/
 | Put in the real comparison values | `src/_data/selfcheck.yaml` → `benchmark:` per question, then `demo: false` |
 | Change colours or fonts | `src/assets/css/themes/<active theme>.css` (top of file) |
 
-**Find everything that still needs work:** search the project for `{% todo` (placeholder boxes) and `TODO` (missing values).
+**Find everything that still needs work:** search the project for `{% todo` (placeholder boxes) and `TODO` (missing values). The placeholder boxes are hidden on the website for now; to show them again, set `SHOW_TODOS = true` in `eleventy.config.js` (then restart `npm start`).
 
 ---
 

@@ -11,19 +11,12 @@ summary: How widespread AI is in Swiss workplaces, how often people use it, whic
 
 ## How many employees use AI
 
-How common AI use at work is in Switzerland, and how this compares with other surveys at home and abroad.
-
 {{ charts.figures([
   { value: 68, text: "of employees in Switzerland use AI tools such as ChatGPT, Microsoft Copilot or Claude at work" },
   { value: 46, text: "use them regularly: daily or several times a week" }
 ], "All respondents, n = 2,036.") }}
 
 For many, AI at work is still new: more than half of all users only started within the past year.
-
-{% todo "Chart" %}
-- Bar chart comparing recent surveys in Switzerland and other countries (report figure 1).
-- Short "Why surveys differ" info box in plain language (who was asked, what counts as use, weighting).
-{% endtodo %}
 
 ## AI in everyday work
 
@@ -38,10 +31,19 @@ How often users work with AI, and how this differs by type of work and position 
 ], [
   { label: "Any use", value: 68 },
   { label: "Regular use", value: 46, below: true }
-], "How often employees in Switzerland use AI at work. All respondents, n = 2,036.") }}
+], "How often employees in Switzerland use AI at work. All respondents, n = 2,036.", "Two in three use AI at work, and almost half use it daily or several times a week.") }}
 
 Regular use is most common in office and knowledge work (65%) and rare in mostly physical work (10%).
 
-{% todo "Interactive chart" %}
-- Toggle buttons to switch the view: *by type of work* / *by position* (figures 3–4).
+{{ charts.bars([
+  { title: "Use AI at work", say: "Even in physical work, three in ten use AI at least now and then.", rows: [
+    { label: "Office work", value: 86 }, { label: "Mixed work", value: 59 }, { label: "Physical work", value: 30 }
+  ] },
+  { title: "Use AI daily or several times a week", say: "Regular use rises from 10% in physical work to 65% in office work.", rows: [
+    { label: "Office work", value: 65 }, { label: "Mixed work", value: 35 }, { label: "Physical work", value: 10 }
+  ] }
+], "Share of employees, by type of work. All respondents with information on type of work, n = 2,032. Type of work is based on how people describe their own job: office work = mostly office or knowledge work; mixed work = a mix of physical or manual and office tasks; physical work = mostly physical or manual work.") }}
+
+{% todo "Chart" %}
+- Optional: the same chart by position in the organisation (figure 4).
 {% endtodo %}

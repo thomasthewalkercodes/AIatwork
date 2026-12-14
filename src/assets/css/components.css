@@ -114,25 +114,32 @@
 .flow > h3 + * { margin-top: 0.35rem; }
 .theme-source { margin-top: 3rem !important; padding-top: 1rem; border-top: 1px solid var(--c-border); font-size: var(--fs-sm); color: var(--c-muted); }
 
-.theme-pager {
-  display: flex;
-  justify-content: space-between;
+/* "Want to know more?": previous theme · all themes · next theme */
+.theme-pager { margin-top: 3rem; }
+.theme-pager__title { font-size: var(--fs-xl); margin-bottom: 1rem; text-align: center; }
+.theme-pager__links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 1rem;
-  margin-top: 3rem;
 }
 .theme-pager__link {
-  display: flex; flex-direction: column;
+  display: flex; flex-direction: column; justify-content: center;
   padding: 1rem 1.25rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-m);
   color: var(--c-text);
   text-decoration: none;
   font-weight: 600;
-  max-width: 48%;
 }
 .theme-pager__link span { font-size: var(--fs-sm); font-weight: 400; color: var(--c-muted); }
 .theme-pager__link:hover { border-color: var(--c-accent); color: var(--c-text); }
-.theme-pager__link--next { text-align: right; margin-left: auto; }
+.theme-pager__link--all { text-align: center; }
+.theme-pager__link--next { text-align: right; }
+@media (max-width: 40rem) {
+  .theme-pager__links { grid-template-columns: 1fr; }
+  .theme-pager__links > span { display: none; }   /* empty place on the first / last theme */
+  .theme-pager__link--next { text-align: left; }
+}
 
 /* Call-to-action band --------------------------------------------------- */
 .cta-band { margin-top: var(--section-space); }
@@ -266,7 +273,7 @@
 .chart-multiples--n2, .chart-multiples--n4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 .chart-multiples--n3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); }
 .chart-multiples__item { display: flex; flex-direction: column; }
-.chart-multiples__item .chart-bars { margin-top: auto; }
+.chart-multiples__item > .chart-body { margin-top: auto; }
 .chart-bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 0.55rem 0.6rem; font-size: var(--fs-sm); }
 .chart-bars__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .chart-bars__track { height: 0.8rem; border-radius: 0 4px 4px 0; background: var(--c-surface-2); }
@@ -316,6 +323,53 @@
 .chart-crosstab thead th[colspan] { font-weight: 700; border-bottom: 1px solid var(--c-border); }
 .chart-crosstab th[rowspan] { width: 9rem; font-weight: 700; text-align: right; }
 .chart-crosstab tbody td { width: 7.5rem; height: 5rem; border-radius: var(--radius-s); background: var(--tone); color: var(--tone-ink); font-size: var(--fs-xl); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Bars with the label above each bar (barList): long labels such as statements
+   or survey names. A highlighted bar is coloured, the others grey. */
+.chart-list-group + .chart-list-group { margin-top: 1.75rem; }
+.chart-list { display: grid; gap: 0.85rem; font-size: var(--fs-sm); }
+.chart-list__row { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; gap: 0.3rem 0.6rem; align-items: center; }
+.chart-list__label { grid-column: 1 / -1; line-height: 1.35; }
+.chart-list__label small { display: block; font-size: 0.8rem; color: var(--c-muted); }
+.chart-list__track { height: 0.8rem; border-radius: 0 4px 4px 0; background: var(--c-surface-2); }
+.chart-list__bar { display: block; width: var(--v); height: 100%; border-radius: 0 4px 4px 0; background: var(--c-accent); }
+.chart-list__value { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.chart:has(.is-highlight) .chart-list__row:not(.is-highlight) .chart-list__bar { background: #a8948c; }
+.chart-list__row.is-highlight .chart-list__label { font-weight: 700; }
+
+/* "In one sentence" (src/assets/js/charts.js): pointing at a chart fades its
+   bars and shows a short sentence on top (.chart-say) – or lights up one row
+   in all small charts and shows its sentence under the chart (.chart-note).
+   Nothing else on the page moves. */
+[data-show]:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 4px; border-radius: var(--radius-s); }
+.chart-body { position: relative; }
+.chart-body > *, .chart-bars__row, .chart-crosstab td { transition: opacity 0.2s; }
+.chart-say {
+  position: absolute; inset: 0; z-index: 1;
+  display: grid; place-content: center;
+  margin: 0 !important; padding: 0.25rem 1rem;
+  font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance;
+  opacity: 0; pointer-events: none;
+}
+.is-on > .chart-body > :not(.chart-say), .chart-body.is-on > :not(.chart-say) { opacity: 0.12; }
+.is-on .chart-say { opacity: 1; }
+/* One row lit up in all small charts (e.g. one age group): taller bar, bold label */
+.is-explaining .chart-bars__row[data-key]:not(.is-on),
+.is-explaining .chart-crosstab td[data-key]:not(.is-on) { opacity: 0.25; }
+.chart-bars__track { transition: height 0.2s; }
+.chart-bars__row.is-on .chart-bars__track { height: 1.2rem; }
+.chart-bars__row.is-on .chart-bars__label { font-weight: 700; }
+/* Its numbers: green = best of the rows, yellow = in between, red = worst (charts.js decides) */
+.chart-bars[data-better] .chart-bars__value { padding: 0.05rem 0.45rem; border-radius: 99px; }
+.chart-bars__row.is-on[data-tone="good"] .chart-bars__value { background: #d6eed8; color: #1b5a2a; }
+.chart-bars__row.is-on[data-tone="mid"] .chart-bars__value { background: #f8e6a6; color: #5b4300; }
+.chart-bars__row.is-on[data-tone="bad"] .chart-bars__value { background: #f8d0c8; color: #8c1d15; }
+/* The sentences under the chart all share one place, so its height never changes */
+.chart-notes { display: grid; margin-top: 1rem; }
+.chart-note { grid-area: 1 / 1; margin: 0 !important; padding: 0.7rem 1rem; border-radius: var(--radius-m); background: var(--c-surface-2); opacity: 0; transition: opacity 0.2s; }
+.chart-note--hint { align-self: start; padding-inline: 0; background: none; color: var(--c-muted); font-size: var(--fs-sm); opacity: 1; }
+.is-explaining .chart-note--hint { opacity: 0; }
+.chart-note.is-on { opacity: 1; }
 
 /* Bar lengths and positions: data-v="0" … "100" → --v, data-w → --w (in %).
    The site's security rules block inline styles, so each value has its own rule. */

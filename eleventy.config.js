@@ -52,8 +52,11 @@ export default function (eleventyConfig) {
   // {% todo "Chart" %} What should be built here … {% endtodo %}
   // Renders a clearly marked placeholder box. Search the project for "{% todo"
   // to get a list of everything that still needs to be implemented.
+  // The boxes are hidden on the website for now: set SHOW_TODOS to true to show them again.
+  const SHOW_TODOS = false;
   const md = markdownIt({ html: true });
   eleventyConfig.addPairedShortcode("todo", (content, label = "To implement") => {
+    if (!SHOW_TODOS) return "";
     return `<aside class="todo" role="note"><p class="todo__label">${label}</p>${md.render(content.trim())}</aside>`;
   });
 

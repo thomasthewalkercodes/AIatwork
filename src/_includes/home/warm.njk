@@ -43,7 +43,7 @@
             {%- elif card.visual == "work" %}
             {% include "components/drawing-work.njk" %}
             {%- endif %}
-            {%- if card.bars or card.groups %}
+            {%- if (card.bars or card.groups) and card.visual != "work" %}{# "work" shows its numbers under the drawings #}
             <div class="wm-deck__data">
               {%- for group in (card.groups or [{ bars: card.bars }]) %}
               {%- if group.title %}<p class="wm-deck__group">{{ group.title }}</p>{% endif %}

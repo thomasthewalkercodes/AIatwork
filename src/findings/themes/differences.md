@@ -14,23 +14,29 @@ summary: AI isn't spreading evenly through the workforce – and those who use i
 
 How use, confidence and worries change across age groups – and why the youngest are both the most confident and the most worried.
 
-Among AI users, 85% of those aged 16 to 34 feel confident using AI tools effectively for their work, compared with 74% of those aged 50 to 64. At the same time, the youngest more often worry that AI is holding back their own skills, or could make their job redundant.
+Among AI users, 85% of those aged 16 to 34 feel confident using AI tools effectively for their work, compared with 74% of those aged 50 to 64. Even if there is a difference between the age groups, most employees across age groups feel confident using AI tools effectively. At the same time, the youngest more often worry that AI is holding back their own skills, or could make their job redundant.
 
 {{ charts.bars([
-  { title: "I feel confident using AI tools effectively for my work", rows: [
+  { title: "I feel confident using AI tools effectively for my work", better: "higher", rows: [
     { label: "16–34", value: 85 }, { label: "35–49", value: 80 }, { label: "50–64", value: 74 }
   ] },
-  { title: "I worry that regularly using AI is preventing me from developing my own professional skills", rows: [
+  { title: "I worry that regularly using AI is preventing me from developing my own professional skills", better: "lower", rows: [
     { label: "16–34", value: 45 }, { label: "35–49", value: 39 }, { label: "50–64", value: 34 }
   ] },
-  { title: "I am worried that AI could make my current job redundant", rows: [
+  { title: "I am worried that AI could make my current job redundant", better: "lower", rows: [
     { label: "16–34", value: 24 }, { label: "35–49", value: 19 }, { label: "50–64", value: 17 }
   ] }
-], "Share who agree, by age group. AI users, n = 1,615; job redundancy: all respondents, n = 2,036.") }}
+], "Share who agree, by age group. AI users, n = 1,615; job redundancy: all respondents, n = 2,036.", {
+  hint: "Point at an age group to compare it with the others.",
+  rows: {
+    "16–34": "16–34 year olds feel the <strong>most</strong> confident using AI tools, worry the <strong>most</strong> that AI holds back their own skills, and worry the <strong>most</strong> that AI could make their job redundant.",
+    "35–49": "35–49 year olds are <strong>in the middle</strong> on all three.",
+    "50–64": "50–64 year olds feel the <strong>least</strong> confident using AI tools, worry the <strong>least</strong> that AI holds back their own skills, and worry the <strong>least</strong> that AI could make their job redundant."
+  }
+}) }}
 
 {% todo "Interactive chart" %}
 - Use by age group (figure 10).
-- Optional: "Pick your age group" selector that highlights one row.
 {% endtodo %}
 
 ## The AI Röstigraben
@@ -44,18 +50,18 @@ Employees in German- and French-speaking Switzerland\* use AI at work about equa
 {% endtodo %}
 
 {{ charts.bars([
-  { title: "Overall, I view the use of AI at work positively", rows: [
+  { title: "Overall, I view the use of AI at work positively", say: "Most view AI positively, German-speaking regions the most.", rows: [
     { label: "German-speaking", value: 74 }, { label: "French-speaking", value: 65 }, { label: "Italian-speaking*", value: 81, indicative: true }
   ] },
-  { title: "The benefits of AI at work outweigh the risks", rows: [
+  { title: "The benefits of AI at work outweigh the risks", say: "French-speaking regions see fewer benefits that outweigh the risks.", rows: [
     { label: "German-speaking", value: 57 }, { label: "French-speaking", value: 46 }, { label: "Italian-speaking*", value: 54, indicative: true }
   ] },
-  { title: "I am worried that AI could make my current job redundant", rows: [
+  { title: "I am worried that AI could make my current job redundant", say: "The French-speaking region is more worried about job redundancy.", rows: [
     { label: "German-speaking", value: 18 }, { label: "French-speaking", value: 25 }, { label: "Italian-speaking*", value: 15, indicative: true }
   ] },
-  { title: "I am concerned about the environmental impact of AI (e.g., energy and water use)", rows: [
+  { title: "I am concerned about the environmental impact of AI (e.g., energy and water use)", say: "Both regions are highly concerned about the environmental impact of AI.", rows: [
     { label: "German-speaking", value: 71 }, { label: "French-speaking", value: 75 }, { label: "Italian-speaking*", value: 67, indicative: true }
   ] }
 ], "Share who agree, by language region. All respondents, n = 2,036.") }}
 
-<p class="footnote">* Only a few participants (69) came from Ticino, so their results are indicative only. Romansh-speaking participants are counted as part of the Swiss German group.</p>
+<p class="footnote">* Only a few participants (69) came from Italian-speaking regions, so their results are indicative only. Romansh-speaking participants are counted as part of the Swiss German group.</p>

@@ -23,18 +23,19 @@ hero:
 # (e.g. 65) is drawn to scale and shown as "65%"; text such as "XX %" is a
 # placeholder (fixed bar length). Optional `visual` = a line drawing between
 # the title and the bars: "europe" (map of Europe, Switzerland highlighted) or
-# "work" (computer and carpenter's tools). The last card invites people to the
-# self-check.
+# "work" (computer and carpenter's tools: instead of bars, the first two bars'
+# labels go above the drawings and their numbers below). The last card invites
+# people to the self-check.
 cards:
   facts:
-    - title: "Switzerland uses AI at work more than the international average."
+    - title: "Employees in Switzerland use AI at work more than the international average."
       visual: "europe"
       bars:
         - label: "Switzerland"
           value: 68
         - label: "47-country average"
           value: 58
-    - title: "Usage is similar across the country."
+    - title: "Usage is similar across the country, having a clear AI policy is not."
       groups:
         - title: "Use AI at work"
           bars:

@@ -9,6 +9,13 @@
   All values are percentages (whole numbers, 0–100). Every value is also
   written out as text, so the charts work for screen readers.
   Each macro returns one line of HTML (no blank lines), so Markdown leaves it alone.
+
+  "In one sentence" (optional): pointing at a chart (or tapping it, or moving
+  to it with the Tab key) fades its bars and shows a short sentence on top
+  (`say`; <strong> for bold). bars() can instead light up one row – e.g. one
+  age group in all its small charts – and show that row's sentence under the
+  chart (options.rows). Script: src/assets/js/charts.js. Screen readers always
+  read the sentences as part of the chart.
 -#}
 
 {#- Key figures: big numbers with one sentence each.
@@ -22,30 +29,64 @@
 {%- endmacro %}
 
 {#- Horizontal bars, one small chart per group (side by side on wide screens).
-    groups: [{ title, rows: [{ label, value, indicative }] }]
-    indicative: true = small group, shown hatched and greyed out -#}
-{%- macro bars(groups, caption) -%}
-<figure class="chart"><div class="chart-multiples chart-multiples--n{{ groups.length }}">
+    groups: [{ title, say, better, rows: [{ label, value, indicative }] }]
+    indicative: true = small group, shown hatched and greyed out
+    say: sentence shown over this group's bars
+    options (optional): { rows: { "<row label>": "sentence", … }, hint: "…" }
+      Pointing at a row lights up the rows with the same label in all groups
+      and shows its sentence under the chart (hint = shown until then).
+      With better: "higher" or "lower" on a group, the lit-up numbers are
+      green (best of the rows), yellow (in between) or red (worst). -#}
+{%- macro bars(groups, caption, options) -%}
+{%- set rowSay = options.rows -%}
+<figure class="chart" data-explain><div class="chart-multiples chart-multiples--n{{ groups.length }}">
 {%- for g in groups -%}
-<div class="chart-multiples__item">{% if g.title %}<p class="chart__title">{{ g.title }}</p>{% endif %}<ul class="chart-bars">
+{%- set firstGroup = loop.first -%}
+<div class="chart-multiples__item"{% if g.say %} data-show="g{{ loop.index }}" data-key="g{{ loop.index }}" tabindex="0"{% endif %}>{% if g.title %}<p class="chart__title">{{ g.title }}</p>{% endif %}<div class="chart-body"><ul class="chart-bars"{% if g.better %} data-better="{{ g.better }}"{% endif %}>
 {%- for r in g.rows -%}
-<li class="chart-bars__row{% if r.indicative %} is-indicative{% endif %}"><span class="chart-bars__label">{{ r.label }}</span><span class="chart-bars__track" aria-hidden="true"><span class="chart-bars__bar" data-v="{{ r.value }}"></span></span><span class="chart-bars__value">{{ r.value }}%</span></li>
+<li class="chart-bars__row{% if r.indicative %} is-indicative{% endif %}" data-value="{{ r.value }}"{% if rowSay[r.label] %} data-show="{{ r.label }}" data-key="{{ r.label }}"{% if firstGroup %} tabindex="0"{% endif %}{% endif %}><span class="chart-bars__label">{{ r.label }}</span><span class="chart-bars__track" aria-hidden="true"><span class="chart-bars__bar" data-v="{{ r.value }}"></span></span><span class="chart-bars__value">{{ r.value }}%</span></li>
 {%- endfor -%}
-</ul></div>
+</ul>{% if g.say %}<p class="chart-say">{{ g.say | safe }}</p>{% endif %}</div></div>
 {%- endfor -%}
-</div>{% if caption %}<figcaption class="chart__caption">{{ caption }}</figcaption>{% endif %}</figure>
+</div>
+{%- if rowSay -%}
+<div class="chart-notes">{% if options.hint %}<p class="chart-note chart-note--hint" aria-hidden="true">{{ options.hint }}</p>{% endif %}
+{%- for key, text in rowSay -%}
+<p class="chart-note" data-key="{{ key }}">{{ text | safe }}</p>
+{%- endfor -%}
+</div>
+{%- endif -%}
+{% if caption %}<figcaption class="chart__caption">{{ caption }}</figcaption>{% endif %}</figure>
+{%- endmacro %}
+
+{#- Bars with the label above each bar, for long labels (statements, surveys).
+    groups: [{ title, say, rows: [{ label, note, value, highlight }] }]
+    note: small grey line under the label
+    highlight: true = in colour; the other bars of the chart turn grey
+    say: sentence shown over this group's bars -#}
+{%- macro barList(groups, caption) -%}
+<figure class="chart" data-explain>
+{%- for g in groups -%}
+<div class="chart-list-group"{% if g.say %} data-show="g{{ loop.index }}" data-key="g{{ loop.index }}" tabindex="0"{% endif %}>{% if g.title %}<p class="chart__title">{{ g.title }}</p>{% endif %}<div class="chart-body"><ul class="chart-list">
+{%- for r in g.rows -%}
+<li class="chart-list__row{% if r.highlight %} is-highlight{% endif %}"><span class="chart-list__label">{{ r.label }}{% if r.note %} <small>{{ r.note }}</small>{% endif %}</span><span class="chart-list__track" aria-hidden="true"><span class="chart-list__bar" data-v="{{ r.value }}"></span></span><span class="chart-list__value">{{ r.value }}%</span></li>
+{%- endfor -%}
+</ul>{% if g.say %}<p class="chart-say">{{ g.say | safe }}</p>{% endif %}</div></div>
+{%- endfor -%}
+{% if caption %}<figcaption class="chart__caption">{{ caption }}</figcaption>{% endif %}</figure>
 {%- endmacro %}
 
 {#- One stacked bar that adds up to 100 %, with a legend.
     segments: [{ label, value }] – from left to right, lightest to darkest colour
     brackets: [{ label, value, below }] – a line over the last `value` % on the right
-              (e.g. "Any use: 68 %"); below: true = under the bar -#}
-{%- macro stacked(segments, brackets, caption) -%}
-<figure class="chart"><ul class="chart-legend" aria-hidden="true">
+              (e.g. "Any use: 68 %"); below: true = under the bar
+    say: sentence shown over the bar (optional) -#}
+{%- macro stacked(segments, brackets, caption, say) -%}
+<figure class="chart" data-explain><ul class="chart-legend" aria-hidden="true">
 {%- for s in segments -%}
 <li><span class="chart-legend__swatch chart-tone-{{ loop.index }}"></span>{{ s.label }}</li>
 {%- endfor -%}
-</ul><div class="chart-stack">
+</ul><div class="chart-body"{% if say %} data-show="all" data-key="all" tabindex="0"{% endif %}><div class="chart-stack">
 {%- for b in brackets %}{% if not b.below -%}
 <p class="chart-stack__bracket" data-v="{{ b.value }}">{{ b.label }}: {{ b.value }}%</p>
 {%- endif %}{% endfor -%}
@@ -57,18 +98,19 @@
 {%- for b in brackets %}{% if b.below -%}
 <p class="chart-stack__bracket chart-stack__bracket--below" data-v="{{ b.value }}">{{ b.label }}: {{ b.value }}%</p>
 {%- endif %}{% endfor -%}
-</div>{% if caption %}<figcaption class="chart__caption">{{ caption }}</figcaption>{% endif %}</figure>
+</div>{% if say %}<p class="chart-say">{{ say | safe }}</p>{% endif %}</div>{% if caption %}<figcaption class="chart__caption">{{ caption }}</figcaption>{% endif %}</figure>
 {%- endmacro %}
 
 {#- Dot chart comparing two groups on several statements.
     rows:   [{ label, a, b }]   a = first group (◆), b = second group (●)
-    groups: { a: "AI users", b: "Non-users" } -#}
-{%- macro dumbbell(rows, groups, caption) -%}
-<figure class="chart"><ul class="chart-legend" aria-hidden="true"><li><span class="chart-mark chart-mark--a"></span>{{ groups.a }}</li><li><span class="chart-mark chart-mark--b"></span>{{ groups.b }}</li></ul><ul class="chart-dumbbell">
+    groups: { a: "AI users", b: "Non-users" }
+    say: sentence shown over the chart (optional) -#}
+{%- macro dumbbell(rows, groups, caption, say) -%}
+<figure class="chart" data-explain><ul class="chart-legend" aria-hidden="true"><li><span class="chart-mark chart-mark--a"></span>{{ groups.a }}</li><li><span class="chart-mark chart-mark--b"></span>{{ groups.b }}</li></ul><div class="chart-body"{% if say %} data-show="all" data-key="all" tabindex="0"{% endif %}><ul class="chart-dumbbell">
 {%- for r in rows -%}
 {%- set low = r.b if r.b < r.a else r.a -%}
 {%- set high = r.a if r.b < r.a else r.b -%}
 <li class="chart-dumbbell__row"><span class="chart-dumbbell__label">{{ r.label }}<span class="visually-hidden">: {{ groups.a }} {{ r.a }}%, {{ groups.b }} {{ r.b }}%</span></span><span class="chart-dumbbell__track" aria-hidden="true"><span class="chart-dumbbell__scale"><span class="chart-dumbbell__line" data-v="{{ low }}" data-w="{{ high - low }}"></span><span class="chart-dumbbell__point {{ 'is-low' if r.b < r.a else 'is-high' }}" data-v="{{ r.b }}"><span class="chart-mark chart-mark--b"></span><span class="chart-dumbbell__value">{{ r.b }}%</span></span><span class="chart-dumbbell__point {{ 'is-high' if r.b < r.a else 'is-low' }}" data-v="{{ r.a }}"><span class="chart-mark chart-mark--a"></span><span class="chart-dumbbell__value">{{ r.a }}%</span></span></span></span></li>
 {%- endfor -%}
-</ul>{% if caption %}<figcaption class="chart__caption">{{ caption }}</figcaption>{% endif %}</figure>
+</ul>{% if say %}<p class="chart-say">{{ say | safe }}</p>{% endif %}</div>{% if caption %}<figcaption class="chart__caption">{{ caption }}</figcaption>{% endif %}</figure>
 {%- endmacro %}
