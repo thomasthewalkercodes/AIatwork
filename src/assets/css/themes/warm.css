@@ -83,7 +83,8 @@
 .wm-trust .wm-trust__logo--hub { height: 2.7rem; margin-left: 1rem; }
 
 /* Pile of cards next to the title. Click a card (or "Next card") to see the
-   next one – src/assets/js/home-deck.js moves the cards between the places. */
+   next one, its left half for the previous one – src/assets/js/home-deck.js
+   moves the cards between the places. */
 .wm-deck { width: 100%; max-width: 24rem; justify-self: center; }
 /* All cards sit in the same grid cell, so the pile is as tall as its tallest card */
 .wm-deck__cards { position: relative; display: grid; min-height: clamp(22rem, 40vw, 28rem); }
@@ -104,7 +105,11 @@
 .wm-deck__card[data-pos="2"] { z-index: 2; transform: rotate(9deg) translate(1.5rem, 0.5rem); background: #f2bfae; }
 .wm-deck__card[data-pos="3"] { z-index: 1; transform: rotate(9deg) translate(1.5rem, 0.5rem) scale(0.9); background: #f2bfae; opacity: 0; }
 .wm-deck__card[data-pos="out"] { z-index: 5; transform: translate(55%, -4%) rotate(16deg); background: var(--c-accent); opacity: 0; }
+.wm-deck__card.is-jumping { transition: none; }   /* "previous card": jumps to "out" first, then flies in */
 .wm-deck__card--cta:is([data-pos="0"], [data-pos="out"]) { background: #5a1f18; }
+/* The dark red "self-check" card shows where it is in the pile: a faint dark red behind the front card */
+.wm-deck__card--cta[data-pos="1"] { background: color-mix(in srgb, #5a1f18 30%, var(--c-bg)); }
+.wm-deck__card--cta:is([data-pos="2"], [data-pos="3"]) { background: color-mix(in srgb, #5a1f18 45%, var(--c-bg)); }
 /* Only the front card shows its content; the cards behind are plain coloured shapes */
 .wm-deck__card:not([data-pos="0"], [data-pos="out"]) .wm-deck__content { opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0s 0.15s; }
 /* Clickable: pointer, the front card lifts and the cards behind fan out a little */
@@ -112,6 +117,22 @@
 .wm-deck.is-interactive .wm-deck__cards:hover .wm-deck__card[data-pos="0"] { transform: rotate(3deg) translateY(-0.4rem); }
 .wm-deck.is-interactive .wm-deck__cards:hover .wm-deck__card[data-pos="1"] { transform: rotate(-9deg) translate(-1.75rem, 0.5rem); }
 .wm-deck.is-interactive .wm-deck__cards:hover .wm-deck__card[data-pos="2"] { transform: rotate(13deg) translate(2.25rem, 0.5rem); }
+/* Arrows on the left and right edge of the pile, faint while the pointer is on
+   it: left half of the card = previous card, right half = next card */
+.wm-deck__arrow {
+  position: absolute; z-index: 6; top: 50%;
+  display: grid; place-items: center;
+  width: 2.25rem; height: 2.25rem;
+  border: 2px solid var(--c-accent); border-radius: 50%;
+  background: var(--c-surface); color: var(--c-accent-strong);
+  opacity: 0; pointer-events: none; cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.3s;
+}
+.wm-deck__arrow--prev { left: -1.125rem; }
+.wm-deck__arrow--next { right: -1.125rem; }
+.wm-deck.is-interactive .wm-deck__cards:hover .wm-deck__arrow { opacity: 0.6; pointer-events: auto; }
+.wm-deck.is-interactive .wm-deck__cards .wm-deck__arrow:hover { opacity: 1; }
 .wm-deck__card :focus-visible { outline-color: #fff; }
 .wm-deck__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem); font-weight: 800; line-height: 1.15; }
 .wm-deck__text { font-size: 1.125rem; }
@@ -145,6 +166,7 @@
 }
 .eu-map__land { fill: rgb(255 255 255 / 0.1); stroke: rgb(255 255 255 / 0.7); stroke-width: 0.8; stroke-linejoin: round; }
 .eu-map__ch { fill: var(--c-bg); stroke: var(--c-bg); stroke-width: 0.6; stroke-linejoin: round; }
+.eu-map__value { fill: var(--c-bg); font-size: 32px; font-weight: 800; }   /* 68% next to Switzerland */
 
 /* Line drawings (components/drawing-*.njk): white lines on the coral red;
    shapes are filled with the red so the one in front hides the one behind */

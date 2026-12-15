@@ -13,6 +13,8 @@
 #   nonUsersOnly: true = only asked if the visitor doesn't use AI at work
 #   multiple:  true = several answers possible (tick boxes)
 #   card:      sentence on the result card. {p} is replaced by a percentage.
+#              Kept friendly: it says how the visitor sees things, not that
+#              others are better off.
 #              more = the visitor's answer is higher than most people's
 #              ({p} = share with a lower answer), less = lower than most
 #              ({p} = share with a higher answer)
@@ -57,8 +59,8 @@ items:
     usersOnly: false
     enabled: true
     card:
-      more: "{p} use AI less often than you"
-      less: "{p} use AI more often than you"
+      more: "You use AI more often than {p}"
+      less: "You use AI less often than {p}"
     link: "/findings/ai-use/#ai-in-everyday-work"
     linkLabel: "How often people use AI at work"
     benchmark:                       # DEMO – invented numbers
@@ -115,8 +117,8 @@ items:
     usersOnly: false
     enabled: true
     card:
-      more: "{p} see more risks in AI than you"
-      less: "{p} see more benefits in AI than you"
+      more: "You see more benefits in AI than {p}"
+      less: "You're more cautious about AI than {p}"
     link: "/findings/differences/#the-ai-roestigraben"
     linkLabel: "Benefits vs. risks by language region"
     benchmark:                       # DEMO – invented numbers
@@ -137,8 +139,8 @@ items:
     usersOnly: false
     enabled: true
     card:
-      more: "{p} feel safer in their job than you"
-      less: "{p} worry more about their job than you"
+      more: "You think more about AI and your job than {p}"
+      less: "You feel more secure in your job than {p}"
     link: "/findings/differences/#age"
     linkLabel: "Job worries by age and region"
     benchmark:                       # DEMO – invented numbers
@@ -175,8 +177,8 @@ items:
     usersOnly: true
     enabled: true
     card:
-      more: "{p} are more discreet about AI than you"
-      less: "{p} are more open about AI than you"
+      more: "You're more open about using AI than {p}"
+      less: "You keep your AI use more private than {p}"
     link: "/findings/colleagues/#hide-and-seek"
     linkLabel: "Hide and seek: how open people are about AI"
     benchmark:                       # DEMO – invented numbers

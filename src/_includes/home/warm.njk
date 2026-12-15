@@ -25,7 +25,8 @@
       </p>
     </div>
 
-    {#- Pile of cards: click a card (or "Next card") to see the next one.
+    {#- Pile of cards: click the right half of a card (or "Next card") to see the
+        next one, the left half to see the previous one.
         Texts: home.yaml → cards. Script: src/assets/js/home-deck.js.
         data-pos = place in the pile (0 = front). -#}
     {%- set cardCount = home.cards.facts.length + 1 %}
@@ -76,6 +77,9 @@
             <a class="button wm-button-light" href="/self-check/#start">{{ home.cards.selfcheck.cta }}</a>
           </div>
         </article>
+        {#- Faint arrows at the sides on hover: previous / next card (home-deck.js) -#}
+        <span class="wm-deck__arrow wm-deck__arrow--prev" data-deck-arrow="prev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="wm-deck__arrow wm-deck__arrow--next" data-deck-arrow="next" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
       <div class="wm-deck__controls" data-deck-controls hidden>
         <span class="wm-deck__dots" aria-hidden="true">{% for i in range(0, cardCount) %}<span{% if loop.first %} class="is-active"{% endif %}></span>{% endfor %}</span>

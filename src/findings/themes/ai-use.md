@@ -33,7 +33,7 @@ How often users work with AI, and how this differs by type of work and position 
   { label: "Regular use", value: 46, below: true }
 ], "How often employees in Switzerland use AI at work. All respondents, n = 2,036.", "Two in three use AI at work, and almost half use it daily or several times a week.") }}
 
-Regular use is most common in office and knowledge work (65%) and rare in mostly physical work (10%).
+Employees in office jobs use AI more regularly than employees in physical work (65% vs. 10%).
 
 {{ charts.bars([
   { title: "Use AI at work", say: "Even in physical work, three in ten use AI at least now and then.", rows: [

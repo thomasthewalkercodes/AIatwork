@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------------
 
 name: "AI & People at Work"
-tagline: "Swiss study on employees' experiences of working with AI"
+tagline: "This project website was coded with AI"   # first line in the footer
 description: >-
   AI & People at Work is an annual survey by the University of Zurich on how
   employees in Switzerland experience working with generative AI.

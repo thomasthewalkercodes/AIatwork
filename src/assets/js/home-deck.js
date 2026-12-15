@@ -1,9 +1,12 @@
 // home-deck.js – the pile of cards next to the homepage title.
 //
-// Clicking the front card (or the "Next card" button) sends it flying off and
-// puts it at the back of the pile; the next card comes to the front. Each card
-// has a place in the pile in data-pos (0 = front, "out" = flying away); the
-// look of each place is defined in src/assets/css/themes/warm.css.
+// Clicking the right half of the front card (or the "Next card" button) sends
+// it flying off and puts it at the back of the pile; the next card comes to the
+// front. Clicking the left half brings back the previous card: the last card
+// of the pile flies in onto the front. The faint arrows at the sides (on hover)
+// do the same. Each card has a place in the pile in data-pos (0 = front,
+// "out" = flying away); the look of each place is defined in
+// src/assets/css/themes/warm.css.
 // Without JavaScript the first card simply stays in front.
 
 (() => {
@@ -47,11 +50,45 @@
     }, FLY_OUT_MS);
   };
 
-  // Click anywhere on the front card – except on its links and buttons
+  const prev = () => {
+    if (busy) return;
+    const back = order.pop();
+    order.unshift(back);
+    order.forEach((card, i) => {
+      if (card !== back) card.dataset.pos = String(i);
+    });
+    update();
+    if (reduceMotion) {
+      back.dataset.pos = "0";
+      return;
+    }
+    busy = true;
+    // Jump (without animation) to where cards fly off to, then fly in from there
+    back.classList.add("is-jumping");
+    back.dataset.pos = "out";
+    void back.offsetWidth;
+    back.classList.remove("is-jumping");
+    back.dataset.pos = "0";
+    setTimeout(() => {
+      busy = false;
+    }, FLY_OUT_MS);
+  };
+
+  // Click the arrows, or the front card – except its links and buttons:
+  // left half = previous card, right half = next card
   pile.addEventListener("click", (event) => {
+    const arrow = event.target.closest("[data-deck-arrow]");
+    if (arrow) {
+      if (arrow.dataset.deckArrow === "prev") prev();
+      else next();
+      return;
+    }
     if (event.target.closest("a, button")) return;
-    if (!event.target.closest('.wm-deck__card[data-pos="0"]')) return;
-    next();
+    const front = event.target.closest('.wm-deck__card[data-pos="0"]');
+    if (!front) return;
+    const box = front.getBoundingClientRect();
+    if (event.clientX < box.left + box.width / 2) prev();
+    else next();
   });
   deck.querySelector("[data-deck-next]").addEventListener("click", next);
 

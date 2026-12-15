@@ -65,4 +65,4 @@ Employees in German- and French-speaking Switzerland\* use AI at work about equa
   ] }
 ], "Share who agree, by language region. All respondents, n = 2,036.") }}
 
-<p class="footnote">* Only a few participants (69) came from Italian-speaking regions, so their results are indicative only. Romansh-speaking participants are counted as part of the Swiss German group.</p>
+<p class="footnote">* Only a few participants (69) came from Italian-speaking regions, so their results are indicative only. Romansh-speaking participants are counted as part of the Swiss German group because there were too few for group comparisons.</p>

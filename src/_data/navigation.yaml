@@ -6,10 +6,10 @@
 main:
   - title: "Home"
     url: "/"
-  - title: "Findings"
-    url: "/findings/"
   - title: "Self-check"
     url: "/self-check/"
+  - title: "Findings"
+    url: "/findings/"
   - title: "Report"
     url: "/report/"
   - title: "About"
