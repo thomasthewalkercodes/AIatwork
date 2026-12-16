@@ -14,7 +14,8 @@
 //      (Web Share API with files), so it lands in the post or message the
 //      visitor starts there (LinkedIn, Instagram, WhatsApp, … – whatever the
 //      device offers). Browsers that can't share files: the image is copied
-//      (or else saved), with a note that it has to be added by hand. A website
+//      (the button then says "Copied card" with a tick, until the card
+//      changes) or else saved, with a note that it has to be added by hand. A website
 //      can't attach an image to a post on another website. "Save image"
 //      downloads it.
 //
@@ -25,11 +26,16 @@
 // without anything that identifies the visitor:
 //   "self-check-card"               someone got their card
 //   "self-check-share"              someone pressed Share card
-//   "self-check-answer/<code>/<n>"  an answer, sent when the card is shown
-//                                   (e.g. self-check-answer/AI03_01/4; the
-//                                   title says the question and answer in words)
-// They show up as events in the GoatCounter dashboard. Nothing is counted if
-// the counter is switched off (site.yaml → goatcounter), blocked, or on the
+//   "self-check-donation/…"         someone pressed "Donate my card to science":
+//                                   all their answers in one event, e.g.
+//                                   self-check-donation/AI02-5/GA01_03-4/JS01_01-2/TR01_01-5
+//                                   (question code - answer number, counted from
+//                                   1 in the order of the scale in selfcheck.yaml;
+//                                   several answers joined with +). The title
+//                                   says the same in words.
+// Answers are only sent with a donation. The events show up in the GoatCounter
+// dashboard (and in its CSV export, one row each). Nothing is counted if the
+// counter is switched off (site.yaml → goatcounter), blocked, or on the
 // preview (localhost). Privacy text: privacy page.
 
 (() => {
@@ -265,20 +271,9 @@
     requestAnimationFrame(tick);
   };
 
-  // One event per answer given (several for "choose all that apply")
-  const countAnswers = () => {
-    for (const fs of activeQuestions()) {
-      const item = itemsByCode.get(fs.dataset.code);
-      const scale = data.scales[item?.scale] || [];
-      for (const input of fs.querySelectorAll("input:checked")) {
-        countEvent(`self-check-answer/${fs.dataset.code}/${input.value}`, `${item?.construct || fs.dataset.code}: ${scale[input.value] ?? input.value}`);
-      }
-    }
-  };
-
   const showResult = () => {
     countEvent("self-check-card", "Self-check: card shown");
-    countAnswers();
+    resetDonation();
     const persona = personaFor();
     const stats = buildStats();
     current = { persona, stats };
@@ -578,6 +573,7 @@
 
   // Draws the PNG once; `image` is the Promise, `imageBlob` the finished file
   function prepareImage() {
+    showCopied(false); // a new card hasn't been copied yet
     imageBlob = null;
     const promise = renderImage(current).then((blob) => {
       if (!blob) throw new Error("The image couldn't be created.");
@@ -586,6 +582,12 @@
     });
     promise.catch(() => {}); // errors are reported when a button is used
     image = promise;
+  }
+
+  // "Share card" ↔ "Copied card" with a tick (after Share copied the card instead)
+  function showCopied(copied) {
+    shareButton.querySelector("[data-share-tick]").toggleAttribute("hidden", !copied);
+    shareButton.querySelector("[data-share-label]").textContent = copied ? "Copied card" : "Share card";
   }
 
   const toFile = (blob) => new File([blob], fileName, { type: "image/png" });
@@ -667,7 +669,10 @@
     const note = "Your browser can't attach the image to a post directly.";
     if (canCopyImage && !copyRefused) {
       const copied = await copyImage(button, `${note} It's copied instead: paste it into your post or message (Ctrl+V, or ⌘V on a Mac).`, true);
-      if (copied) return true;
+      if (copied) {
+        showCopied(true);
+        return true;
+      }
     }
     return saveImage(button, `${note} It's saved to your downloads instead: add it to your post by hand.`);
   };
@@ -702,4 +707,115 @@
     shareImage(shareButton);
   });
   downloadButton.addEventListener("click", () => saveImage(downloadButton));
+
+  // ---------------------------------------------------------------------------
+  // Donate my card to science: only now are the answers sent (one event with
+  // all of them, see "Statistics" at the top). Hearts pop out of the button,
+  // it then says "Donated" with a tick, and the small print under it makes
+  // way for a thank-you. If the answers couldn't be sent (e.g. an ad blocker),
+  // it thanks for the intention and says so; the button can be pressed again.
+  // Once per result; "Start again" gives a new one. Pressing "Donated" again
+  // only plays the hearts again (nothing is sent, the button stays). The button is only on the
+  // page when GoatCounter is switched on (site.yaml → goatcounter).
+  // ---------------------------------------------------------------------------
+  const donateButton = result.querySelector('[data-action="donate"]');
+  const donateNote = result.querySelector("[data-donate-note]");
+  const donateStatus = result.querySelector("[data-donate-status]");
+  let donated = false;
+  let sending = false;
+
+  function showDonated(done) {
+    if (!donateButton) return;
+    donateButton.querySelector("[data-donate-heart]").toggleAttribute("hidden", done);
+    donateButton.querySelector("[data-donate-tick]").toggleAttribute("hidden", !done);
+    donateButton.querySelector("[data-donate-label]").textContent = done ? "Donated" : "Donate my card to science";
+    if (done) donateButton.setAttribute("aria-disabled", "true");
+    else donateButton.removeAttribute("aria-disabled");
+  }
+
+  function resetDonation() {
+    donated = false;
+    showDonated(false);
+    if (donateNote) donateNote.hidden = false;
+    if (donateStatus) donateStatus.textContent = "";
+  }
+
+  // The answers this visitor gave: code - answer number(s), counted from 1
+  const donation = () => {
+    const parts = activeQuestions().map((fs) => {
+      const item = itemsByCode.get(fs.dataset.code);
+      const scale = data.scales[item?.scale] || [];
+      const picked = [...fs.querySelectorAll("input:checked")].map((input) => Number(input.value));
+      return {
+        path: `${fs.dataset.code}-${picked.map((n) => n + 1).join("+")}`,
+        title: `${item?.construct || fs.dataset.code}: ${picked.map((n) => scale[n]).join(" + ")}`,
+      };
+    });
+    return {
+      path: `self-check-donation/${parts.map((p) => p.path).join("/")}`,
+      title: `Self-check donation: ${parts.map((p) => p.title).join("; ")}`,
+    };
+  };
+
+  // A few hearts pop out of the button (not for visitors who turn off animations)
+  const celebrate = () => {
+    donateButton.classList.remove("is-popping");
+    void donateButton.offsetWidth;
+    donateButton.classList.add("is-popping");
+    if (reduceMotion) return;
+    const heart = donateButton.querySelector("[data-donate-heart]");
+    const count = 12;
+    for (let i = 0; i < count; i++) {
+      const pop = heart.cloneNode(true);
+      pop.removeAttribute("data-donate-heart");
+      pop.removeAttribute("hidden");
+      pop.classList.add("sc-heart");
+      const angle = ((i + Math.random() * 0.6) / count) * 2 * Math.PI;
+      const distance = 55 + Math.random() * 35;
+      pop.style.setProperty("--dx", `${Math.round(Math.cos(angle) * distance * 1.4)}px`);
+      pop.style.setProperty("--dy", `${Math.round(Math.sin(angle) * distance - 15)}px`);
+      pop.style.setProperty("--delay", `${Math.round(Math.random() * 120)}ms`);
+      pop.addEventListener("animationend", () => pop.remove());
+      donateButton.parentElement.append(pop);
+    }
+  };
+
+  // Sends the donation to GoatCounter (to the address its script builds) and
+  // tells whether that worked – GoatCounter's own count() can't, so a blocked
+  // donation would go unnoticed. false = its script didn't load, or the
+  // request was blocked (e.g. an ad blocker) or there is no connection.
+  // GoatCounter never counts on the preview (localhost): nothing is sent there.
+  const sendDonation = async ({ path, title }) => {
+    const gc = window.goatcounter;
+    if (typeof gc?.count !== "function" || typeof gc.url !== "function") return false;
+    if (gc.filter?.()) return true;
+    try {
+      await fetch(gc.url({ path, title, event: true }), { method: "POST", mode: "no-cors", keepalive: true, credentials: "omit" });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  donateButton?.addEventListener("click", async () => {
+    if (donated) {
+      celebrate();
+      return;
+    }
+    if (sending) return;
+    sending = true;
+    donateButton.setAttribute("aria-busy", "true");
+    const sent = await sendDonation(donation());
+    donateButton.removeAttribute("aria-busy");
+    sending = false;
+    donateNote.hidden = true;
+    if (!sent) {
+      donateStatus.textContent = "Thank you for your intention! Sadly, something blocked saving your answers, for example an ad blocker.";
+      return;
+    }
+    donated = true;
+    showDonated(true);
+    donateStatus.textContent = "Thank you for contributing to research! Participants are a cornerstone of psychological research.";
+    celebrate();
+  });
 })();

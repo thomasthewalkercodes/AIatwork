@@ -104,65 +104,71 @@ export default function (eleventyConfig) {
   // Two-digit number for theme cards: 1 → "01"
   eleventyConfig.addFilter("pad", (n) => String(n).padStart(2, "0"));
 
-  // 3D pie chart for the homepage cards (home/warm.njk, visual: "pie"), seen
-  // from above at an angle. The white slice (share, in %) starts at 12 o'clock
-  // and runs clockwise. Gives the shapes for the SVG and where the share's
-  // number goes.
-  eleventyConfig.addFilter("pie3d", (share) => {
-    const rx = 94, ry = 62, depth = 16; // top of the pie (width and height / 2), thickness
-    const k = ry / rx; // how flat a circle looks from this angle
-    const cx = rx + 2, cy = ry + 2;
-    // Point at an angle (degrees clockwise from 12 o'clock) and distance from the middle
-    const xy = (deg, r = rx, down = 0) => {
-      const a = ((deg - 90) * Math.PI) / 180;
-      return [cx + r * Math.cos(a), cy + r * k * Math.sin(a) + down];
-    };
-    const at = (...args) => xy(...args).map((n) => n.toFixed(2)).join(" ");
-    const arc = (r, from, to, sweep = 1) => `A${r} ${(r * k).toFixed(2)} 0 ${to - from > 180 ? 1 : 0} ${sweep} `;
+  // Flat pie chart for the homepage cards (home/warm.njk, visual: "pie"). The
+  // white slice (share, in %) starts at 12 o'clock and runs clockwise. Gives
+  // the shapes for the SVG and where the slice's label (e.g. "AI users") goes:
+  // on the white slice, where it keeps the most room to its edges – on one
+  // line, or on two if it doesn't fit on one.
+  eleventyConfig.addFilter("pie", (share, text = "") => {
+    const r = 90, c = r + 2; // radius, middle
     const end = share * 3.6;
+    // Point at an angle (degrees clockwise from 12 o'clock) on the edge
+    const at = (deg) => {
+      const a = ((deg - 90) * Math.PI) / 180;
+      return [c + r * Math.cos(a), c + r * Math.sin(a)].map((n) => n.toFixed(2)).join(" ");
+    };
+    const wedge = (from, to) => `M${c} ${c}L${at(from)}A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${at(to)}Z`;
     const slices = [
-      { slice: "main", from: 0, to: end },
-      { slice: "rest", from: end, to: 360 },
+      { slice: "main", d: wedge(0, end) },
+      { slice: "rest", d: wedge(end, 360) },
     ];
-    // Top of each slice: a wedge of the ellipse
-    const tops = slices.map(({ slice, from, to }) => ({
-      slice,
-      d: `M${cx} ${cy}L${at(from)}${arc(rx, from, to)}${at(to)}Z`,
-    }));
-    // Side walls: only the front half of the edge (3 o'clock to 9 o'clock) can be seen
-    const wall = (from, to) => `M${at(from)}${arc(rx, from, to)}${at(to)}L${at(to, rx, depth)}${arc(rx, from, to, 0)}${at(from, rx, depth)}Z`;
-    const walls = [];
-    for (const { slice, from, to } of slices) {
-      const a = Math.max(from, 90), b = Math.min(to, 270);
-      if (b > a) walls.push({ slice, d: wall(a, b) });
+    // Distance from a point to the edges of the white slice (negative = outside)
+    const room = (x, y) => {
+      const dx = x - c, dy = y - c;
+      const deg = ((Math.atan2(dy, dx) * 180) / Math.PI + 450) % 360;
+      if (!(deg > 0 && deg < end)) return -1;
+      const line = (deg) => { // the straight edge from the middle at this angle
+        const ux = Math.sin((deg * Math.PI) / 180), uy = -Math.cos((deg * Math.PI) / 180);
+        return dx * ux + dy * uy <= 0 ? Math.hypot(dx, dy) : Math.abs(dx * uy - dy * ux);
+      };
+      return Math.min(r - Math.hypot(dx, dy), line(0), line(end));
+    };
+    // Label on one line, or on two lines split where they are most even
+    const words = String(text).split(" ");
+    const layouts = [[words.join(" ")]];
+    for (let i = 1, best = Infinity; i < words.length; i++) {
+      const lines = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+      const longest = Math.max(...lines.map((l) => l.length));
+      if (longest < best) { best = longest; layouts[1] = lines; }
     }
-    // The share's number ("68%" is about 2.2 × 0.75 of the font size wide and
-    // high, plus some room): as near the middle of the pie as it fits on the
-    // white slice
-    const font = 34;
-    const [w, h] = [2.2 * font + 6, 0.75 * font + 6];
-    const onSlice = (x, y) => {
-      const u = (x - cx) / rx, v = (y - cy) / ry;
-      const deg = ((Math.atan2(v, u) * 180) / Math.PI + 450) % 360;
-      return u * u + v * v < 0.85 && deg > 0 && deg < end;
-    };
-    const fits = (x, y) => {
-      if (Math.abs(x - cx) < w / 2 && Math.abs(y - cy) < h / 2) return false; // covers the middle point
-      for (let i = 0; i <= 8; i++) for (let j = 0; j <= 4; j++) if (!onSlice(x - w / 2 + (i * w) / 8, y - h / 2 + (j * h) / 4)) return false;
-      return true;
-    };
-    let label = xy(end / 2, rx * 0.5), best = Infinity;
-    for (let x = cx - rx; x <= cx + rx; x++) {
-      for (let y = cy - ry; y <= cy + ry; y++) {
-        const far = (x - cx) ** 2 + (y - cy) ** 2;
-        if (far < best && fits(x, y)) { label = [x, y]; best = far; }
+    // Bold letters are about 0.6 × the font size wide; lines 1.15 × apart
+    const CHAR = 0.6, LINE = 1.15, MARGIN = 5;
+    let label = null;
+    for (let font = 20; font >= 12 && !label; font--) {
+      for (const lines of layouts) {
+        const w = CHAR * font * Math.max(...lines.map((l) => l.length));
+        const h = LINE * font * lines.length;
+        let best = null;
+        for (let x = c - r; x <= c + r; x += 2) {
+          for (let y = c - r; y <= c + r; y += 2) {
+            let free = Infinity;
+            for (let i = 0; i <= 6 && free >= MARGIN; i++) {
+              for (let j = 0; j <= 3 && free >= MARGIN; j++) free = Math.min(free, room(x - w / 2 + (i * w) / 6, y - h / 2 + (j * h) / 3));
+            }
+            if (free >= MARGIN && (!best || free > best.free)) best = { x, y, free };
+          }
+        }
+        if (best) {
+          label = {
+            x: best.x.toFixed(1),
+            font,
+            lines: lines.map((line, i) => ({ text: line, y: (best.y - h / 2 + (i + 0.5) * LINE * font).toFixed(1) })),
+          };
+          break;
+        }
       }
     }
-    return {
-      viewBox: `0 0 ${2 * cx} ${cy + ry + depth + 2}`,
-      tops, walls,
-      label: { x: label[0].toFixed(1), y: label[1].toFixed(1), font },
-    };
+    return { viewBox: `0 0 ${2 * c} ${2 * c}`, slices, label };
   });
 
   // Previous / next item in a collection (used for theme-to-theme navigation)

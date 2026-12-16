@@ -39,9 +39,9 @@ hub:
   logoWhite: "logo/uzh-ai-hub-logo-white.png"
 
 # Study platform ("Probandenserver") of the UZH Department of Psychology.
-# Linked on the About page and after the self-check result.
+# Linked on the About and Contact pages and after the self-check result.
 studyPlatform:
-  url: "https://www.psychologie.uzh.ch/de/bereiche/forschungsinfrastruktur/studienplattform.html"
+  url: "https://studien.psych.uzh.ch/index"
 
 contact:
   # The chair's contact page – the Contact page sends people there

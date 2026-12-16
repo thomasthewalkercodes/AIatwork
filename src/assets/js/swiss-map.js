@@ -59,7 +59,9 @@
     };
 
     // Puts the pop-up next to a point (screen coordinates), on the region's side
-    // (data-*-side: below, right or above), kept inside the figure. Where the map
+    // (data-*-side: below, right or above), kept inside the figure – except
+    // above the pointer, where it may also cover the text above the map; it only
+    // goes below the pointer when the screen has no room above it. Where the map
     // is small (phones), it sits just under the map instead, so the map stays visible.
     // With data-tip-over (homepage) it covers the element with that id instead (the
     // heading and text above the map), down to just above the map: see fit() below.
@@ -93,14 +95,15 @@
       } else if (side === "above") {
         left = px - w / 2;
         top = py - h - gap;
-        if (top < 0) top = py + gap;
+        if (y - h - gap < 0) top = py + gap;
       } else {
         left = px - w / 2;
         top = py + gap;
         if (top + h > box.height) top = py - h - gap;
       }
       left = Math.max(0, Math.min(left, box.width - w));
-      top = Math.max(0, Math.min(top, box.height - h));
+      top = Math.min(top, box.height - h);
+      if (side !== "above") top = Math.max(0, top);
       tip.style.left = `${Math.round(left)}px`;
       tip.style.top = `${Math.round(top)}px`;
     };

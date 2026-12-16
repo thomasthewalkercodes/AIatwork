@@ -21,18 +21,20 @@
   Styles: "Language map" in src/assets/css/components.css.
   Only one map per page (the ids are fixed).
 -#}
-{#- side = where the pop-up opens next to the pointer, so it covers as little of
-    the region as possible. at = where it points when the language is picked in
-    the legend (map coordinates, 1000 × 640): Zurich, Lausanne, Ticino. -#}
+{#- side = where the pop-up opens next to the pointer (below, right or above):
+    above, so it never covers the label browsers show under the pointer (the
+    map's description for screen readers). at = where it points when the
+    language is picked in the legend (map coordinates, 1000 × 640): Zurich,
+    Lausanne, Ticino. -#}
 {%- set regions = [
-  { key: "de", label: "German", name: "German-speaking Switzerland", side: "below", at: "585 150" },
-  { key: "fr", label: "French", name: "French-speaking Switzerland", side: "right", at: "175 400" },
+  { key: "de", label: "German", name: "German-speaking Switzerland", side: "above", at: "585 150" },
+  { key: "fr", label: "French", name: "French-speaking Switzerland", side: "above", at: "175 400" },
   { key: "it", label: "Italian", name: "Italian-speaking Switzerland", side: "above", at: "600 470" }
 ] %}
 {#- Romansh: picked by pointing at Graubünden (or at Romansh in the legend, where
     its square is greyed out). Too few participants for results, so the pop-up
     says that instead (note). -#}
-{%- set romansh = { key: "rm", label: "Romansh", name: "Romansh-speaking Switzerland", side: "below", at: "800 370", note: "The sample size for this language region was too small to make any comparison, but not to lose any valuable information, we decided to include the 14 data points into the German-speaking region." } %}
+{%- set romansh = { key: "rm", label: "Romansh", name: "Romansh-speaking Switzerland", side: "above", at: "800 370", note: "The sample size for this language region was too small to make any comparison, but not to lose any valuable information, we decided to include the 14 data points into the German-speaking region." } %}
 {%- set allRegions = regions.concat([romansh]) %}
 {#- The language regions each canton belongs to. For bilingual cantons the first
     one is the language most people there speak: pointing at Fribourg or Valais

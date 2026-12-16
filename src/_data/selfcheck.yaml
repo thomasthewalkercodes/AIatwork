@@ -24,17 +24,14 @@
 #              Items without a benchmark are asked but not shown on the card.
 # ---------------------------------------------------------------------------
 
-# !!! DEMO MODE !!!
-# All benchmark numbers below are INVENTED placeholder values (round numbers)
-# so the result card can be tested. They are NOT results from the survey or
-# the report. While `demo: true`, the card and the result page say
-# "Demo data". TODO: replace with the weighted survey results, then set
-# demo: false.
-demo: true
+# Benchmarks: weighted survey results (October 2026), share of people (in %)
+# per answer. AI02, GA01_03 and JS01_01: all respondents (non-users included);
+# TR01_01: AI users only (non-users weren't asked).
+demo: false
 
 # How the result card picks your "AI-at-work type" (see `personas` below)
 result:
-  usageItem: "AI03_01"    # how often you use AI. First answer = "I don't use AI" → usersOnly questions are skipped
+  usageItem: "AI02"       # how often you use AI. First answer = "I don't use AI" → usersOnly questions are skipped
   outlookItem: "GA01_03"  # benefits vs. risks. "Rather agree" or higher = upbeat, otherwise wary
 
 # Asked first: used to compare visitors with people in a similar type of job.
@@ -47,9 +44,9 @@ profile:
     enabled: false
 
 items:
-  - code: "AI03_01"
+  - code: "AI02"
     construct: "AI use"
-    text: "How often do you use AI at work?"   # TODO: confirm exact wording of AI03_01
+    text: "How often do you use AI at work?"
     scale: "frequency"
     usersOnly: false
     enabled: true
@@ -58,8 +55,8 @@ items:
       less: "You use AI less often than {p}"
     link: "/findings/ai-use/#ai-in-everyday-work"
     linkLabel: "How often people use AI at work"
-    benchmark:                       # DEMO – invented numbers
-      distribution: [40, 10, 10, 15, 15, 10]
+    benchmark:                       # weighted %, n = 2,036 (weighted n = 2,036)
+      distribution: [31.7, 4.0, 9.9, 7.8, 27.1, 19.5]
 
   # Asked right after the first question, only to visitors who don't use AI.
   # No comparison on the result card (no benchmark).
@@ -116,8 +113,8 @@ items:
       less: "You're more cautious about AI than {p}"
     link: "/findings/differences/#the-ai-roestigraben"
     linkLabel: "Benefits vs. risks by language region"
-    benchmark:                       # DEMO – invented numbers
-      distribution: [5, 10, 20, 35, 20, 10]
+    benchmark:                       # weighted %, n = 2,034 (weighted n = 2,035)
+      distribution: [7.6, 9.7, 28.2, 37.7, 14.5, 2.3]
 
   - code: "GA02_03"
     construct: "Where AI is heading"
@@ -138,8 +135,8 @@ items:
       less: "You feel more secure in your job than {p}"
     link: "/findings/differences/#age"
     linkLabel: "Job worries by age and region"
-    benchmark:                       # DEMO – invented numbers
-      distribution: [20, 30, 20, 15, 10, 5]
+    benchmark:                       # weighted %, n = 2,036 (weighted n = 2,036)
+      distribution: [39.7, 24.0, 16.8, 10.6, 5.5, 3.4]
 
   - code: "ME02_02"
     construct: "Professional identity"
@@ -176,8 +173,8 @@ items:
       less: "You keep your AI use more private than {p}"
     link: "/findings/colleagues/#hide-and-seek"
     linkLabel: "Hide and seek: how open people are about AI"
-    benchmark:                       # DEMO – invented numbers
-      distribution: [5, 10, 15, 25, 25, 20]
+    benchmark:                       # weighted %, AI users, n = 1,615 (weighted n = 1,390)
+      distribution: [4.8, 8.2, 10.9, 26.3, 33.1, 16.7]
 
   - code: "TR01_02"
     construct: "Beliefs about colleagues"
@@ -225,10 +222,10 @@ scales:
     - "Not changed"
     - "Increased somewhat"
     - "Increased considerably"
-  frequency:                         # TODO: check against questionnaire
+  frequency:                         # as in AI02 (from never to every day)
     - "I don't use AI at work"
     - "Less than once a month"
-    - "About once a month"
+    - "A few times a month"
     - "About once a week"
     - "Several times a week"
     - "Daily"

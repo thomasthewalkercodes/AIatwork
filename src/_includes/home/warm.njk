@@ -35,7 +35,7 @@
         {%- for card in home.cards.facts %}
         <article class="wm-deck__card" data-pos="{{ loop.index0 }}">
           <div class="wm-deck__content">
-            <p class="wm-deck__title">{{ card.title }}</p>
+            <p class="wm-deck__title"{% if card.oneLineTitle %} data-one-line{% endif %}>{{ card.title }}</p>
             {%- if card.text %}
             <p class="wm-deck__text">{{ card.text }}</p>
             {%- endif %}
@@ -50,21 +50,25 @@
               {%- endfor %}
             </ul>
             {%- elif card.visual == "pie" %}
-            {#- 3D pie chart in the middle of the card. The first number is the white
-                slice, starting at 12 o'clock (its number on it, its label under the
-                pie); the second number stands under it, smaller.
-                Shapes: the pie3d filter in eleventy.config.js -#}
-            {%- set main = card.bars[0] %}{% set next = card.bars[1] %}
-            {%- set pie = main.value | pie3d %}
-            <div class="wm-pie">
-              <svg class="wm-pie__chart" viewBox="{{ pie.viewBox }}" aria-hidden="true" focusable="false">
-                {%- for s in pie.walls %}<path class="wm-pie__wall wm-pie__wall--{{ s.slice }}" d="{{ s.d }}"/>{% endfor %}
-                {%- for s in pie.tops %}<path class="wm-pie__top wm-pie__top--{{ s.slice }}" d="{{ s.d }}"/>{% endfor %}
-                <text class="wm-pie__on" x="{{ pie.label.x }}" y="{{ pie.label.y }}" font-size="{{ pie.label.font }}">{{ main.value }}%</text>
+            {#- Flat pie chart in the middle of the card, with pieTitle above it. The
+                first number is the white slice, starting at 12 o'clock, with its
+                label on it. The numbers are in the card's texts (text above,
+                textBelow under the pie), so screen readers skip the chart.
+                Shapes: the pie filter in eleventy.config.js -#}
+            {%- set main = card.bars[0] %}
+            {%- set pie = main.value | pie(main.label) %}
+            <div class="wm-pie" aria-hidden="true">
+              {%- if card.pieTitle %}
+              <p class="wm-pie__title">{{ card.pieTitle }}</p>
+              {%- endif %}
+              <svg class="wm-pie__chart" viewBox="{{ pie.viewBox }}" focusable="false">
+                {%- for s in pie.slices %}<path class="wm-pie__slice wm-pie__slice--{{ s.slice }}" d="{{ s.d }}"/>{% endfor %}
+                {%- if pie.label %}<text class="wm-pie__on" font-size="{{ pie.label.font }}">{% for line in pie.label.lines %}<tspan x="{{ pie.label.x }}" y="{{ line.y }}">{{ line.text }}</tspan>{% endfor %}</text>{% endif %}
               </svg>
-              <p class="wm-pie__main"><span class="visually-hidden">{{ main.value }}% </span>{{ main.label }}</p>
-              <p class="wm-pie__next"><span class="wm-pie__value">{{ next.value }}%</span> <span class="wm-pie__label">{{ next.label }}</span></p>
             </div>
+            {%- if card.textBelow %}
+            <p class="wm-deck__text">{{ card.textBelow }}</p>
+            {%- endif %}
             {%- endif %}
             {%- if (card.bars or card.groups) and not (card.visual in ["work", "figures", "pie"]) %}{# these show their numbers themselves #}
             <div class="wm-deck__data">
@@ -141,21 +145,4 @@
     {%- endif %}
     <a class="wm-updates__link" href="{{ home.updates.next.url }}">{{ home.updates.next.label }} <span aria-hidden="true">→</span></a>
   </article>
-</section>
-
-<section class="wm-selfcheck container" aria-labelledby="sc-title">
-  <div class="wm-selfcheck__panel">
-    <div class="wm-selfcheck__intro">
-      <h2 id="sc-title">{{ home.selfcheck.title }}</h2>
-      <div class="wm-selfcheck__start">
-        <a class="button wm-button-light" href="/self-check/#start">{{ home.selfcheck.cta }}</a>
-        {% include "components/drawing-card.njk" %}
-      </div>
-    </div>
-    <ol class="wm-steps">
-      <li><span><strong>Answer</strong> a few quick questions – about 2&nbsp;minutes</span></li>
-      <li><span><strong>Compare</strong> yourself with employees across Switzerland</span></li>
-      <li><span><strong>Share</strong> your mini-report</span></li>
-    </ol>
-  </div>
 </section>

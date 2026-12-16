@@ -42,6 +42,7 @@
 .coming-next__linkedin { display: inline-flex; vertical-align: -0.1em; color: var(--c-accent); }
 .coming-next__linkedin:hover { color: var(--c-accent-strong); }
 .coming-next__linkedin .icon { width: 0.95em; height: 0.95em; }
+.coming-next__later { margin-top: 1.5rem; }   /* "To be continued with the 2027 edition" under the cards */
 .theme-card {
   position: relative;
   display: flex;
@@ -117,6 +118,8 @@
 .theme-content h2:first-child { margin-top: 0; }
 .footnote { font-size: var(--fs-sm); color: var(--c-muted); }
 .take-part__poster { width: min(100%, 28rem); height: auto; border-radius: var(--radius-l); box-shadow: var(--shadow); }
+/* Thank-you note at the end of the About page, apart from the section above */
+.prose > .thanks-note { margin-top: 3rem; }
 .partner-logo { height: 6rem; width: auto; }
 /* Space between paragraphs, lists, buttons and images inside a longer section */
 .flow > * + * { margin-top: 1rem; }
@@ -150,18 +153,6 @@
   .theme-pager__link--next { text-align: left; }
 }
 
-/* Call-to-action band --------------------------------------------------- */
-.cta-band { margin-top: var(--section-space); }
-.cta-band__inner {
-  display: flex; flex-wrap: wrap; gap: 1.5rem 3rem;
-  align-items: center; justify-content: space-between;
-  padding-block: 2.5rem;
-  border-top: 1px solid var(--c-border);
-  border-bottom: 1px solid var(--c-border);
-}
-.cta-band__inner > div { max-width: 40rem; }
-.cta-band h2 { font-size: var(--fs-xl); margin-bottom: 0.5rem; }
-
 /* Language map ---------------------------------------------------------- */
 /* Cantons coloured by official language (components/swiss-map.njk). Light
    coral = German, coral red = French, dark red = Italian; bilingual and
@@ -172,10 +163,14 @@
    underneath like a shadow and shows a pop-up (.ch-map__tip) over the map.
    Nothing outside the map changes, so the page doesn't move. The fills go through --land-fill / --water-fill so the raised copies
    (<use> elements) keep their colours: they don't inherit from the cantons. */
-.ch-map {
+/* The language colours, also used by the bars for the regions under the map
+   (charts.njk, map: "de") */
+.ch-map, .chart-bars {
   --lang-de: #f4c4ba;
   --lang-fr: #b8322a;
   --lang-it: #5a1f18;
+}
+.ch-map {
   --lang-water: #d3e6ef;
   --lang-ground: #dcc3bb;
   position: relative;
@@ -319,6 +314,12 @@
 /* Small group ("indicative only"): hatched bar, grey text */
 .is-indicative .chart-bars__bar { background: repeating-linear-gradient(135deg, var(--c-accent) 0 3px, #f4c4ba 3px 6px); }
 .is-indicative .chart-bars__label, .is-indicative .chart-bars__value { color: var(--c-muted); }
+/* Rows for a language region (map: "de" | "fr" | "it"): the region's colour on
+   the language map. Italian is indicative only: hatched dark red. */
+.chart-bars__row--de .chart-bars__bar { background: var(--lang-de); }
+.chart-bars__row--fr .chart-bars__bar { background: var(--lang-fr); }
+.chart-bars__row--it .chart-bars__bar { background: var(--lang-it); }
+.chart-bars__row--it.is-indicative .chart-bars__bar { background: repeating-linear-gradient(135deg, var(--lang-it) 0 3px, #ac8f8b 3px 6px); }
 
 /* Legend (stacked bar, dot chart) */
 .chart-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-bottom: 1rem; font-size: var(--fs-sm); }
@@ -536,9 +537,10 @@
 @media (min-width: 52rem) { .sc-start { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
 .sc-start :focus-visible { outline-color: #fff; }
 .sc .sc-start h2 { font-size: var(--fs-2xl); margin: 0 0 0.75rem; }
-.sc-start__keep { white-space: nowrap; }   /* "AI-at-work" is not split at a hyphen on phones */
 .sc-start p { max-width: 34rem; }
-.sc-start .button { margin-top: 1.75rem; }
+/* "Start the self-check" with the drawing of the share card next to it
+   (components/drawing-card.njk, styles: .wm-drawing in themes/warm.css) */
+.sc-start__go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
 .sc-button-light { background: var(--c-bg); color: var(--c-accent-strong); }
 .sc-button-light:hover { background: #fff; color: var(--c-accent-strong); }
 .sc-nojs { margin-top: 1.5rem; padding: 0.75rem 1rem; border-radius: var(--radius-m); background: rgb(0 0 0 / 0.2); }
@@ -777,6 +779,32 @@
 @media (prefers-reduced-motion: reduce) { .sc-share [aria-busy="true"]::before { animation-duration: 2.4s; } }
 .sc-small { margin-top: 0.85rem; font-size: var(--fs-sm); }
 .sc-small:empty { display: none; }
+/* "Donate my card to science" under the share buttons (self-check.js → Donate):
+   small print below, the thank-you under it. When pressed, the button pops and
+   a few hearts fly out of it (.sc-heart, not with reduced motion). */
+.sc-donate { margin-top: 2.25rem; text-align: center; }
+.sc-donate__go { position: relative; display: inline-block; }
+.sc-donate__button { border-color: var(--c-accent); background: var(--c-accent-tint); color: var(--c-accent-strong); }
+.sc-donate__button:hover { background: #fff; color: var(--c-accent-strong); }
+.sc-donate__button[aria-disabled]:hover { background: var(--c-accent-tint); }
+.sc-donate__button.is-popping { animation: sc-donate-pop 0.45s ease-out; }
+@keyframes sc-donate-pop { 40% { transform: scale(1.08); } }
+.sc-donate__note { max-width: 22rem; margin: 0.65rem auto 0; color: var(--c-muted); font-size: var(--fs-sm); }
+.sc-donate__thanks { max-width: 24rem; margin: 0.85rem auto 0; font-weight: 700; }
+.sc-donate__thanks:empty { display: none; }
+.sc-heart {
+  position: absolute; left: 50%; top: 50%;
+  width: 1.1rem; height: 1.1rem; margin: -0.55rem 0 0 -0.55rem;
+  color: var(--c-accent); pointer-events: none;
+  animation: sc-heart 0.95s var(--delay, 0ms) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.sc-heart:nth-of-type(even) { color: #e58b7f; }
+@keyframes sc-heart {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-donate__button.is-popping { animation: none; } }
 .sc-links { list-style: none; display: grid; gap: 0.6rem; }
 .sc-links a {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;

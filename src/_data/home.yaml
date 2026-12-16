@@ -1,6 +1,5 @@
 # ---------------------------------------------------------------------------
-# Homepage texts (src/_includes/home/warm.njk). The self-check texts below are
-# also used by the self-check banner at the end of each findings page.
+# Homepage texts (src/_includes/home/warm.njk).
 # ---------------------------------------------------------------------------
 
 hero:
@@ -25,49 +24,50 @@ hero:
 # "work" (computer and carpenter's tools: instead of bars, the first two bars'
 # labels go above the drawings and their numbers below). `visual: "figures"`
 # shows the numbers large with their label next to them, instead of bars.
-# `visual: "pie"` shows the first number as a 3D pie chart (a slice of 50% or
-# more works best), starting at 12 o'clock: the number on the slice, its label
-# under the pie. The second number stands under it, smaller. Numbers only.
+# `visual: "pie"` shows the first number as a flat pie chart (a slice of 50%
+# or more works best), starting at 12 o'clock, with its label on the slice.
+# `text` stands above the pie, `textBelow` under it. Optional `pieTitle`: a
+# line right above the pie (what the whole pie stands for).
+# `oneLineTitle: true` keeps the card's title on one line (a little smaller
+# where the card is too narrow for it).
 # The last card invites people to the self-check.
 cards:
   facts:
     - title: "Most employees in Switzerland use AI at work"
       visual: "pie"
       bars:
-        - label: "use AI at work"
+        - label: "AI users"   # on the slice
           value: 68
-        - label: "use it regularly"
-          value: 46
-    - title: "And this just happened recently"
+      textBelow: "68% use AI at work, only counting regular AI use at work we are left with 46%"
+    - title: "The trend just started"
+      oneLineTitle: true
       visual: "pie"
+      pieTitle: "Employees that use AI"
       bars:
-        - label: "of AI users started within the last year"
+        - label: "Recent users"
           value: 53
-        - label: "within the last three months"
-          value: 9
-    - title: "This contributes to the international lead of Switzerland"
-      visual: "europe"
+      textBelow: "53% of AI users started within the last year"
+    # Same numbers as the chart on the findings page "Beyond the workplace"
+    - title: "AI or not, concerns are shared among employees"
+      text: "Most employees agree that they are concerned about AI in both privacy risks at work and its environmental impact"
       groups:
-        - title: "Share of employees using AI at work"   # under the map, above the bars
+        - title: "Privacy concerns"
           bars:
-            - label: "Switzerland"
-              value: 68
-            - label: "47-country average"
-              value: 58
+            - label: "AI users"
+              value: 78
+            - label: "Non-users"
+              value: 82
+        - title: "Environmental concerns"
+          bars:
+            - label: "AI users"
+              value: 72
+            - label: "Non-users"
+              value: 71
   selfcheck:
     title: "Interested in how you compare?"
-    text: "Take the self-check and share your result afterwards."
+    text: "Take the self-check and share your results afterwards."
     duration: "About 2 minutes"
     cta: "Start the self-check"
-
-selfcheck:
-  kicker: "Self-check"
-  title: "How do you compare?"
-  text: >-
-    A shortened version of our survey: 4 quick questions, about 2 minutes. See
-    how your experience with AI compares with employees across Switzerland.
-    Ready to share, and answers are only counted anonymously.
-  cta: "Start the self-check"
 
 map:
   title: "Is there an AI Röstigraben?"

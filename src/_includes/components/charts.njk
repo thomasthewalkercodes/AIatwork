@@ -31,8 +31,9 @@
 {#- Horizontal bars, one small chart per group (side by side on wide screens).
     groups: [{ title, say, better, rows: [{ label, value, indicative, map }] }]
     indicative: true = small group, shown hatched and greyed out
-    map: "de", "fr" or "it" = this row is a language region: pointing at that
-      region on the language map shows its number large over the faded bars
+    map: "de", "fr" or "it" = this row is a language region: its bar has the
+      region's colour on the language map, and pointing at that region on the
+      map shows its number large over the faded bars
     say: sentence shown over this group's bars
     options (optional): { rows: { "<row label>": "sentence", … }, hint: "…" }
       Pointing at a row lights up the rows with the same label in all groups
@@ -46,7 +47,7 @@
 {%- set firstGroup = loop.first -%}
 <div class="chart-multiples__item"{% if g.say %} data-show="g{{ loop.index }}" data-key="g{{ loop.index }}" tabindex="0"{% endif %}>{% if g.title %}<p class="chart__title">{{ g.title }}</p>{% endif %}<div class="chart-body"><ul class="chart-bars"{% if g.better %} data-better="{{ g.better }}"{% endif %}>
 {%- for r in g.rows -%}
-<li class="chart-bars__row{% if r.indicative %} is-indicative{% endif %}" data-value="{{ r.value }}"{% if rowSay[r.label] %} data-show="{{ r.label }}" data-key="{{ r.label }}"{% if firstGroup %} tabindex="0"{% endif %}{% endif %}><span class="chart-bars__label">{{ r.label }}</span><span class="chart-bars__track" aria-hidden="true"><span class="chart-bars__bar" data-v="{{ r.value }}"></span></span><span class="chart-bars__value">{{ r.value }}%</span></li>
+<li class="chart-bars__row{% if r.map %} chart-bars__row--{{ r.map }}{% endif %}{% if r.indicative %} is-indicative{% endif %}" data-value="{{ r.value }}"{% if rowSay[r.label] %} data-show="{{ r.label }}" data-key="{{ r.label }}"{% if firstGroup %} tabindex="0"{% endif %}{% endif %}><span class="chart-bars__label">{{ r.label }}</span><span class="chart-bars__track" aria-hidden="true"><span class="chart-bars__bar" data-v="{{ r.value }}"></span></span><span class="chart-bars__value">{{ r.value }}%</span></li>
 {%- endfor -%}
 </ul>{% if g.say %}<p class="chart-say">{{ g.say | safe }}</p>{% endif %}
 {%- for r in g.rows %}{% if r.map %}<p class="chart-big" data-region="{{ r.map }}" aria-hidden="true">{{ r.value }}%{% if r.indicative %}*{% endif %}</p>{% endif %}{% endfor -%}

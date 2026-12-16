@@ -3,6 +3,7 @@ layout: layouts/page.njk
 title: How do you compare?
 description: Take the self-check and see how your experience with AI at work compares with employees across Switzerland.
 wide: true
+hideTitle: true
 scripts: ["/assets/js/self-check.js"]
 ---
 {#-
@@ -21,12 +22,16 @@ scripts: ["/assets/js/self-check.js"]
 <div class="sc" id="self-check-app" data-share-url="{{ shareUrl }}">
   <script type="application/json" id="selfcheck-data">{{ selfcheck | jsonScript | safe }}</script>
 
-  {#- 1. Start ---------------------------------------------------------- -#}
+  {#- 1. Start: the page title (hidden above, hideTitle) is shown in this box,
+      with the drawing of the share card next to the button -#}
   <section class="sc-start" data-screen="start" aria-labelledby="sc-start-title">
     <div>
-      <h2 id="sc-start-title">Find your <span class="sc-start__keep">AI-at-work</span> type</h2>
+      <h2 id="sc-start-title">{{ title }}</h2>
       <p class="sc-nojs" data-nojs>The self-check runs in your browser, so it needs JavaScript. Please turn it on and reload this page.</p>
-      <button class="button sc-button-light" type="button" data-action="start" hidden>Start the self-check</button>
+      <div class="sc-start__go">
+        <button class="button sc-button-light" type="button" data-action="start" hidden>Start the self-check</button>
+        {% include "components/drawing-card.njk" %}
+      </div>
     </div>
     <ol class="sc-steps">
       <li><span><strong>Answer</strong> {{ askedCount }} quick questions</span></li>
@@ -118,12 +123,27 @@ scripts: ["/assets/js/self-check.js"]
         <div class="sc-share">
           {#- Share card: attaches the PNG itself through the device's share menu where
               the browser can share files; otherwise it copies or saves the image and
-              says that it has to be added by hand. See self-check.js. -#}
-          <button class="button button--primary" type="button" data-action="share">Share card</button>
+              says that it has to be added by hand. See self-check.js. After copying,
+              the button says "Copied card" with a tick (until the card changes). -#}
+          <button class="button button--primary" type="button" data-action="share"><svg data-share-tick viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" hidden><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-share-label>Share card</span></button>
           <button class="button button--ghost" type="button" data-action="download">Save image</button>
         </div>
         <p class="sc-small" data-share-status role="status"></p>
       </div>
+
+      {%- if site.goatcounter %}
+      {#- Donate: only when this button is pressed are the answers stored (sent to
+          GoatCounter, site.yaml → goatcounter; see self-check.js). Hearts pop out
+          of the button, then it says "Donated" with a tick, and the small print
+          makes way for the thank-you. -#}
+      <div class="sc-donate">
+        <span class="sc-donate__go">
+          <button class="button sc-donate__button" type="button" data-action="donate"><svg data-donate-heart viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 20.5C6 16.2 2.5 12.9 2.5 8.9 2.5 6 4.7 3.8 7.4 3.8c1.9 0 3.6 1 4.6 2.6 1-1.6 2.7-2.6 4.6-2.6 2.7 0 4.9 2.2 4.9 5.1 0 4-3.5 7.3-9.5 11.6z" fill="currentColor"/></svg><svg data-donate-tick viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" hidden><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-donate-label>Donate my card to science</span></button>
+        </span>
+        <p class="sc-donate__note" data-donate-note>By pressing the button, the answers to the questions are stored, else they are not.</p>
+        <p class="sc-donate__thanks" data-donate-status role="status"></p>
+      </div>
+      {%- endif %}
     </div>
 
     <div class="sc-result__side">

@@ -95,4 +95,25 @@
   // JavaScript works: show the controls and the "clickable" look
   deck.querySelector("[data-deck-controls]").hidden = false;
   deck.classList.add("is-interactive");
+
+  // Titles that stay on one line (home.yaml → oneLineTitle, white-space in
+  // warm.css): where the card is too narrow for them, their font gets just as
+  // much smaller as needed. Again when the pile gets wider or narrower.
+  const oneLine = [...pile.querySelectorAll("[data-one-line]")];
+  let width = 0;
+  const fit = () => {
+    for (const title of oneLine) {
+      title.style.fontSize = "";
+      const over = title.scrollWidth / title.clientWidth;
+      if (over > 1) title.style.fontSize = `${Math.floor((parseFloat(getComputedStyle(title).fontSize) / over) * 10) / 10}px`;
+    }
+  };
+  if (oneLine.length) {
+    document.fonts.ready.then(fit);
+    new ResizeObserver(() => {
+      if (pile.offsetWidth === width) return;
+      width = pile.offsetWidth;
+      fit();
+    }).observe(pile);
+  }
 })();

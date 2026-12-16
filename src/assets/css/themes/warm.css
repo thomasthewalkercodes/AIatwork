@@ -136,6 +136,9 @@
 .wm-deck.is-interactive .wm-deck__cards .wm-deck__arrow:hover { opacity: 1; }
 .wm-deck__card :focus-visible { outline-color: #fff; }
 .wm-deck__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem); font-weight: 800; line-height: 1.15; }
+/* Title on one line (home.yaml → oneLineTitle): home-deck.js makes it smaller
+   where needed. contain: its length doesn't make the card wider. */
+.wm-deck.is-interactive .wm-deck__title[data-one-line] { white-space: nowrap; contain: inline-size; }
 .wm-deck__text { font-size: 1.125rem; }
 .wm-deck__data { margin-top: auto; display: grid; gap: 0.5rem; font-size: var(--fs-sm); }
 .wm-deck__group { font-weight: 700; }
@@ -163,22 +166,16 @@
 .wm-figures li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .wm-figures__value { justify-self: end; font-size: clamp(2.75rem, 2.2rem + 2vw, 3.5rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .wm-figures__label { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
-/* Card with visual: "pie" (home.yaml): 3D pie chart in the middle of the card.
-   The white slice is the first number, starting at 12 o'clock (large on the
-   slice, its label under the pie); the second number stands under it, smaller,
-   with a bit more space above it */
-.wm-pie { margin-block: auto; display: grid; justify-items: center; gap: 0.6rem; text-align: center; }
-.wm-pie__chart { display: block; width: min(100%, 12.4rem); height: auto; overflow: visible; filter: drop-shadow(0 10px 8px rgb(90 31 24 / 0.35)); }
-.wm-pie__top, .wm-pie__wall { stroke: var(--c-accent); stroke-width: 1.5; stroke-linejoin: round; }
-.wm-pie__top--main { fill: #fff; }
-.wm-pie__wall--main { fill: #ecc4be; }
-.wm-pie__top--rest { fill: #cc6761; }
-.wm-pie__wall--rest { fill: #8f2a23; }
-.wm-pie__on { fill: var(--c-accent-strong); font-weight: 800; text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
-.wm-pie__main { font-weight: 700; line-height: 1.25; text-wrap: balance; }
-.wm-pie__next { margin-top: 0.6rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 0.4rem; }
-.wm-pie__value { font-size: 1.5rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-.wm-pie__label { font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+/* Card with visual: "pie" (home.yaml): flat pie chart in the middle of the
+   card, its title (pieTitle) above it like the bar titles. The white slice is
+   the first number, starting at 12 o'clock, with its label on it */
+.wm-pie { margin-block: auto; display: grid; justify-items: center; gap: 0.5rem; }
+.wm-pie__title { font-size: var(--fs-sm); font-weight: 700; }
+.wm-pie__chart { display: block; width: min(100%, 12.4rem); height: auto; }
+.wm-pie__slice { stroke: var(--c-accent); stroke-width: 1.5; stroke-linejoin: round; }
+.wm-pie__slice--main { fill: #fff; }
+.wm-pie__slice--rest { fill: #cc6761; }
+.wm-pie__on { fill: var(--c-accent-strong); font-weight: 800; text-anchor: middle; dominant-baseline: central; }
 /* A drawing between the title and the bars sits in the middle of the free space */
 .wm-deck__content > svg { margin-block: auto; }
 .wm-deck__content > svg + .wm-deck__data { margin-top: 0; }
@@ -225,46 +222,9 @@
 .wm-deck__next svg { transition: transform 0.4s; }
 .wm-deck__next:hover svg { transform: rotate(180deg); }
 
-/* Self-check panel. Its red runs on as a band across the whole screen
-   (border-image paints outside the box without widening the page). */
-.wm-selfcheck { position: relative; isolation: isolate; margin-top: var(--section-space); }
-.wm-selfcheck::before {
-  content: "";
-  position: absolute; z-index: -1;
-  inset: 0;
-  border-image: linear-gradient(var(--c-accent) 0 0) fill 0 / / 0 100vw;
-}
-.wm-selfcheck__panel {
-  display: grid; gap: 2rem; align-items: center;
-  padding: clamp(2rem, 5vw, 4rem);
-  border-radius: var(--radius-l);
-  background: var(--c-accent); color: #fff;
-}
-@media (min-width: 52rem) { .wm-selfcheck__panel { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
-.wm-selfcheck__panel :focus-visible { outline-color: #fff; }
-.wm-selfcheck h2 { font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem); margin-bottom: 1rem; }
-.wm-selfcheck__intro p { font-size: 1.125rem; margin-bottom: 2rem; max-width: 34rem; }
-/* "Start the self-check" with the drawing of the card next to it */
-.wm-selfcheck__start { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+/* Light button on the dark red self-check card */
 .wm-button-light { background: var(--c-bg); color: var(--c-accent-strong); }
 .wm-button-light:hover { background: #fff; color: var(--c-accent-strong); }
-.wm-steps { list-style: none; padding: 0; display: grid; gap: 1rem; counter-reset: step; }
-.wm-steps li {
-  counter-increment: step;
-  display: flex; align-items: center; gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius-m);
-  background: rgb(255 255 255 / 0.12);
-  font-size: 1.05rem;
-}
-.wm-steps li::before {
-  content: counter(step);
-  flex: none;
-  display: grid; place-items: center;
-  width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  background: var(--c-bg); color: var(--c-accent-strong);
-  font-weight: 800;
-}
 
 /* Four levels with rings (Findings page): a warm panel with the rings and a
    2 × 2 grid of boxes, ordered like the graphic (Society first). Ring colours
@@ -419,29 +379,6 @@
   box-shadow: var(--shadow);
 }
 .theme-warm .theme-pager__link:hover { background: var(--c-accent-tint); }
-
-/* Call-to-action band (end of theme pages): coral panel like the homepage */
-.theme-warm .cta-band__inner {
-  padding: clamp(2rem, 5vw, 3.5rem);
-  border: 0;
-  border-radius: var(--radius-l);
-  background: var(--c-accent);
-  color: var(--c-on-accent);
-}
-.theme-warm .cta-band .kicker {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
-  border-radius: 99px;
-  background: var(--c-accent-strong);
-  color: #fff;
-  letter-spacing: 0;
-  text-transform: none;
-  font-weight: 700;
-}
-.theme-warm .cta-band h2 { font-size: var(--fs-2xl); }
-.theme-warm .cta-band .button--primary { background: var(--c-bg); color: var(--c-accent-strong); }
-.theme-warm .cta-band .button--primary:hover { background: #fff; color: var(--c-accent-strong); }
-.theme-warm .cta-band :focus-visible { outline-color: #fff; }
 
 /* Forms */
 .theme-warm .form input,
