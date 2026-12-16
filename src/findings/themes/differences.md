@@ -26,7 +26,7 @@ Among AI users, 85% of those aged 16 to 34 feel confident using AI tools effecti
   { title: "I am worried that AI could make my current job redundant", better: "lower", rows: [
     { label: "16–34", value: 24 }, { label: "35–49", value: 19 }, { label: "50–64", value: 17 }
   ] }
-], "Share who agree, by age group. AI users, n = 1,615; job redundancy: all respondents, n = 2,036.", {
+], "AI users, n = 1,615; job redundancy: all respondents, n = 2,036.", {
   hint: "Point at an age group to compare it with the others.",
   rows: {
     "16–34": "16–34 year olds feel the <strong>most</strong> confident using AI tools, worry the <strong>most</strong> that AI holds back their own skills, and worry the <strong>most</strong> that AI could make their job redundant.",
@@ -63,6 +63,6 @@ Employees in German- and French-speaking Switzerland\* use AI at work about equa
   { title: "I am concerned about the environmental impact of AI (e.g., energy and water use)", say: "Both regions are highly concerned about the environmental impact of AI.", rows: [
     { label: "German-speaking", value: 71, map: "de" }, { label: "French-speaking", value: 75, map: "fr" }, { label: "Italian-speaking*", value: 67, indicative: true, map: "it" }
   ] }
-], "Share who agree, by language region. All respondents, n = 2,036.") }}
+], "All respondents, n = 2,036.") }}
 
 <p class="footnote">* Only a few participants (69) came from Italian-speaking regions, so their results are indicative only. Romansh-speaking participants are counted as part of the Swiss German group because there were too few for group comparisons.</p>

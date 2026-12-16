@@ -7,6 +7,10 @@
   Results per region in the pop-up (optional): set `mapStats` (and `mapNotes`)
   before the include, e.g. {% set mapStats = home.map.stats %} – see home.yaml → map.
   Set `mapHint = false` to leave out "Point at a language region" under the map.
+  Set `mapTipFixed = true` to show the pop-up in a fixed corner of the map for
+  each region (`corner` below) instead of next to the pointer, and
+  `mapCantonNames = false` to leave out the canton names that browsers show
+  when pointing at a canton (both used on the homepage).
   The regions wiggle very slightly each time the map scrolls into view.
   Bar charts with rows for the regions (charts.bars, `map: "de"`) show the
   picked region's numbers large.
@@ -17,11 +21,12 @@
 -#}
 {#- side = where the pop-up opens next to the pointer, so it covers as little of
     the region as possible. at = where it points when the language is picked in
-    the legend (map coordinates, 1000 × 640): Zurich, Lausanne, Ticino -#}
+    the legend (map coordinates, 1000 × 640): Zurich, Lausanne, Ticino.
+    corner = where the pop-up sits with mapTipFixed -#}
 {%- set regions = [
-  { key: "de", label: "German", name: "German-speaking Switzerland", side: "below", at: "585 150" },
-  { key: "fr", label: "French", name: "French-speaking Switzerland", side: "right", at: "175 400" },
-  { key: "it", label: "Italian", name: "Italian-speaking Switzerland", side: "above", at: "600 470" }
+  { key: "de", label: "German", name: "German-speaking Switzerland", side: "below", at: "585 150", corner: "top right" },
+  { key: "fr", label: "French", name: "French-speaking Switzerland", side: "right", at: "175 400", corner: "top left" },
+  { key: "it", label: "Italian", name: "Italian-speaking Switzerland", side: "above", at: "600 470", corner: "bottom right" }
 ] %}
 {#- The language regions each canton belongs to. For bilingual cantons the first
     one is the language most people there speak: pointing at Fribourg or Valais
@@ -32,7 +37,7 @@
 {%- set rs = "fr de" if c.abbr in ["FR", "VS"] else regionsOf[c.group] %}
 {%- set _ = cantons.push({ c: c, regions: rs.split(" ") }) %}
 {%- endfor %}
-<figure class="ch-map" data-swiss-map>
+<figure class="ch-map" data-swiss-map{% if mapTipFixed %} data-tip-fixed{% endif %}>
   <svg class="ch-map__svg" viewBox="0 0 {{ swissmap.width }} {{ swissmap.height }}" role="img" aria-labelledby="ch-map-title" focusable="false">
     <title id="ch-map-title">Map of Switzerland's cantons by official language</title>
     <defs>
@@ -55,7 +60,7 @@
         so a raised region can't slip away from under the pointer -#}
     <g class="ch-map__hits">
       {%- for c in swissmap.cantons %}
-      <use href="#ch-map-{{ c.abbr }}-land" data-canton="ch-map-{{ c.abbr }}"><title>{{ c.name }} · {{ c.label }}</title></use>
+      <use href="#ch-map-{{ c.abbr }}-land" data-canton="ch-map-{{ c.abbr }}">{% if mapCantonNames !== false %}<title>{{ c.name }} · {{ c.label }}</title>{% endif %}</use>
       {%- endfor %}
     </g>
   </svg>
@@ -63,7 +68,7 @@
       the map, so nothing else moves. Screen readers get the same text from
       [data-map-say] below. -#}
   <div class="ch-map__tip" data-map-tip aria-hidden="true">
-    <p class="ch-map__tip-title" data-map-title{% for r in regions %} data-{{ r.key }}="{{ r.name }}" data-{{ r.key }}-side="{{ r.side }}"{% endfor %}></p>
+    <p class="ch-map__tip-title" data-map-title{% for r in regions %} data-{{ r.key }}="{{ r.name }}" data-{{ r.key }}-side="{{ r.side }}" data-{{ r.key }}-corner="{{ r.corner }}"{% endfor %}></p>
     {%- if mapStats %}
     <dl class="ch-map__stats">
       {%- for s in mapStats %}

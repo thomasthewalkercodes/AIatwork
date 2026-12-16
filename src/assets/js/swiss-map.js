@@ -1,7 +1,8 @@
 // swiss-map.js – the language map (src/_includes/components/swiss-map.njk).
 // Pointing at (or tapping) a canton, or at a language under the map, raises
 // that whole language region and shows a small pop-up with its name (and
-// results, if the page has them) next to the pointer. The raising itself is
+// results, if the page has them) next to the pointer – or, with data-tip-fixed
+// (homepage), in a fixed corner of the map for each region. The raising itself is
 // CSS: the figure gets data-active="de|fr|it" ("Language map" in components.css).
 // On touch screens the pop-up stays until you tap somewhere else; Escape closes it.
 // Each change is also sent as a "map:region" event (detail.region = "de", "fr",
@@ -49,6 +50,9 @@
     // Puts the pop-up next to a point (screen coordinates), on the region's side
     // (data-*-side: below, right or above), kept inside the figure. Where the map
     // is small (phones), it sits just under the map instead, so the map stays visible.
+    // With data-tip-fixed (homepage) it sits in the region's corner of the map
+    // (data-*-corner, e.g. "top left") and doesn't follow the pointer.
+    const fixed = map.hasAttribute("data-tip-fixed");
     const place = (x, y) => {
       const box = map.getBoundingClientRect();
       const side = title.dataset[`${active}Side`];
@@ -62,6 +66,11 @@
       if (box.width < 1.6 * w) {
         left = (box.width - w) / 2;
         top = svg.getBoundingClientRect().bottom - box.top - gap;
+      } else if (fixed) {
+        const corner = title.dataset[`${active}Corner`];
+        const s = svg.getBoundingClientRect();
+        left = corner.includes("left") ? s.left - box.left : s.right - box.left - w;
+        top = corner.includes("top") ? s.top - box.top : s.bottom - box.top - h;
       } else if (side === "right") {
         left = px + gap;
         top = py - h / 2;

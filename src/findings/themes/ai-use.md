@@ -31,7 +31,7 @@ How often users work with AI, and how this differs by type of work and position 
 ], [
   { label: "Any use", value: 68 },
   { label: "Regular use", value: 46, below: true }
-], "How often employees in Switzerland use AI at work. All respondents, n = 2,036.", "Two in three use AI at work, and almost half use it daily or several times a week.") }}
+], "All respondents, n = 2,036.", "Two in three use AI at work, and almost half use it daily or several times a week.") }}
 
 Employees in office jobs use AI more regularly than employees in physical work (65% vs. 10%).
 
@@ -42,7 +42,7 @@ Employees in office jobs use AI more regularly than employees in physical work (
   { title: "Use AI daily or several times a week", say: "Regular use rises from 10% in physical work to 65% in office work.", rows: [
     { label: "Office work", value: 65 }, { label: "Mixed work", value: 35 }, { label: "Physical work", value: 10 }
   ] }
-], "Share of employees, by type of work. All respondents with information on type of work, n = 2,032. Type of work is based on how people describe their own job: office work = mostly office or knowledge work; mixed work = a mix of physical or manual and office tasks; physical work = mostly physical or manual work.") }}
+], "n = 2,032. Office work = mostly office or knowledge work; mixed work = a mix of physical or manual and office tasks; physical work = mostly physical or manual work.") }}
 
 {% todo "Chart" %}
 - Optional: the same chart by position in the organisation (figure 4).

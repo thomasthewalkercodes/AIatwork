@@ -62,6 +62,11 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));
 
+  // Changes with every build. It is added to the CSS and JS links (?v=…), so
+  // after an update browsers load the new files instead of an old copy from
+  // their cache (GitHub Pages lets browsers keep files for 10 minutes).
+  eleventyConfig.addGlobalData("build", () => ({ version: Date.now().toString(36) }));
+
   // ---------------------------------------------------------------------------
   // Filters
   // ---------------------------------------------------------------------------

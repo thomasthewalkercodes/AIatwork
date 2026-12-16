@@ -36,10 +36,12 @@
   {#- Official logo icon (src/assets/img/logo/). The PNG is for iPhones/Safari. -#}
   <link rel="icon" href="/assets/img/logo/ai-people-at-work-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/logo/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
-  <link rel="stylesheet" href="/assets/css/themes/{{ activeTheme }}.css">
+  {#- ?v= changes with every build (eleventy.config.js → build), so browsers never mix new pages with old CSS or JS -#}
+  {%- set v = "?v=" + build.version %}
+  <link rel="stylesheet" href="/assets/css/fonts.css{{ v }}">
+  <link rel="stylesheet" href="/assets/css/base.css{{ v }}">
+  <link rel="stylesheet" href="/assets/css/components.css{{ v }}">
+  <link rel="stylesheet" href="/assets/css/themes/{{ activeTheme }}.css{{ v }}">
   {%- if site.goatcounter %}
   {#- Visit statistics (site.yaml → goatcounter): no cookies, no personal data -#}
   <script data-goatcounter="{{ site.goatcounter }}" async src="https://gc.zgo.at/count.js"></script>
@@ -57,9 +59,9 @@
 
   {% include "partials/footer.njk" %}
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js{{ v }}" defer></script>
   {%- for script in scripts %}
-  <script src="{{ script }}" defer></script>
+  <script src="{{ script }}{{ v }}" defer></script>
   {%- endfor %}
 </body>
 </html>

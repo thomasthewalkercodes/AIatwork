@@ -43,8 +43,14 @@
             {% include "components/europe-map.njk" %}
             {%- elif card.visual == "work" %}
             {% include "components/drawing-work.njk" %}
+            {%- elif card.visual == "figures" %}
+            <ul class="wm-figures">
+              {%- for bar in card.bars %}
+              <li><span class="wm-figures__value">{{ bar.value }}{% if bar.value is number %}%{% endif %}</span><span class="wm-figures__label">{{ bar.label }}</span></li>
+              {%- endfor %}
+            </ul>
             {%- endif %}
-            {%- if (card.bars or card.groups) and card.visual != "work" %}{# "work" shows its numbers under the drawings #}
+            {%- if (card.bars or card.groups) and card.visual != "work" and card.visual != "figures" %}{# "work" and "figures" show their numbers themselves #}
             <div class="wm-deck__data">
               {%- for group in (card.groups or [{ bars: card.bars }]) %}
               {%- if group.title %}<p class="wm-deck__group">{{ group.title }}</p>{% endif %}
@@ -99,6 +105,8 @@
     {%- set mapStats = home.map.stats %}
     {%- set mapNotes = home.map.notes %}
     {%- set mapHint = false %}{# the text above the map already says it #}
+    {%- set mapTipFixed = true %}{# pop-up in a fixed corner per region, not next to the pointer #}
+    {%- set mapCantonNames = false %}{# no canton names when pointing at the map #}
     {% include "components/swiss-map.njk" %}
     <a class="button button--ghost" href="{{ home.map.url }}">{{ home.map.cta }}</a>
   </article>

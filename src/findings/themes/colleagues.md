@@ -29,7 +29,7 @@ Most people say they are open about their own AI use – but believe their colle
 <figure class="chart" data-explain><div class="chart-crosstab-wrap"><table class="chart-crosstab">
 <thead><tr><td colspan="2"></td><th colspan="2" scope="colgroup">I believe most of my colleagues use AI more than they publicly admit</th></tr><tr><td colspan="2"></td><th scope="col">Agree</th><th scope="col">Do not agree</th></tr></thead>
 <tbody><tr><th rowspan="2" scope="rowgroup">I openly share when I have used AI to produce work</th><th scope="row">Agree</th><td class="chart-tone-4" tabindex="0" data-show="open-hide" data-key="open-hide">45%</td><td class="chart-tone-3" tabindex="0" data-show="open-open" data-key="open-open">31%</td></tr><tr><th scope="row">Do not agree</th><td class="chart-tone-2" tabindex="0" data-show="hide-hide" data-key="hide-hide">17%</td><td class="chart-tone-1" tabindex="0" data-show="hide-open" data-key="hide-open">7%</td></tr></tbody>
-</table></div><div class="chart-notes"><p class="chart-note chart-note--hint" aria-hidden="true">Point at a box to read what it means.</p><p class="chart-note" data-key="open-hide"><strong>45%</strong> are open about their own AI use, but still think others aren't.</p><p class="chart-note" data-key="open-open"><strong>31%</strong> are open about their own AI use and think others are too.</p><p class="chart-note" data-key="hide-hide"><strong>17%</strong> keep their own AI use to themselves and think others do the same.</p><p class="chart-note" data-key="hide-open"><strong>7%</strong> keep their own AI use to themselves, but think others are open about it.</p></div><figcaption class="chart__caption">Own openness about AI use and beliefs about colleagues. AI users, n = 1,613.</figcaption></figure>
+</table></div><div class="chart-notes"><p class="chart-note chart-note--hint" aria-hidden="true">Point at a box to read what it means.</p><p class="chart-note" data-key="open-hide"><strong>45%</strong> are open about their own AI use, but still think others aren't.</p><p class="chart-note" data-key="open-open"><strong>31%</strong> are open about their own AI use and think others are too.</p><p class="chart-note" data-key="hide-hide"><strong>17%</strong> keep their own AI use to themselves and think others do the same.</p><p class="chart-note" data-key="hide-open"><strong>7%</strong> keep their own AI use to themselves, but think others are open about it.</p></div><figcaption class="chart__caption">AI users, n = 1,613.</figcaption></figure>
 
 {% todo "Self-check link" %}
 - Link to the self-check: "Where would you be in this grid?"
@@ -45,7 +45,7 @@ Younger employees are just as open as older ones, but more often expect openness
   { title: "I feel that disclosing my AI use at work negatively affects others' perception of my expertise", say: "The younger the users, the more often they expect openness about AI to cost them.", rows: [
     { label: "16–34", value: 41 }, { label: "35–49", value: 32 }, { label: "50–64", value: 25 }
   ] }
-], "Share who agree, by age group. AI users, n = 1,614.") }}
+], "AI users, n = 1,614.") }}
 
 ## When colleagues' work is harder to judge
 

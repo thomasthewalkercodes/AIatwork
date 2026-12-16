@@ -249,6 +249,10 @@
   transition: opacity 0.15s, visibility 0s 0.15s;
 }
 .ch-map[data-active] .ch-map__tip { opacity: 1; visibility: visible; transition: opacity 0.15s; }
+/* Pop-up in a fixed corner (homepage, data-tip-fixed): on the right (German,
+   Italian) it is narrower, so it covers the edge of the map rather than Zurich
+   or Ticino. On the left (French) the wide pop-up covers less of the region. */
+.ch-map[data-tip-fixed]:is([data-active="de"], [data-active="it"]) .ch-map__tip { max-width: min(12.5rem, 100%); }
 .ch-map__tip > * { margin: 0 !important; }
 .ch-map__tip-title { font-weight: 800; }
 .ch-map__tip .ch-map__stats { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.6rem; margin-top: 0.5rem !important; }

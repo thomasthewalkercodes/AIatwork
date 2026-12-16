@@ -31,7 +31,7 @@ Two thirds of users started using AI at work on their own initiative. Only 17% s
     { label: "No formal policy", value: 33 },
     { label: "Don't know", value: 10 }
   ] }
-], "How users started using AI at work and perceived AI policy. AI users, n = 1,615.") }}
+], "AI users, n = 1,615.") }}
 
 ## Clear rules, more openness
 
@@ -41,7 +41,7 @@ Whether a policy is perceived as clear goes together with following it – and w
   { title: "Fully adhere to their employer's AI policy", say: "Where the AI policy is clear, far more people follow it fully.", rows: [
     { label: "Policy seen as clear", value: 72 }, { label: "Policy seen as vague", value: 44 }
   ] }
-], "AI users, by how clear they find their employer's AI policy.") }}
+], "AI users, n = 1,615.") }}
 
 {% todo "Chart" %}
 - Openness and uncertainty by perceived policy (figure 27).

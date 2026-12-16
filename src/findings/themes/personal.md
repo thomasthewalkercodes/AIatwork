@@ -25,4 +25,4 @@ AI helps people work faster. But is the time they save really theirs?
     { label: "Saved time mostly goes into more work or higher expectations", value: 42 },
     { label: "Manager or clients expect more output because of AI", value: 19 }
   ] }
-], "Share of AI users who agree, n = 1,615.") }}
+], "AI users, n = 1,615.") }}

@@ -5,7 +5,7 @@
 
 hero:
   kicker: "First wave 2026"        # not shown in the warm design
-  title: "How Switzerland's workforce uses and experiences AI at work. V2.0"
+  title: "How Switzerland's workforce uses and experiences AI at work"
   lead: >-
     AI & People at Work is an annual survey by the University of Zurich. We ask
     employees across Switzerland how generative AI is changing their work: for
@@ -24,10 +24,26 @@ hero:
 # placeholder (fixed bar length). Optional `visual` = a line drawing between
 # the title and the bars: "europe" (map of Europe, Switzerland highlighted) or
 # "work" (computer and carpenter's tools: instead of bars, the first two bars'
-# labels go above the drawings and their numbers below). The last card invites
-# people to the self-check.
+# labels go above the drawings and their numbers below). `visual: "figures"`
+# shows the numbers large with their label next to them, instead of bars.
+# The last card invites people to the self-check.
 cards:
   facts:
+    - title: "Most employees in Switzerland use AI at work."
+      visual: "figures"
+      bars:
+        - label: "use AI at work"
+          value: 68
+        - label: "use it regularly"
+          value: 46
+    - title: "Adoption is recent."
+      text: "At the time of the survey (October 2026):"
+      visual: "figures"
+      bars:
+        - label: "of AI users started within the last year"
+          value: 53
+        - label: "within the last three months"
+          value: 9
     - title: "Employees in Switzerland use AI at work more than the international average."
       visual: "europe"
       bars:
@@ -51,7 +67,7 @@ cards:
               value: 50
       link:
         label: "Explore the map"
-        url: "#map"                 # the map card further down the homepage
+        url: "/findings/differences/#the-ai-roestigraben"   # the map on the findings page
     - title: "Whether people use AI at work depends mostly on their type of job."
       visual: "work"
       bars:
