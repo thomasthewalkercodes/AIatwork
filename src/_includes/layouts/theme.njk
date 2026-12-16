@@ -30,7 +30,7 @@ layout: layouts/base.njk
       <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
       {%- endfor %}
       {%- for next in comingNext %}
-      <li class="toc__soon"><span>{{ next }} <span class="toc__badge">Coming next</span></span></li>
+      <li class="toc__soon"><span>{{ next }} <a class="toc__badge" href="/findings/#coming-next">Coming next</a></span></li>
       {%- endfor %}
     </ol>
   </nav>

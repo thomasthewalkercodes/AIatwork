@@ -32,11 +32,6 @@
 # demo: false.
 demo: true
 
-intro: >-
-  See how your experience compares with employees across Switzerland. We
-  count the answers anonymously for our statistics, without anything that
-  identifies you.
-
 # How the result card picks your "AI-at-work type" (see `personas` below)
 result:
   usageItem: "AI03_01"    # how often you use AI. First answer = "I don't use AI" → usersOnly questions are skipped
@@ -96,7 +91,7 @@ items:
 
   - code: "CP02_02"
     construct: "Empowerment"
-    text: "AI has allowed me to work on tasks that were previously beyond my skill level."
+    text: "AI has allowed me to work on tasks that were previously beyond my skill level"
     scale: "agree"
     usersOnly: true
     enabled: false
@@ -104,7 +99,7 @@ items:
 
   - code: "CP03_01"
     construct: "Dependence"
-    text: "I am concerned that I am becoming too dependent on AI to do my work."
+    text: "I am concerned that I am becoming too dependent on AI to do my work"
     scale: "agree"
     usersOnly: true
     enabled: false
@@ -112,7 +107,7 @@ items:
 
   - code: "GA01_03"
     construct: "Benefits vs. risks"
-    text: "The benefits of AI at work outweigh the risks."
+    text: "I think that the benefits of AI at work outweigh the risks"
     scale: "agree"
     usersOnly: false
     enabled: true
@@ -126,7 +121,7 @@ items:
 
   - code: "GA02_03"
     construct: "Where AI is heading"
-    text: "I am concerned about where AI development is heading."
+    text: "I am concerned about where AI development is heading"
     scale: "agree"
     usersOnly: false
     enabled: false
@@ -134,7 +129,7 @@ items:
 
   - code: "JS01_01"
     construct: "Job security"
-    text: "I am worried that AI could make my current job redundant."
+    text: "I am worried that AI could make my current job redundant"
     scale: "agree"
     usersOnly: false
     enabled: true
@@ -148,7 +143,7 @@ items:
 
   - code: "ME02_02"
     construct: "Professional identity"
-    text: "I feel that AI is redefining what it means to be good at my job."
+    text: "I feel that AI is redefining what it means to be good at my job"
     scale: "agree"
     usersOnly: true
     enabled: false
@@ -156,7 +151,7 @@ items:
 
   - code: "PR02_02"
     construct: "Expectations"
-    text: "My manager or clients expect more output from me because I have access to AI tools."
+    text: "My manager or clients expect more output from me because I have access to AI tools"
     scale: "agree"
     usersOnly: true
     enabled: false
@@ -164,7 +159,7 @@ items:
 
   - code: "SL03_03"
     construct: "Team norms"
-    text: "I am often unsure whether my colleagues would consider my use of AI appropriate."
+    text: "I am often unsure whether my colleagues would consider my use of AI appropriate"
     scale: "agree"
     usersOnly: true
     enabled: false
@@ -172,7 +167,7 @@ items:
 
   - code: "TR01_01"
     construct: "Openness"
-    text: "I openly share when I have used AI to produce work."
+    text: "I openly share when I have used AI to produce work with my colleagues"
     scale: "agree"
     usersOnly: true
     enabled: true
@@ -186,7 +181,7 @@ items:
 
   - code: "TR01_02"
     construct: "Beliefs about colleagues"
-    text: "I believe most of my colleagues use AI more than they publicly admit."
+    text: "I believe most of my colleagues use AI more than they publicly admit"
     scale: "agree"
     usersOnly: true
     enabled: false

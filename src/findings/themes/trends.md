@@ -2,7 +2,7 @@
 title: Trends over time
 order: 7
 status: upcoming
-availableFrom: "Wave 2 · 2027"
+availableFrom: "2027 edition"
 permalink: false
 summary: Is AI use still spreading? Are teams finding shared rules? Do worries about skills ease or grow?
 ---

@@ -18,7 +18,10 @@ hideTitle: true
 {#- Coming next: new findings for the themes above (each theme's `comingNext`
     list in its front matter), then themes of later waves (status: upcoming). -#}
 <section aria-labelledby="upcoming-heading" class="section" id="coming-next">
-  <h2 id="upcoming-heading">Coming next</h2>
+  {#- Heading with the LinkedIn logo as link (site.yaml → social) -#}
+  {%- set linkedin = site.social | selectattr("name", "equalto", "LinkedIn") | first %}
+  <h2 id="upcoming-heading">Coming in the next weeks&nbsp;– stay up to date by following us on <span class="coming-next__keep">LinkedIn
+    {%- if linkedin and linkedin.url %} <a class="coming-next__linkedin" href="{{ linkedin.url }}">{% include "components/icon-linkedin.njk" %}<span class="visually-hidden">{{ site.name }} on LinkedIn</span></a>{% endif %}</span></h2>
   <div class="theme-grid">
     {%- for theme in collections.themes %}{% for next in theme.data.comingNext %}
     <article class="theme-card theme-card--upcoming">

@@ -52,20 +52,18 @@ src/
 ├── 404.njk                 "page not found"
 ├── index.njk               homepage (shows the design set in site.yaml)
 │
-├── design-options/         TEMPORARY: the three homepage designs for comparison
-│
 ├── _includes/              TEMPLATES (change the look/structure of many pages at once)
 │   ├── layouts/            base.njk (HTML shell), page.njk (normal page), theme.njk (theme page)
-│   ├── partials/           header, footer, design-switcher (temporary)
+│   ├── partials/           header, footer
 │   ├── components/         theme card, language map, map of Europe, line drawings, charts, self-check banner, logo, LinkedIn icon
-│   └── home/               the three homepage layouts: editorial / swiss / warm
+│   └── home/               the homepage layout: warm.njk
 │
 └── assets/
     ├── css/
     │   ├── base.css        reset, typography, header, footer, buttons, accessibility
     │   ├── components.css  cards, charts, forms, placeholders, team grid, …
     │   ├── fonts.css       self-hosted fonts
-    │   └── themes/         editorial.css / swiss.css / warm.css (colours, fonts, homepage)
+    │   └── themes/         warm.css (colours, fonts, homepage)
     ├── js/                 main.js (mobile menu), self-check.js (self-check + shareable result card),
     │                       swiss-map.js (language map), home-deck.js (cards next to the homepage title),
     │                       charts.js (findings charts: the short sentence when pointing at a chart)
@@ -105,8 +103,6 @@ src/
 ## Design
 
 **Chosen: C · Warm.** Friendly and self-check-first: rounded shapes, coral red on cream, Atkinson Hyperlegible Next (a very legible typeface). All pages use it (`theme: "warm"` in `src/_data/site.yaml`). Colours, fonts and the warm look of the inner pages are in `src/assets/css/themes/warm.css`.
-
-The other two options (A · Editorial, B · Swiss grid) can still be previewed at `/design-options/`. Optional clean-up once nobody needs them: delete `src/design-options/`, `editorial` and `swiss` in `src/_includes/home/` and `src/assets/css/themes/`, `src/_includes/partials/design-switcher.njk`, and the "Design preview tools" block at the end of `components.css`.
 
 ### Logo
 
@@ -158,5 +154,5 @@ One-time setup on GitHub:
 ## Principles
 
 - **Privacy:** no cookies and no external fonts or embeds. The only external script is GoatCounter's visit counter (`site.yaml` → `goatcounter`; empty = off), which uses no cookies and stores no personal data. It also counts self-check events, without anything that identifies the visitor: card shown (`self-check-card`), Share card pressed (`self-check-share`) and each answer given (`self-check-answer/<question code>/<answer number>`, sent when the card is shown). Details: top of `src/assets/js/self-check.js`. A Content Security Policy in `src/_includes/layouts/base.njk` blocks anything else that isn't loaded from this website. If you add a service later (form, newsletter), add its domain there and describe it on the privacy page.
-- **Accessibility (WCAG 2.2 AA):** semantic HTML, skip link, keyboard navigation, visible focus, AA colour contrast in all three designs, reduced motion respected. Every chart needs a text summary and a data table, and must never rely on colour alone.
+- **Accessibility (WCAG 2.2 AA):** semantic HTML, skip link, keyboard navigation, visible focus, AA colour contrast, reduced motion respected. Every chart needs a text summary and a data table, and must never rely on colour alone.
 - **Works without JavaScript:** JavaScript only adds extras (mobile menu, self-check, map).

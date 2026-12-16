@@ -1,12 +1,13 @@
 // swiss-map.js – the language map (src/_includes/components/swiss-map.njk).
 // Pointing at (or tapping) a canton, or at a language under the map, raises
 // that whole language region and shows a small pop-up with its name (and
-// results, if the page has them) next to the pointer – or, with data-tip-fixed
-// (homepage), in a fixed corner of the map for each region. The raising itself is
-// CSS: the figure gets data-active="de|fr|it" ("Language map" in components.css).
+// results, if the page has them) next to the pointer – or, with data-tip-over
+// (homepage), over the heading and text above the map. Graubünden (data-pick="rm") shows
+// Romansh-speaking Switzerland. The raising itself is CSS: the figure gets
+// data-active="de|fr|it|rm" ("Language map" in components.css).
 // On touch screens the pop-up stays until you tap somewhere else; Escape closes it.
 // Each change is also sent as a "map:region" event (detail.region = "de", "fr",
-// "it" or null), so charts.js can show that region's numbers in the charts.
+// "it", "rm" or null), so charts.js can show that region's numbers in the charts.
 //
 // Wiggle: each time the map scrolls into view, the language regions wiggle very
 // slightly, to show that the map can be explored. No wiggling for people who
@@ -20,12 +21,24 @@
     const svg = map.querySelector("svg");
     const tip = map.querySelector("[data-map-tip]");
     const title = tip.querySelector("[data-map-title]");
+    const statList = tip.querySelector("[data-map-stats]");
     const stats = [...tip.querySelectorAll("[data-map-stat]")];
     const note = tip.querySelector("[data-map-note]");
     const say = map.querySelector("[data-map-say]");
     const picks = [...map.querySelectorAll("[data-region]")];
     const view = svg.viewBox.baseVal;
     let active = null;
+
+    // Writes a region's name, results and note into the pop-up. Regions without
+    // results (Romansh) show only their name and note. Returns the results shown.
+    const fill = (region) => {
+      title.textContent = title.dataset[region];
+      const shown = stats.filter((stat) => region in stat.dataset);
+      if (statList) statList.hidden = !shown.length;
+      for (const stat of shown) stat.querySelector("dd").textContent = stat.dataset[region];
+      if (note) note.textContent = note.dataset[region] || "";
+      return shown;
+    };
 
     const show = (region) => {
       if (region === active) return;
@@ -36,13 +49,11 @@
         say.textContent = "";
         return;
       }
-      title.textContent = title.dataset[region];
-      for (const stat of stats) stat.querySelector("dd").textContent = stat.dataset[region];
-      if (note) note.textContent = note.dataset[region] || "";
+      const shown = fill(region);
       map.dataset.active = region;
       say.textContent = [
         title.textContent,
-        ...stats.map((stat) => `${stat.querySelector("dt").textContent}: ${stat.dataset[region]}`),
+        ...shown.map((stat) => `${stat.querySelector("dt").textContent}: ${stat.dataset[region]}`),
         note?.textContent,
       ].filter(Boolean).join(". ");
     };
@@ -50,11 +61,20 @@
     // Puts the pop-up next to a point (screen coordinates), on the region's side
     // (data-*-side: below, right or above), kept inside the figure. Where the map
     // is small (phones), it sits just under the map instead, so the map stays visible.
-    // With data-tip-fixed (homepage) it sits in the region's corner of the map
-    // (data-*-corner, e.g. "top left") and doesn't follow the pointer.
-    const fixed = map.hasAttribute("data-tip-fixed");
+    // With data-tip-over (homepage) it covers the element with that id instead (the
+    // heading and text above the map), down to just above the map: see fit() below.
+    const cover = map.dataset.tipOver ? document.getElementById(map.dataset.tipOver) : null;
+    const room = () => svg.getBoundingClientRect().top - 8 - cover.getBoundingClientRect().top;
     const place = (x, y) => {
       const box = map.getBoundingClientRect();
+      if (cover) {
+        const c = cover.getBoundingClientRect();
+        tip.style.width = `${c.width}px`;
+        tip.style.minHeight = `${room()}px`;
+        tip.style.left = `${Math.round(c.left - box.left)}px`;
+        tip.style.top = `${Math.round(c.top - box.top)}px`;
+        return;
+      }
       const side = title.dataset[`${active}Side`];
       const gap = 14;
       const w = tip.offsetWidth;
@@ -66,11 +86,6 @@
       if (box.width < 1.6 * w) {
         left = (box.width - w) / 2;
         top = svg.getBoundingClientRect().bottom - box.top - gap;
-      } else if (fixed) {
-        const corner = title.dataset[`${active}Corner`];
-        const s = svg.getBoundingClientRect();
-        left = corner.includes("left") ? s.left - box.left : s.right - box.left - w;
-        top = corner.includes("top") ? s.top - box.top : s.bottom - box.top - h;
       } else if (side === "right") {
         left = px + gap;
         top = py - h / 2;
@@ -90,6 +105,28 @@
       tip.style.top = `${Math.round(top)}px`;
     };
 
+    // data-tip-over: if the tallest pop-up (of all regions) needs more room than
+    // the heading and text take up, that area is made taller, so the pop-up never
+    // covers the map. Again whenever the map changes size and once the fonts are in.
+    const fit = () => {
+      cover.style.minHeight = "";
+      tip.style.width = `${cover.offsetWidth}px`;
+      tip.style.minHeight = "";
+      let tallest = 0;
+      for (const lift of svg.querySelectorAll("[data-lift]")) {
+        fill(lift.dataset.lift);
+        tallest = Math.max(tallest, tip.offsetHeight);
+      }
+      if (active) fill(active);
+      const more = tallest - room();
+      if (more > 0) cover.style.minHeight = `${cover.offsetHeight + more}px`;
+      if (active) place();
+    };
+    if (cover) {
+      new ResizeObserver(fit).observe(map);
+      document.fonts?.ready.then(fit);
+    }
+
     const onPointer = (event) => {
       const hit = event.target.closest("[data-canton]");
       const canton = hit && document.getElementById(hit.dataset.canton);
@@ -97,9 +134,10 @@
         if (event.pointerType !== "touch") show(null);
         return;
       }
-      // Bilingual cantons belong to two regions: stay in the current one if possible
+      // Bilingual cantons belong to two regions: stay in the current one if possible.
+      // Graubünden always picks Romansh (data-pick).
       const regions = canton.dataset.regions.split(" ");
-      show(regions.includes(active) ? active : regions[0]);
+      show(canton.dataset.pick || (regions.includes(active) ? active : regions[0]));
       place(event.clientX, event.clientY);
     };
     svg.addEventListener("pointermove", onPointer);

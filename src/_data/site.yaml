@@ -15,15 +15,15 @@ lang: "en"                         # TODO: decide on languages (EN / DE / FR / I
 # (<meta name="robots" content="noindex, nofollow">). Set to false at launch.
 noindex: true
 
-# Visual style used by all regular pages.
-# One of: editorial | swiss | warm   (see /design-options/ to compare)
-# Chosen design: C · Warm.
+# Visual style of all pages: src/assets/css/themes/warm.css (homepage:
+# src/_includes/home/warm.njk).
 theme: "warm"
 
 organisation:
   name: "University of Zurich"
   unit: "Chair of Work and Organizational Psychology"
   url: "https://www.psychologie.uzh.ch/de/bereiche/sob/wopsy.html"   # the Chair's page
+  logoUrl: "https://www.uzh.ch/en.html"   # where the UZH logo links to (homepage and footer)
   # Official UZH logos, in src/assets/img/logo/. Black: homepage ("A study by …").
   # White: footer. If logo is empty, the name is shown as text instead.
   logo: "logo/uzh-logo.svg"
@@ -66,7 +66,7 @@ social:
 
 report:
   title: "AI & People at Work – Report 2026"
-  wave: "1st wave"
+  wave: "2026 edition"
   published: "2026"
   # Put the PDF into src/assets/downloads/ and set available: true
   file: "/assets/downloads/ai-people-at-work-report-2026.pdf"

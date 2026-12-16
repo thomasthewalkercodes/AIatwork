@@ -155,10 +155,10 @@ code {
 .brand:hover { color: var(--c-text); }
 .brand__mark { width: 3rem; height: auto; flex: none; }   /* official logo mark, see components/logo-mark.njk */
 .brand__name-sub { font-weight: 400; }
-/* "Powered by UZH.ai Hub" under the name, coloured like the official logo */
+/* "Powered by UZH.ai Hub" under the name. UZH.ai Hub in black, so it doesn't look like a link */
 .brand__text { display: grid; gap: 0.3rem; }
 .brand__tagline { font-family: var(--f-body); font-size: 0.8125rem; font-weight: 500; color: var(--c-muted); }
-.brand__hub { color: var(--c-accent); font-weight: 700; }
+.brand__hub { color: var(--c-text); font-weight: 700; }
 /* On the dark footer: colours of the official dark-background logo */
 .site-footer .brand__tagline { color: inherit; }
 .site-footer .brand__hub { color: #f08a7d; }
@@ -267,6 +267,7 @@ code {
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
 }
 .page-header h1 { max-width: 20ch; margin-bottom: 1rem; }
+.page-header--theme h1 { max-width: none; }   /* findings themes: the title stays on one line where it fits */
 .page-header--hidden-title { padding-bottom: 0; }   /* hideTitle: only the space above stays */
 .page-body { padding-bottom: 1rem; }
 

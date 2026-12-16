@@ -21,7 +21,7 @@
 {#- Key figures: big numbers with one sentence each.
     items: [{ value, text }] -#}
 {%- macro figures(items, caption) -%}
-<figure class="chart"><ul class="key-figures">
+<figure class="chart"><ul class="key-figures{% if items.length == 4 %} key-figures--four{% endif %}">
 {%- for it in items -%}
 <li><strong>{{ it.value }}%</strong><span>{{ it.text }}</span></li>
 {%- endfor -%}

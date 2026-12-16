@@ -18,7 +18,7 @@ hideTitle: true
     <a class="button button--primary" href="{{ site.report.file }}" download>Download the report (PDF)</a>
     {%- else %}
     {#- Until the PDF is ready (site.yaml → report.available) -#}
-    <p>The first part of the report is already public. We publish further findings step by step on this website, and the report will grow the same way: it starts with what we have so far, and we keep adding to it. Follow us on LinkedIn to get notified whenever something new is out.</p>
+    <p>The first part of the report is already public, and the full report will be public by spring 2027. We publish further findings step by step on this website, and the report will grow the same way: it starts with what we have so far, and we keep adding to it. Follow us on LinkedIn to get notified whenever something new is out.</p>
     {#- The report so far: the PDF goes to site.yaml → report.file -#}
     <div class="button-row">
       {%- if linkedin and linkedin.url %}
@@ -33,30 +33,39 @@ hideTitle: true
 <section class="section flow" aria-labelledby="method-heading">
   <h2 id="method-heading">How the study works</h2>
 
+  <h3>What we mean by AI</h3>
+  <p>We asked about generative AI tools such as ChatGPT, Claude or Microsoft Copilot that people deliberately use to help with a work task. AI that works automatically in the background does not count. Everyone who said they use such tools for work counts as an AI user. Regular use means using AI every day or several times a week.</p>
+
   <h3>Who took part</h3>
-  <p>We ran the survey online between 16 and 29 October 2026, with a panel provided by intervista. Participants were selected by language region, age and gender. After quality checks, 2,036 employed people in German-, French- and Italian-speaking Switzerland remained. Questions about experiences with AI were answered by those who use AI at work (1,615 people); questions about society by everyone.</p>
+  <p>From 16 to 29 October 2026, 2,036 employed people in German-, French- and Italian-speaking Switzerland answered our online questionnaire. They were recruited from the online panel with quotas for age, gender and language region to get a balanced mix. AI users (1,615 people) answered questions about their experiences with AI at work. Non-users (421 people) answered a separate set of questions. Both groups answered the same questions about their perception of AI's impact on society.</p>
 
-  <h3>Careful answers only</h3>
-  <p>We removed people who did not answer carefully: those who rushed through the questionnaire faster than anyone reading the questions could, those who gave the same answer to almost every question, and those who failed a question that checks attention.</p>
+  <h3>Quality checks</h3>
+  <p>2,502 people started the survey. We removed anyone who clearly did not answer carefully: people who finished too fast, people who gave the same answer to almost every question, and people who failed a question that checks attention. After these checks, 2,036 employed respondents remained.</p>
 
-  <h3>Representing the Swiss workforce</h3>
-  <p>Like most online panels, ours had more people with a university degree and fewer people in physical or manual jobs than the Swiss workforce. Since these groups use AI less, the results would otherwise overstate AI use. We therefore weighted the data to the Swiss Labour Force Survey 2025 by occupation, education, age and gender. Panel members are probably more digital than average, so the shares of AI use are best read as an upper limit.</p>
+  <h3>Making the results representative</h3>
+  <p>Online panels tend to attract certain kinds of people that one later has to balance out to make the sample more representative. Before weighting, 73% of our respondents had a university or other tertiary degree, while across all employed people in Switzerland the figure is 44%. Highly skilled professionals such as consultants, teachers or engineers made up 47% of our respondents, compared with 27% of the Swiss workforce. Because these groups use AI more than average, the raw numbers would overstate AI use. We therefore weighted the results so that the sample matches the Swiss workforce in occupation, education, age and gender, based on the Swiss Labour Force Survey 2025. Panel members are probably also more digital than average, even within the same occupation, so the shares of AI use are best read as an upper limit.</p>
 
-  <h3>How we analysed the data</h3>
-  <p>We used weighted regression models and simple statistics. We compare groups twice: among all employees, and among employees in comparable jobs (same occupation, sector and position). We only report differences that are statistically significant. If a difference disappears in comparable jobs, we say that it mainly reflects the different jobs people do.</p>
+  <h3>How we compare groups</h3>
+  <p>When we compare groups, such as women and men or younger and older employees, we do so while holding constant (controlling for confounders) other ways in which these populations differ, for example, occupation, education, sector, position, working hours, age, gender, and language region. We only report differences that are statistically significant at α &lt; 0.05.</p>
 
   <h3>Small groups</h3>
-  <p>Only 69 participants work in Italian-speaking Switzerland, so their results are only described, not tested. Romansh-speaking participants are counted with German-speaking Switzerland, and people who described their gender as diverse or other are not part of the comparisons by gender, because both groups were too small. Results for groups of 50 people or fewer are marked as indicative only.</p>
+  <ul>
+    <li>Italian-speaking Switzerland: only 69 respondents, which is too few for reliable tests. We describe these results without testing them for significance.</li>
+    <li>Gender: 8 respondents who described themselves as non-binary and 3 who did not state their gender are not included in the gender comparisons.</li>
+    <li>Romansh and other languages: for the weighting, Romansh-speaking (14) and "other" (20) respondents were counted with German-speaking Switzerland.</li>
+  </ul>
 
   <h3>Reading the results</h3>
   <ul>
-    <li>The survey describes one point in time. Results show associations, not cause and effect.</li>
-    <li>Most questions ask about people's own perceptions, for example how they see their organisation's AI policy, not how it is formally set up.</li>
-    <li>Percentages are weighted to the Swiss workforce. "Agree" combines "rather agree", "agree" and "strongly agree" on a six-point scale.</li>
-    <li>Type of work is based on how people describe their job: mostly office or knowledge work, a mix, or mostly physical or manual work.</li>
-    <li>This website shows a selection of the results. The full report has all figures and the details of the method.</li>
+    <li>The survey captures one point in time. It shows which experiences go together. It cannot show what causes what.</li>
+    <li>Most questions ask how employees perceive their situation. A finding on AI policy, for example, tells us how clear employees find their organisation's policy, but not how clear the policy is objectively.</li>
+    <li>For most questions, we use a six-point agreement scale, spanning "strongly disagree", "rather disagree", "disagree", "rather agree", "agree" and "strongly agree".</li>
+    <li>Type of work is based on how respondents describe their job: mostly office or knowledge work, a mix of both, or mostly physical or manual work.</li>
+    <li>This website shows a selection of the results. The full report contains all data and figures.</li>
   </ul>
-  <p>The survey is repeated every year, so changes can be followed from 2027 on.</p>
+
+  <h3>Following change over time</h3>
+  <p>AI &amp; People at Work is repeated every year, with the same questions asked of the same people. This 2026 edition, from October 2026, is the baseline. From 2027 onward, the data will show how individual experiences develop. For example, whether AI adoption is increasing over time, how views shift (for example, do people judge others less for using AI over time), or which concerns come to the forefront with new AI functions released.</p>
 </section>
 
 <section class="section" aria-labelledby="cite-heading">
@@ -65,12 +74,4 @@ hideTitle: true
   {% todo "Citation" %}
 A "copy" button for the citation, plus DOI if the report gets one.
   {% endtodo %}
-</section>
-
-<section class="section" aria-labelledby="waves-heading">
-  <h2 id="waves-heading">All waves</h2>
-  <ul class="wave-list">
-    <li><strong>Wave 1 · 2026</strong> – {% if site.report.available %}<a href="{{ site.report.file }}">PDF</a>{% else %}the first part is out, and more is added step by step{% endif %}</li>
-    <li class="muted"><strong>Wave 2 · 2027</strong> – planned</li>
-  </ul>
 </section>

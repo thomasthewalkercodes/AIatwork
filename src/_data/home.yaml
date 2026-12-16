@@ -1,10 +1,9 @@
 # ---------------------------------------------------------------------------
-# Homepage texts. All three design options read from this file, so the
-# comparison is about style only – the words are the same.
+# Homepage texts (src/_includes/home/warm.njk). The self-check texts below are
+# also used by the self-check banner at the end of each findings page.
 # ---------------------------------------------------------------------------
 
 hero:
-  kicker: "First wave 2026"        # not shown in the warm design
   title: "How Switzerland's workforce uses and experiences AI at work"
   lead: >-
     AI & People at Work is an annual survey by the University of Zurich. We ask
@@ -26,72 +25,40 @@ hero:
 # "work" (computer and carpenter's tools: instead of bars, the first two bars'
 # labels go above the drawings and their numbers below). `visual: "figures"`
 # shows the numbers large with their label next to them, instead of bars.
+# `visual: "pie"` shows the first number as a 3D pie chart (a slice of 50% or
+# more works best), starting at 12 o'clock: the number on the slice, its label
+# under the pie. The second number stands under it, smaller. Numbers only.
 # The last card invites people to the self-check.
 cards:
   facts:
-    - title: "Most employees in Switzerland use AI at work."
-      visual: "figures"
+    - title: "Most employees in Switzerland use AI at work"
+      visual: "pie"
       bars:
         - label: "use AI at work"
           value: 68
         - label: "use it regularly"
           value: 46
-    - title: "Adoption is recent."
-      text: "At the time of the survey (October 2026):"
-      visual: "figures"
+    - title: "And this just happened recently"
+      visual: "pie"
       bars:
         - label: "of AI users started within the last year"
           value: 53
         - label: "within the last three months"
           value: 9
-    - title: "Employees in Switzerland use AI at work more than the international average."
+    - title: "This contributes to the international lead of Switzerland"
       visual: "europe"
-      bars:
-        - label: "Switzerland"
-          value: 68
-        - label: "47-country average"
-          value: 58
-    - title: "Usage is similar across the country, having a clear AI policy is not."
       groups:
-        - title: "Use AI at work"
+        - title: "Share of employees using AI at work"   # under the map, above the bars
           bars:
-            - label: "French-speaking"
-              value: 71
-            - label: "German-speaking"
+            - label: "Switzerland"
               value: 68
-        - title: "Report a clear AI policy"
-          bars:
-            - label: "French-speaking"
-              value: 34
-            - label: "German-speaking"
-              value: 50
-      link:
-        label: "Explore the map"
-        url: "/findings/differences/#the-ai-roestigraben"   # the map on the findings page
-    - title: "Whether people use AI at work depends mostly on their type of job."
-      visual: "work"
-      bars:
-        - label: "Office work"
-          value: 65
-        - label: "Physical work"
-          value: 10
+            - label: "47-country average"
+              value: 58
   selfcheck:
     title: "Interested in how you compare?"
     text: "Take the self-check and share your result afterwards."
     duration: "About 2 minutes"
     cta: "Start the self-check"
-
-# Key figures (keep to 3) – only shown by the editorial and swiss designs
-highlights:
-  - value: "68%"
-    label: "of employees use AI at work"
-    url: "/findings/ai-use/"
-  - value: "76%"
-    label: "of AI users say they openly share when they have used AI"
-    url: "/findings/colleagues/"
-  - value: "74%"
-    label: "of AI users want workers to have more say in how AI is introduced"
-    url: "/findings/organisation/"
 
 selfcheck:
   kicker: "Self-check"
@@ -101,35 +68,8 @@ selfcheck:
     how your experience with AI compares with employees across Switzerland.
     Ready to share, and answers are only counted anonymously.
   cta: "Start the self-check"
-  sampleQuestion: "How often do you use AI at work?"
-
-levels:
-  kicker: "Four levels"
-  title: "What AI means for people at work"
-  text: >-
-    The study looks beyond who uses AI and how. It asks what AI means for people
-    on four levels.
-  items:
-    - name: "You"
-      text: "Skills, workload and how work feels"
-      url: "/findings/personal/"
-    - name: "Your colleagues"
-      text: "Openness, trust and unwritten rules"
-      url: "/findings/colleagues/"
-    - name: "Your organisation"
-      text: "Policies, training and having a say"
-      url: "/findings/organisation/"
-    - name: "Society"
-      text: "Hopes, worries and verdicts"
-      url: "/findings/society/"
-
-themes:
-  kicker: "Findings"
-  title: "Explore the themes"
-  text: "Each theme summarises one chapter of the report. New themes follow with every wave."
 
 map:
-  kicker: "Across Switzerland"     # kickers: not shown in the warm design
   title: "Is there an AI Röstigraben?"
   text: >-
     Explore how employees in the German-, French- and Italian-speaking parts of
@@ -138,7 +78,7 @@ map:
   url: "/findings/differences/#the-ai-roestigraben"
   # Results per language region, shown below the map when someone points at a
   # region (or at its name under the map). Same numbers as on the findings page
-  # "Gender, age and language region". A number (e.g. 68) is shown as "68%";
+  # "Age and language region". A number (e.g. 68) is shown as "68%";
   # text such as "XX %" is a placeholder.
   stats:
     - label: "Use AI at work"
@@ -157,22 +97,8 @@ map:
   notes:
     it: "Only 69 participants: indicative results."
 
-# report + newsletter: used by the editorial and swiss designs. The warm design
-# shows one card instead (updates, below).
-report:
-  kicker: "Report 2026"
-  title: "Read the full report"
-  text: "All results, figures and methods of the first wave, as a PDF."
-  cta: "Download the report"
-
-newsletter:
-  kicker: "Stay up to date"
-  title: "Be the first to see the next wave"
-  text: "We'll send you a short email when new results are published. No spam, no tracking."
-  cta: "Sign up for updates"
-
-# Warm design: one card for the report and "stay up to date". Findings come out
-# step by step; the report follows later.
+# One card for the report and "stay up to date". Findings come out step by
+# step; the report follows later.
 updates:
   title: "New findings, step by step"
   text: >-

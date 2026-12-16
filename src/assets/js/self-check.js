@@ -30,7 +30,7 @@
 //                                   title says the question and answer in words)
 // They show up as events in the GoatCounter dashboard. Nothing is counted if
 // the counter is switched off (site.yaml → goatcounter), blocked, or on the
-// preview (localhost). Privacy texts: privacy page, selfcheck.yaml → intro.
+// preview (localhost). Privacy text: privacy page.
 
 (() => {
   const countEvent = (path, title) => window.goatcounter?.count?.({ path, title, event: true });

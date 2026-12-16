@@ -36,6 +36,12 @@
   margin-top: 1.5rem;
 }
 .prose .theme-grid { max-width: none; }
+/* Findings → "Coming in the next weeks – … LinkedIn" heading: the LinkedIn logo as link,
+   kept on the same line as "LinkedIn" */
+.coming-next__keep { white-space: nowrap; }
+.coming-next__linkedin { display: inline-flex; vertical-align: -0.1em; color: var(--c-accent); }
+.coming-next__linkedin:hover { color: var(--c-accent-strong); }
+.coming-next__linkedin .icon { width: 0.95em; height: 0.95em; }
 .theme-card {
   position: relative;
   display: flex;
@@ -105,9 +111,12 @@
 /* Findings that will be added to this theme later */
 .toc .toc__soon { color: var(--c-muted); }
 .toc__badge { display: inline-block; margin-left: 0.3rem; padding: 0 0.5rem; border: 1px dashed currentColor; border-radius: 99px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+/* The badge links to "Coming next" on the findings page */
+.toc a.toc__badge { color: inherit; }
+.toc a.toc__badge:hover { color: var(--c-accent); text-decoration: none; }
 .theme-content h2:first-child { margin-top: 0; }
 .footnote { font-size: var(--fs-sm); color: var(--c-muted); }
-.take-part__poster { width: 100%; height: auto; border-radius: var(--radius-l); box-shadow: var(--shadow); }
+.take-part__poster { width: min(100%, 28rem); height: auto; border-radius: var(--radius-l); box-shadow: var(--shadow); }
 .partner-logo { height: 6rem; width: auto; }
 /* Space between paragraphs, lists, buttons and images inside a longer section */
 .flow > * + * { margin-top: 1rem; }
@@ -196,10 +205,12 @@
 }
 .ch-map[data-active="de"] [data-lift="de"],
 .ch-map[data-active="fr"] [data-lift="fr"],
-.ch-map[data-active="it"] [data-lift="it"] { opacity: 1; transform: translateY(-14px) scale(1.02); }
+.ch-map[data-active="it"] [data-lift="it"],
+.ch-map[data-active="rm"] [data-lift="rm"] { opacity: 1; transform: translateY(-14px) scale(1.02); }
 .ch-map[data-active="de"] .ch-map__cantons .in-de,
 .ch-map[data-active="fr"] .ch-map__cantons .in-fr,
-.ch-map[data-active="it"] .ch-map__cantons .in-it { --land-fill: var(--lang-ground); --water-fill: var(--lang-ground); }
+.ch-map[data-active="it"] .ch-map__cantons .in-it,
+.ch-map[data-active="rm"] .ch-map__cantons .in-rm { --land-fill: var(--lang-ground); --water-fill: var(--lang-ground); }
 @media (prefers-reduced-motion: reduce) { .ch-map__lift, .ch-map__cantons { transition: none; } }
 /* Wiggle (swiss-map.js adds .is-wiggling each time the map scrolls into view):
    the regions move very slightly, one after another, to show that the map can
@@ -223,8 +234,10 @@
 .ch-map__key--de { background: var(--lang-de); }
 .ch-map__key--fr { background: var(--lang-fr); }
 .ch-map__key--it { background: var(--lang-it); }
+.ch-map__key--rm { background: #d6cecc; }   /* Romansh: greyed out, too few participants for results */
+.ch-map__pick[data-region="rm"] { color: var(--c-muted); }
 .ch-map__key--de-fr { background: repeating-linear-gradient(45deg, var(--lang-de) 0 3px, var(--lang-fr) 3px 6px); }
-/* The three languages are buttons: they pick their region, like the map */
+/* The languages are buttons: they pick their region, like the map */
 .ch-map__pick {
   display: inline-flex; align-items: center; gap: 0.5rem;
   margin-inline: -0.6rem -0.35rem;
@@ -249,13 +262,17 @@
   transition: opacity 0.15s, visibility 0s 0.15s;
 }
 .ch-map[data-active] .ch-map__tip { opacity: 1; visibility: visible; transition: opacity 0.15s; }
-/* Pop-up in a fixed corner (homepage, data-tip-fixed): on the right (German,
-   Italian) it is narrower, so it covers the edge of the map rather than Zurich
-   or Ticino. On the left (French) the wide pop-up covers less of the region. */
-.ch-map[data-tip-fixed]:is([data-active="de"], [data-active="it"]) .ch-map__tip { max-width: min(12.5rem, 100%); }
+/* Pop-up over the heading and text above the map (homepage, data-tip-over):
+   swiss-map.js sets its size. Where there is room, the results stand side by side. */
+.ch-map[data-tip-over] .ch-map__tip { max-width: none; display: flex; flex-direction: column; justify-content: center; container-type: inline-size; }
+@container (min-width: 26rem) {
+  .ch-map[data-tip-over] .ch-map__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1rem; }
+  .ch-map[data-tip-over] .ch-map__stats > div { grid-column: auto; display: flex; flex-direction: column; gap: 0.1rem; }
+}
 .ch-map__tip > * { margin: 0 !important; }
 .ch-map__tip-title { font-weight: 800; }
 .ch-map__tip .ch-map__stats { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.6rem; margin-top: 0.5rem !important; }
+.ch-map__tip .ch-map__stats[hidden] { display: none; }   /* Romansh: no results */
 .ch-map__stats > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; margin: 0 !important; }
 .ch-map__stats dt { font-size: 0.8125rem; }
 .ch-map__stats dd { order: -1; margin: 0; color: var(--c-accent-strong); font-size: var(--fs-lg); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -281,6 +298,7 @@
 
 /* Key figures: big number + one sentence */
 .key-figures { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.key-figures--four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }   /* 4 figures: two by two, not 3 + 1 */
 .key-figures li { padding: 1.1rem 1.25rem 1.25rem; border-radius: var(--radius-m); background: var(--c-surface-2); }
 .key-figures strong { display: block; font-family: var(--f-heading); font-size: var(--fs-2xl); font-weight: 800; line-height: 1.05; color: var(--c-accent-strong); font-variant-numeric: tabular-nums; }
 .key-figures span { display: block; margin-top: 0.4rem; font-size: var(--fs-sm); line-height: 1.45; }
@@ -518,6 +536,7 @@
 @media (min-width: 52rem) { .sc-start { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
 .sc-start :focus-visible { outline-color: #fff; }
 .sc .sc-start h2 { font-size: var(--fs-2xl); margin: 1.25rem 0 0.75rem; }
+.sc-start__keep { white-space: nowrap; }   /* "AI-at-work" is not split at a hyphen on phones */
 .sc-start p { max-width: 34rem; }
 .sc-start .button { margin-top: 1.75rem; }
 .sc-button-light { background: var(--c-bg); color: var(--c-accent-strong); }
@@ -776,38 +795,3 @@
 /* Simple lists ---------------------------------------------------------- */
 .contents-list li::marker { color: var(--c-accent); font-weight: 700; }
 .wave-list { list-style: none; padding: 0 !important; }
-
-/* Design preview tools (delete together with src/design-options/) -------- */
-.design-switcher {
-  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; justify-content: center;
-  padding: 0.5rem 1rem;
-  background: #1a1a1a; color: #fff;
-  font: 500 0.8125rem/1.4 system-ui, sans-serif;
-}
-.design-switcher ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; padding: 0; }
-.design-switcher a { color: #fff; }
-.design-switcher a[aria-current] { color: #ffb3a8; font-weight: 700; text-decoration: none; }
-.design-switcher :focus-visible { outline-color: #ffb3a8; }
-
-.option-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-top: 2rem; }
-.prose .option-grid { max-width: none; }
-.option-card {
-  position: relative;
-  display: flex; flex-direction: column;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-m);
-  overflow: hidden;
-  background: var(--c-surface);
-}
-.option-card:hover { border-color: var(--c-accent); }
-.option-card__swatch { display: flex; height: 7rem; }
-.option-card__swatch span { flex: 1; }
-.option-card__body { padding: 1.25rem 1.5rem 1.5rem; display: grid; gap: 0.5rem; }
-.option-card__body h2 { font-size: var(--fs-lg); margin: 0 !important; }
-.option-card__body h2 a { color: var(--c-text); text-decoration: none; }
-.option-card__body h2 a::after { content: ""; position: absolute; inset: 0; }
-.option-card__body p { margin: 0 !important; font-size: var(--fs-sm); color: var(--c-muted); }
-.option-card__fonts { font-size: 0.8125rem !important; }
-.swatch-a1 { background: #fbf8f4; } .swatch-a2 { background: #a3162b; } .swatch-a3 { background: #1f1a17; } .swatch-a4 { background: #f3e9e1; }
-.swatch-b1 { background: #ffffff; } .swatch-b2 { background: #d7261e; } .swatch-b3 { background: #111111; } .swatch-b4 { background: #ededed; }
-.swatch-c1 { background: #fff7f0; } .swatch-c2 { background: #b8322a; } .swatch-c3 { background: #fbe1da; } .swatch-c4 { background: #5a1f18; }

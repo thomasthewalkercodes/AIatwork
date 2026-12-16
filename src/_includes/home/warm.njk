@@ -15,7 +15,7 @@
       </div>
       <p class="wm-trust">
         <span>A study by</span>
-        <a href="{{ site.organisation.url }}">
+        <a href="{{ site.organisation.logoUrl if site.organisation.logo else site.organisation.url }}">
           {%- if site.organisation.logo %}<img class="wm-trust__logo" src="/assets/img/{{ site.organisation.logo }}" alt="{{ site.organisation.name }}" width="143" height="49">
           {%- else %}<strong>{{ site.organisation.name }}</strong>{% endif -%}
         </a>
@@ -49,8 +49,24 @@
               <li><span class="wm-figures__value">{{ bar.value }}{% if bar.value is number %}%{% endif %}</span><span class="wm-figures__label">{{ bar.label }}</span></li>
               {%- endfor %}
             </ul>
+            {%- elif card.visual == "pie" %}
+            {#- 3D pie chart in the middle of the card. The first number is the white
+                slice, starting at 12 o'clock (its number on it, its label under the
+                pie); the second number stands under it, smaller.
+                Shapes: the pie3d filter in eleventy.config.js -#}
+            {%- set main = card.bars[0] %}{% set next = card.bars[1] %}
+            {%- set pie = main.value | pie3d %}
+            <div class="wm-pie">
+              <svg class="wm-pie__chart" viewBox="{{ pie.viewBox }}" aria-hidden="true" focusable="false">
+                {%- for s in pie.walls %}<path class="wm-pie__wall wm-pie__wall--{{ s.slice }}" d="{{ s.d }}"/>{% endfor %}
+                {%- for s in pie.tops %}<path class="wm-pie__top wm-pie__top--{{ s.slice }}" d="{{ s.d }}"/>{% endfor %}
+                <text class="wm-pie__on" x="{{ pie.label.x }}" y="{{ pie.label.y }}" font-size="{{ pie.label.font }}">{{ main.value }}%</text>
+              </svg>
+              <p class="wm-pie__main"><span class="visually-hidden">{{ main.value }}% </span>{{ main.label }}</p>
+              <p class="wm-pie__next"><span class="wm-pie__value">{{ next.value }}%</span> <span class="wm-pie__label">{{ next.label }}</span></p>
+            </div>
             {%- endif %}
-            {%- if (card.bars or card.groups) and card.visual != "work" and card.visual != "figures" %}{# "work" and "figures" show their numbers themselves #}
+            {%- if (card.bars or card.groups) and not (card.visual in ["work", "figures", "pie"]) %}{# these show their numbers themselves #}
             <div class="wm-deck__data">
               {%- for group in (card.groups or [{ bars: card.bars }]) %}
               {%- if group.title %}<p class="wm-deck__group">{{ group.title }}</p>{% endif %}
@@ -100,12 +116,14 @@
 
 <section class="wm-duo container" aria-label="Regions and new findings">
   <article class="wm-card" id="map">
-    <h2>{{ home.map.title }}</h2>
-    <p>{{ home.map.text }}</p>
+    <div id="map-head">
+      <h2>{{ home.map.title }}</h2>
+      <p>{{ home.map.text }}</p>
+    </div>
     {%- set mapStats = home.map.stats %}
     {%- set mapNotes = home.map.notes %}
     {%- set mapHint = false %}{# the text above the map already says it #}
-    {%- set mapTipFixed = true %}{# pop-up in a fixed corner per region, not next to the pointer #}
+    {%- set mapTipOver = "map-head" %}{# pop-up over the heading and text, not next to the pointer: the map stays clear #}
     {%- set mapCantonNames = false %}{# no canton names when pointing at the map #}
     {% include "components/swiss-map.njk" %}
     <a class="button button--ghost" href="{{ home.map.url }}">{{ home.map.cta }}</a>
