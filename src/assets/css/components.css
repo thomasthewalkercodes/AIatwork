@@ -535,14 +535,12 @@
 }
 @media (min-width: 52rem) { .sc-start { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
 .sc-start :focus-visible { outline-color: #fff; }
-.sc .sc-start h2 { font-size: var(--fs-2xl); margin: 1.25rem 0 0.75rem; }
+.sc .sc-start h2 { font-size: var(--fs-2xl); margin: 0 0 0.75rem; }
 .sc-start__keep { white-space: nowrap; }   /* "AI-at-work" is not split at a hyphen on phones */
 .sc-start p { max-width: 34rem; }
 .sc-start .button { margin-top: 1.75rem; }
 .sc-button-light { background: var(--c-bg); color: var(--c-accent-strong); }
 .sc-button-light:hover { background: #fff; color: var(--c-accent-strong); }
-.sc-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.sc-facts li { padding: 0.3rem 0.85rem; border-radius: 99px; background: var(--c-accent-strong); font-size: var(--fs-sm); font-weight: 700; }
 .sc-nojs { margin-top: 1.5rem; padding: 0.75rem 1rem; border-radius: var(--radius-m); background: rgb(0 0 0 / 0.2); }
 .sc-steps { list-style: none; display: grid; gap: 0.85rem; counter-reset: step; }
 .sc-steps li {
