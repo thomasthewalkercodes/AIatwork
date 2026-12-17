@@ -315,11 +315,10 @@
 .is-indicative .chart-bars__bar { background: repeating-linear-gradient(135deg, var(--c-accent) 0 3px, #f4c4ba 3px 6px); }
 .is-indicative .chart-bars__label, .is-indicative .chart-bars__value { color: var(--c-muted); }
 /* Rows for a language region (map: "de" | "fr" | "it"): the region's colour on
-   the language map. Italian is indicative only: hatched dark red. */
+   the language map, full colour (not hatched), even when indicative only. */
 .chart-bars__row--de .chart-bars__bar { background: var(--lang-de); }
 .chart-bars__row--fr .chart-bars__bar { background: var(--lang-fr); }
 .chart-bars__row--it .chart-bars__bar { background: var(--lang-it); }
-.chart-bars__row--it.is-indicative .chart-bars__bar { background: repeating-linear-gradient(135deg, var(--lang-it) 0 3px, #ac8f8b 3px 6px); }
 
 /* Legend (stacked bar, dot chart) */
 .chart-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-bottom: 1rem; font-size: var(--fs-sm); }
@@ -627,28 +626,85 @@
 
 /* 3. Result */
 .sc-result { display: grid; gap: 2rem; align-items: start; }
-@media (min-width: 56rem) { .sc-result { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 4rem; } }
-.sc-result__visual { padding: 1rem 1.5rem 2rem; }
+.sc-result__visual { padding: 1rem 1.5rem 0; }
+/* "Donate my card to science": under the share buttons (they stay under the card) … */
+.sc-result > .sc-donate { margin: 0.25rem 0 2rem; }
+@media (min-width: 56rem) {
+  /* … or, where the screen is wide enough, on the right of the card, above "Dig deeper" */
+  .sc-result {
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "visual donate" "visual side" "takepart takepart";
+    gap: 2.5rem 4rem;
+  }
+  .sc-result__visual { grid-area: visual; padding-bottom: 2rem; }
+  .sc-result > .sc-donate { grid-area: donate; margin: 0; padding-top: 1rem; text-align: start; }   /* level with the top of the card */
+  .sc-result > .sc-donate :is(.sc-donate__note, .sc-donate__thanks) { margin-inline: 0; }
+  .sc-result__side { grid-area: side; }
+  .sc-takepart { grid-area: takepart; margin-top: 1.5rem; }
+}
 .sc-deck { position: relative; width: min(100%, 23rem); margin-inline: auto; container-type: inline-size; }
-/* Card colours. self-check.js reads these to draw the saved image, so plain colour values only. */
-.sc-deck {
+/* Card colours (data-variant): on the pile = the front card (your result
+   card), on a plain card behind it = that card. self-check.js reads these to
+   draw the saved image, so plain colour values only (--card-logo-filter is
+   only for the page). */
+.sc-deck, .sc-deck [data-variant="coral"] {
   --card-bg: var(--c-accent);
   --card-ink: var(--c-on-accent);
-  --card-me: var(--c-bg);              /* "You" circle, my dot, demo label */
+  --card-me: var(--c-bg);              /* "You" circle, my dot, website */
   --card-me-ink: var(--c-accent-strong);
+  --card-avg: #ffffff;                 /* average: the ring */
+  --card-ring: #ffffff;                /* faint circles behind "You" */
+  --card-line: rgba(255, 255, 255, 0.35); /* line the dots sit on */
+  --card-logo: none;                   /* logos: the white files as they are */
+  --card-logo-filter: none;
   --card-shadow: rgb(150 37 32 / 0.55);
 }
-.sc-deck[data-variant="dark"] {
+.sc-deck[data-variant="dark"], .sc-deck [data-variant="dark"] {
   --card-bg: #5a1f18;
+  --card-ink: var(--c-on-accent);
   --card-me: #f4a08f;
   --card-me-ink: #5a1f18;
+  --card-avg: #ffffff;
+  --card-ring: #ffffff;
+  --card-line: rgba(255, 255, 255, 0.35);
+  --card-logo: none;
+  --card-logo-filter: none;
   --card-shadow: rgb(42 14 10 / 0.5);
 }
-.sc-deck__card { position: absolute; inset: 0; border-radius: var(--radius-l); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s; }
-.sc-deck__card--back { background: color-mix(in srgb, var(--c-accent) 30%, var(--c-bg)); }
-.sc-deck__card--mid { background: var(--c-accent-tint); }
-.sc-result.is-revealed .sc-deck__card--back { transform: rotate(6deg) translate(4cqi, 2cqi); }
-.sc-result.is-revealed .sc-deck__card--mid { transform: rotate(-4deg) translate(-3cqi, 2cqi); }
+/* Light red, with the dots in coral (me) and dark red (average) */
+.sc-deck[data-variant="light"], .sc-deck [data-variant="light"] {
+  --card-bg: #fbe1da;
+  --card-ink: #5a1f18;
+  --card-me: #b8322a;
+  --card-me-ink: #ffffff;
+  --card-avg: #5a1f18;
+  --card-ring: #b8322a;
+  --card-line: rgba(90, 31, 24, 0.25);
+  --card-logo: #000000;                /* logos in black, as on the homepage */
+  --card-logo-filter: brightness(0);
+  --card-shadow: rgb(150 37 32 / 0.35);
+}
+/* Places in the pile (data-place, set by self-check.js): 0 = front, 1–2 behind
+   it, out = flying away. Until the card is revealed they lie straight on top
+   of each other. */
+.sc-deck__card { position: absolute; inset: 0; border-radius: var(--radius-l); background: var(--card-bg); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s; }
+.sc-deck [data-place="0"] { z-index: 4; box-shadow: 0 24px 48px -16px var(--card-shadow); }
+.sc-deck [data-place="1"] { z-index: 3; }
+.sc-deck [data-place="2"] { z-index: 2; }
+.sc-deck [data-place="out"] { z-index: 5; }
+.sc-result.is-revealed .sc-deck [data-place="0"] { transform: rotate(1deg); }
+.sc-result.is-revealed .sc-deck [data-place="1"] { transform: rotate(-4deg) translate(-3cqi, 2cqi); }
+.sc-result.is-revealed .sc-deck [data-place="2"] { transform: rotate(6deg) translate(4cqi, 2cqi); }
+.sc-result.is-revealed .sc-deck [data-place="out"] { transform: translate(55%, -4%) rotate(16deg); opacity: 0; }
+/* Once the card has arrived (is-interactive): the pile fans out a little on
+   hover, like the homepage cards, and the front card can be clicked */
+.sc-deck.is-interactive [data-place] { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s, box-shadow 0.4s; }
+.sc-deck.is-interactive [data-place="0"] { cursor: pointer; }
+.sc-deck.is-interactive:hover [data-place="0"] { transform: rotate(2.5deg) translateY(-1.5cqi); }
+.sc-deck.is-interactive:hover [data-place="1"] { transform: rotate(-7deg) translate(-6cqi, 2cqi); }
+.sc-deck.is-interactive:hover [data-place="2"] { transform: rotate(9.5deg) translate(7cqi, 2cqi); }
+.sc-deck .is-jumping[data-place], .sc-deck .is-jumping[data-place] > * { transition: none; }   /* to its new place at once */
 
 .sc-card {
   position: relative; z-index: 1;
@@ -658,16 +714,21 @@
   overflow: hidden;
   border-radius: var(--radius-l);
   background: var(--card-bg); color: var(--card-ink);
-  box-shadow: 0 24px 48px -16px var(--card-shadow);
   font-size: 3.6cqi; line-height: 1.35;
   opacity: 0;
   transform: translateY(1.5rem) rotate(-3deg) scale(0.97);
-  transition: opacity 0.5s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s;
+  transition: opacity 0.5s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.sc-result.is-revealed .sc-card { opacity: 1; transform: rotate(1deg); }
+.sc-result.is-revealed .sc-card { opacity: 1; }   /* its place in the pile: see .sc-deck above */
+/* What's on the card shows in front (and while flying off or in); it fades
+   in and out like on the homepage cards */
+.sc-card > * { transition: opacity 0.3s 0.15s; }
+.sc-card:not([data-place="0"], [data-place="out"]) > * { opacity: 0; transition: opacity 0.15s; }
+/* Copy of the result card during a move (self-check.js), lying right on top of it */
+.sc-card.is-copy { position: absolute; top: 0; left: 0; width: 100%; }
 .sc-card p { margin: 0; }
 .sc-card__rings { position: absolute; z-index: -1; top: -24cqi; right: -22cqi; width: 78cqi; max-width: none; }
-.sc-card__ring { fill: #fff; }
+.sc-card__ring { fill: var(--card-ring); }
 .sc-card__ring--4 { fill-opacity: 0.08; }
 .sc-card__ring--3 { fill-opacity: 0.12; }
 .sc-card__ring--2 { fill-opacity: 0.18; }
@@ -677,6 +738,7 @@
 /* Official white logo. The negative margins remove the file's built-in empty margin
    (4.1 % left, 9.9 % top), so the logo lines up with the text. self-check.js uses the same numbers. */
 .sc-card__logo { width: 58cqi; max-width: none; height: auto; margin: -2.32cqi 0 0 -2.4cqi; }
+.sc-card :is(.sc-card__logo, .sc-card__uzh, .sc-card__hub) { filter: var(--card-logo-filter); }   /* black on the light red card */
 .sc-card__kicker { font-size: 2.6cqi; opacity: 0.85; }
 .sc-card__who { margin-top: 5cqi; }
 /* Dashed label: the type is made up, not a real classification */
@@ -699,15 +761,15 @@
 .sc-card__legend { display: flex; align-items: center; gap: 1.5cqi; margin-bottom: 3cqi !important; font-size: 2.4cqi; font-weight: 700; }
 .sc-key { display: inline-block; flex: none; width: 2.4cqi; height: 2.4cqi; border-radius: 50%; }
 .sc-key--you { background: var(--card-me); }
-.sc-key--avg { margin-left: 2cqi; border: 0.5cqi solid #fff; }
+.sc-key--avg { margin-left: 2cqi; border: 0.5cqi solid var(--card-avg); }
 .sc-card__list { list-style: none; display: grid; gap: 2.4cqi; }
 .sc-stat__phrase { font-size: 3.7cqi; font-weight: 700; line-height: 1.2; }
 .sc-stat__num { font-size: 1.25em; font-weight: 800; font-variant-numeric: tabular-nums; }
 .sc-track { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 3.2cqi; margin-top: 1.6cqi; font-size: 2.2cqi; }
 .sc-track__end { opacity: 0.85; }
-.sc-track__line { position: relative; height: 0.6cqi; border-radius: 99px; background: rgb(255 255 255 / 0.35); }
+.sc-track__line { position: relative; height: 0.6cqi; border-radius: 99px; background: var(--card-line); }
 .sc-track__dot { position: absolute; top: 50%; left: 0; translate: -50% -50%; border-radius: 50%; transition: left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0s); }
-.sc-track__dot--avg { width: 2.6cqi; height: 2.6cqi; border: 0.55cqi solid #fff; background: var(--card-bg); }
+.sc-track__dot--avg { width: 2.6cqi; height: 2.6cqi; border: 0.55cqi solid var(--card-avg); background: var(--card-bg); }
 .sc-track__dot--you { width: 3.4cqi; height: 3.4cqi; background: var(--card-me); box-shadow: 0 0 0 0.55cqi var(--card-bg); }
 /* Footer: UZH and UZH.ai Hub logos left, website right (self-check.js draws the same) */
 .sc-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 2cqi; margin-top: auto; padding-top: 4cqi; }
@@ -746,27 +808,30 @@
 .sc-takepart > div { flex: 1 1 26rem; max-width: 44rem; }
 .sc .sc-takepart h2 { font-size: var(--fs-xl); margin: 0 0 0.5rem; }
 .sc-card-actions { margin-top: 2.75rem; text-align: center; }
-/* Card colour switch */
-.sc-colours { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 0.6rem; margin-bottom: 1.25rem; }
-.sc-colours__label { margin-right: 0.25rem; font-size: var(--fs-sm); font-weight: 700; color: var(--c-muted); }
-.sc-colour {
+/* Card colour: tabs right under the pile, like browser tabs hanging down from
+   it. Just the colour dots; the chosen tab is white, longer and outlined, the
+   others stay small and pale. */
+.sc-tabs { position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-start; margin-top: 1.5rem; }
+.sc-tab {
   position: relative;
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.35rem 0.95rem 0.35rem 0.4rem;
-  border: 2px solid var(--c-border);
-  border-radius: 99px;
-  background: var(--c-surface);
-  font-size: var(--fs-sm); font-weight: 700;
+  display: grid; place-items: center;
+  padding: 0.5rem 1.05rem 0.6rem;
+  border: 2px solid var(--c-border); border-top: 0;
+  border-radius: 0 0 var(--radius-m) var(--radius-m);
+  background: var(--c-surface-2);
   cursor: pointer;
+  transition: padding 0.2s, background-color 0.2s;
 }
-.sc-colour:hover { border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-border)); }
-.sc-colour:has(input:checked) { border-color: var(--c-text); }
-.sc-colour:has(input:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 2px; }
-.sc-colour input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-.sc-colour__swatch { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; color: #fff; font-size: 0.85rem; line-height: 1; }
-.sc-colour__swatch--coral { background: var(--c-accent); }
-.sc-colour__swatch--dark { background: #5a1f18; }
-.sc-colour:has(input:checked) .sc-colour__swatch::after { content: "✓"; }
+.sc-tab + .sc-tab { margin-left: -2px; }
+.sc-tab:hover { background: var(--c-accent-tint); }
+.sc-tab:has(input:checked) { z-index: 1; padding-block: 0.7rem 0.95rem; border-color: var(--c-text); background: var(--c-surface); box-shadow: var(--shadow); }
+.sc-tab:has(input:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.sc-tab input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.sc-tab__dot { width: 1.2rem; height: 1.2rem; border-radius: 50%; transition: transform 0.2s; }
+.sc-tab:has(input:checked) .sc-tab__dot { transform: scale(1.3); }
+.sc-tab__dot--coral { background: var(--c-accent); }
+.sc-tab__dot--dark { background: #5a1f18; }
+.sc-tab__dot--light { background: #fbe1da; box-shadow: inset 0 0 0 2px #e29a8e; }
 .sc-share { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 /* While the image is still being drawn: a small spinner in the button */
 .sc-share [aria-busy="true"]::before {

@@ -24,28 +24,30 @@ hero:
 # "work" (computer and carpenter's tools: instead of bars, the first two bars'
 # labels go above the drawings and their numbers below). `visual: "figures"`
 # shows the numbers large with their label next to them, instead of bars.
-# `visual: "pie"` shows the first number as a flat pie chart (a slice of 50%
-# or more works best), starting at 12 o'clock, with its label on the slice.
-# `text` stands above the pie, `textBelow` under it. Optional `pieTitle`: a
-# line right above the pie (what the whole pie stands for).
+# `visual: "people"` shows 100 small people (10 × 10, everyone = 100%):
+# `people.users` of them are white, with `people.label` written over them.
+# They light up row by row from the top, so the newest are at the bottom:
+# with `people.recent`, the last that many white people get a box around
+# them; the label then goes over the box.
+# `text` stands above the people, `textBelow` under them.
 # `oneLineTitle: true` keeps the card's title on one line (a little smaller
 # where the card is too narrow for it).
 # The last card invites people to the self-check.
 cards:
   facts:
     - title: "Most employees in Switzerland use AI at work"
-      visual: "pie"
-      bars:
-        - label: "AI users"   # on the slice
-          value: 68
+      visual: "people"
+      people:
+        users: 68           # white people, of 100
+        label: "AI users"   # over the white people
       textBelow: "68% use AI at work, only counting regular AI use at work we are left with 46%"
     - title: "The trend just started"
       oneLineTitle: true
-      visual: "pie"
-      pieTitle: "Employees that use AI"
-      bars:
-        - label: "Recent users"
-          value: 53
+      visual: "people"
+      people:
+        users: 68              # the same AI users as on the first card
+        recent: 36             # in the box: the last 36 white people (53% of the 68 AI users)
+        label: "Recent users"  # over the box
       textBelow: "53% of AI users started within the last year"
     # Same numbers as the chart on the findings page "Beyond the workplace"
     - title: "AI or not, concerns are shared among employees"

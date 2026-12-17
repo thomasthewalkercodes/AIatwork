@@ -129,7 +129,7 @@ The two marks are the bars, circles and sparkles from the official files, withou
 
 - an "AI-at-work type" (e.g. *The Explorer*), based on how often people use AI and whether they see more benefits or risks. The card labels it "Fictional type · for illustration only";
 - one line per question ("More open than XX % of AI users") with a small track: ● me vs. ○ the average;
-- two card colours (Coral, Dark red), switched under the card. The colours are CSS variables on `.sc-deck` in `components.css`; the saved image reads them from there;
+- three card colours (Coral, Dark red, Light red) as a pile of cards, like the homepage cards: click the right or left half of the card, or a colour tab under it. The colours are CSS variables on `.sc-deck` in `components.css`; the saved image reads them from there;
 - The card is drawn once as a 1080 × 1920 PNG (Instagram story size) on the visitor's device; both buttons use that image. No server is involved.
 - **Share card** attaches the PNG itself through the device's share menu (Web Share API with files), so it lands in the post or message started there (LinkedIn, Instagram, WhatsApp, … – whatever the device offers). Where the browser can't share files, it copies the image (or else saves it) and tells the visitor to add it by hand. **Save image** downloads it.
 

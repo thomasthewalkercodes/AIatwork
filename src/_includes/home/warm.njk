@@ -49,28 +49,33 @@
               <li><span class="wm-figures__value">{{ bar.value }}{% if bar.value is number %}%{% endif %}</span><span class="wm-figures__label">{{ bar.label }}</span></li>
               {%- endfor %}
             </ul>
-            {%- elif card.visual == "pie" %}
-            {#- Flat pie chart in the middle of the card, with pieTitle above it. The
-                first number is the white slice, starting at 12 o'clock, with its
-                label on it. The numbers are in the card's texts (text above,
-                textBelow under the pie), so screen readers skip the chart.
-                Shapes: the pie filter in eleventy.config.js -#}
-            {%- set main = card.bars[0] %}
-            {%- set pie = main.value | pie(main.label) %}
-            <div class="wm-pie" aria-hidden="true">
-              {%- if card.pieTitle %}
-              <p class="wm-pie__title">{{ card.pieTitle }}</p>
+            {%- elif card.visual == "people" %}
+            {#- 100 small people (10 × 10) in the middle of the card. The first
+                people.users are white (they light up row by row from the top);
+                with people.recent, the last that many of them – the newest – get
+                a box around them. people.label goes over the white people (or
+                over the box). The numbers are in
+                the card's texts (text above, textBelow under the people), so
+                screen readers skip the drawing.
+                Layout: the people filter in eleventy.config.js -#}
+            {%- set ppl = card.people.users | people(card.people.recent, card.people.label) %}
+            {%- set person = "wm-person-" ~ loop.index %}
+            <svg class="wm-people" viewBox="{{ ppl.viewBox }}" aria-hidden="true" focusable="false">
+              <defs><g id="{{ person }}"><circle cx="9" cy="4.9" r="2.9"/><path d="M3 17v-2.2a6 6 0 0 1 12 0V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></g></defs>
+              {%- for p in ppl.people %}<use href="#{{ person }}" x="{{ p.x }}" y="{{ p.y }}"{% if p.on %} class="is-on"{% endif %}/>{% endfor %}
+              {%- if ppl.box %}
+              <polygon class="wm-people__box" points="{{ ppl.box }}"/>
               {%- endif %}
-              <svg class="wm-pie__chart" viewBox="{{ pie.viewBox }}" focusable="false">
-                {%- for s in pie.slices %}<path class="wm-pie__slice wm-pie__slice--{{ s.slice }}" d="{{ s.d }}"/>{% endfor %}
-                {%- if pie.label %}<text class="wm-pie__on" font-size="{{ pie.label.font }}">{% for line in pie.label.lines %}<tspan x="{{ pie.label.x }}" y="{{ line.y }}">{{ line.text }}</tspan>{% endfor %}</text>{% endif %}
-              </svg>
-            </div>
+              {%- if ppl.label %}
+              <rect class="wm-people__tag" x="{{ ppl.label.tag.x }}" y="{{ ppl.label.tag.y }}" width="{{ ppl.label.tag.w }}" height="{{ ppl.label.tag.h }}" rx="9"/>
+              <text class="wm-people__on" font-size="{{ ppl.label.font }}">{% for line in ppl.label.lines %}<tspan x="{{ ppl.label.x }}" y="{{ line.y }}">{{ line.text }}</tspan>{% endfor %}</text>
+              {%- endif %}
+            </svg>
             {%- if card.textBelow %}
             <p class="wm-deck__text">{{ card.textBelow }}</p>
             {%- endif %}
             {%- endif %}
-            {%- if (card.bars or card.groups) and not (card.visual in ["work", "figures", "pie"]) %}{# these show their numbers themselves #}
+            {%- if (card.bars or card.groups) and not (card.visual in ["work", "figures", "people"]) %}{# these show their numbers themselves #}
             <div class="wm-deck__data">
               {%- for group in (card.groups or [{ bars: card.bars }]) %}
               {%- if group.title %}<p class="wm-deck__group">{{ group.title }}</p>{% endif %}

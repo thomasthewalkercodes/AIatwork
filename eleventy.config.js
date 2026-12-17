@@ -104,71 +104,60 @@ export default function (eleventyConfig) {
   // Two-digit number for theme cards: 1 → "01"
   eleventyConfig.addFilter("pad", (n) => String(n).padStart(2, "0"));
 
-  // Flat pie chart for the homepage cards (home/warm.njk, visual: "pie"). The
-  // white slice (share, in %) starts at 12 o'clock and runs clockwise. Gives
-  // the shapes for the SVG and where the slice's label (e.g. "AI users") goes:
-  // on the white slice, where it keeps the most room to its edges – on one
-  // line, or on two if it doesn't fit on one.
-  eleventyConfig.addFilter("pie", (share, text = "") => {
-    const r = 90, c = r + 2; // radius, middle
-    const end = share * 3.6;
-    // Point at an angle (degrees clockwise from 12 o'clock) on the edge
-    const at = (deg) => {
-      const a = ((deg - 90) * Math.PI) / 180;
-      return [c + r * Math.cos(a), c + r * Math.sin(a)].map((n) => n.toFixed(2)).join(" ");
-    };
-    const wedge = (from, to) => `M${c} ${c}L${at(from)}A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${at(to)}Z`;
-    const slices = [
-      { slice: "main", d: wedge(0, end) },
-      { slice: "rest", d: wedge(end, 360) },
-    ];
-    // Distance from a point to the edges of the white slice (negative = outside)
-    const room = (x, y) => {
-      const dx = x - c, dy = y - c;
-      const deg = ((Math.atan2(dy, dx) * 180) / Math.PI + 450) % 360;
-      if (!(deg > 0 && deg < end)) return -1;
-      const line = (deg) => { // the straight edge from the middle at this angle
-        const ux = Math.sin((deg * Math.PI) / 180), uy = -Math.cos((deg * Math.PI) / 180);
-        return dx * ux + dy * uy <= 0 ? Math.hypot(dx, dy) : Math.abs(dx * uy - dy * ux);
-      };
-      return Math.min(r - Math.hypot(dx, dy), line(0), line(end));
-    };
-    // Label on one line, or on two lines split where they are most even
-    const words = String(text).split(" ");
-    const layouts = [[words.join(" ")]];
-    for (let i = 1, best = Infinity; i < words.length; i++) {
-      const lines = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
-      const longest = Math.max(...lines.map((l) => l.length));
-      if (longest < best) { best = longest; layouts[1] = lines; }
+  // 100 small people (10 × 10) for the homepage cards (home/warm.njk,
+  // visual: "people"). The first `users` of them are white, as if they lit up
+  // one after another, row by row from the top. With `recent`, the newest
+  // ones – the last that many white people, counted from the bottom up – get
+  // a box around them. The label (e.g. "AI users") goes on a dark tag over
+  // the box, or over the white people: over their full rows, on one line or
+  // on two if it doesn't fit.
+  eleventyConfig.addFilter("people", (users, recent = 0, text = "") => {
+    const W = 18, H = 20, COLS = 10; // one person's place; people per row
+    const people = [];
+    for (let i = 0; i < 100; i++) {
+      people.push({ x: (i % COLS) * W, y: Math.floor(i / COLS) * H, on: i < users });
     }
-    // Bold letters are about 0.6 × the font size wide; lines 1.15 × apart
-    const CHAR = 0.6, LINE = 1.15, MARGIN = 5;
-    let label = null;
-    for (let font = 20; font >= 12 && !label; font--) {
-      for (const lines of layouts) {
-        const w = CHAR * font * Math.max(...lines.map((l) => l.length));
-        const h = LINE * font * lines.length;
-        let best = null;
-        for (let x = c - r; x <= c + r; x += 2) {
-          for (let y = c - r; y <= c + r; y += 2) {
-            let free = Infinity;
-            for (let i = 0; i <= 6 && free >= MARGIN; i++) {
-              for (let j = 0; j <= 3 && free >= MARGIN; j++) free = Math.min(free, room(x - w / 2 + (i * w) / 6, y - h / 2 + (j * h) / 3));
-            }
-            if (free >= MARGIN && (!best || free > best.free)) best = { x, y, free };
-          }
-        }
-        if (best) {
-          label = {
-            x: best.x.toFixed(1),
-            font,
-            lines: lines.map((line, i) => ({ text: line, y: (best.y - h / 2 + (i + 0.5) * LINE * font).toFixed(1) })),
-          };
-          break;
-        }
+    // The people the label is about: the recent ones, or else all white ones.
+    // First one: row r0, column c0; last one: row r1, up to column c1.
+    const from = recent ? users - recent : 0;
+    const r0 = Math.floor(from / COLS), c0 = from % COLS;
+    const r1 = Math.floor((users - 1) / COLS), c1 = ((users - 1) % COLS) + 1;
+    // Box around the recent people: their first row from the first of them,
+    // the full rows, then their last row up to the last of them
+    let box = null;
+    if (recent) {
+      const corners = r0 === r1
+        ? [[c0, r0], [c1, r0], [c1, r0 + 1], [c0, r0 + 1]]
+        : [[c0, r0], [COLS, r0], [COLS, r1], [c1, r1], [c1, r1 + 1], [0, r1 + 1], [0, r0 + 1], [c0, r0 + 1]];
+      box = corners.map(([c, r]) => `${c * W},${r * H}`).join(" ");
+    }
+    // Room for the label: their full rows (or else their first row)
+    const top = c0 === 0 ? r0 : r0 + 1, bottom = c1 === COLS ? r1 + 1 : r1;
+    const area = bottom > top ? { y: top * H, h: (bottom - top) * H } : { y: r0 * H, h: H };
+    area.w = COLS * W;
+    // Bold letters are about 0.55 × the font size wide; lines 1.15 × apart.
+    // The tag reaches PAD beyond the letters and stays MARGIN inside the room.
+    const FONT = 17, CHAR = 0.55, LINE = 1.15, PAD = [7, 3], MARGIN = 4;
+    const words = String(text).split(" ");
+    const tagWidth = (lines) => CHAR * FONT * Math.max(...lines.map((l) => l.length)) + 2 * PAD[0];
+    let lines = [words.join(" ")];
+    if (tagWidth(lines) > area.w - 2 * MARGIN) {
+      for (let i = 1, best = Infinity; i < words.length; i++) { // two lines, as even as possible
+        const two = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+        const longest = Math.max(...two.map((l) => l.length));
+        if (longest < best) { best = longest; lines = two; }
       }
     }
-    return { viewBox: `0 0 ${2 * c} ${2 * c}`, slices, label };
+    const h = LINE * FONT * lines.length;
+    const w = tagWidth(lines);
+    const mid = area.y + area.h / 2;
+    const label = text ? {
+      x: area.w / 2,
+      font: FONT,
+      lines: lines.map((line, i) => ({ text: line, y: (mid - h / 2 + (i + 0.5) * LINE * FONT).toFixed(1) })),
+      tag: { x: (area.w / 2 - w / 2).toFixed(1), y: (mid - h / 2 - PAD[1]).toFixed(1), w: w.toFixed(1), h: (h + 2 * PAD[1]).toFixed(1) },
+    } : null;
+    return { viewBox: `-2 -2 ${COLS * W + 4} ${10 * H + 4}`, people, box, label };
   });
 
   // Previous / next item in a collection (used for theme-to-theme navigation)

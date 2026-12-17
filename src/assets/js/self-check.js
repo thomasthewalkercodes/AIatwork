@@ -160,6 +160,7 @@
   result.querySelector('[data-action="restart"]').addEventListener("click", () => {
     form.reset();
     result.classList.remove("is-revealed");
+    calmPile();
     step = 0;
     showScreen(form);
     renderStep();
@@ -289,16 +290,19 @@
     shareStatus.textContent = "";
 
     result.classList.remove("is-revealed");
+    calmPile();
     showScreen(result);
     result.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
     result.querySelector("#sc-result-title").focus({ preventScroll: true });
 
-    // Two frames later the card is on screen at its start position → animate in
+    // Two frames later the card is on screen at its start position → animate in.
+    // Once it has arrived, the pile can be clicked and fans out on hover.
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         result.classList.add("is-revealed");
         placeDots();
         countUp();
+        pileTimer = setTimeout(() => deck.classList.add("is-interactive"), REVEAL_MS);
       }),
     );
 
@@ -306,14 +310,142 @@
     prepareImage();
   };
 
-  // Card colour (coral | dark): the colours themselves are set in the CSS
-  for (const radio of result.querySelectorAll('input[name="card-colour"]')) {
-    radio.addEventListener("change", () => {
-      deck.dataset.variant = radio.value;
-      shareStatus.textContent = "";
-      if (current) prepareImage();
-    });
+  // ---------------------------------------------------------------------------
+  // Card colours: a pile of cards, one per colour, like the homepage cards.
+  // The front card is the result card; its colour is data-variant on the pile.
+  // The two plain cards behind it show the next colours, in the order of the
+  // tabs under the pile. Clicking the right half of the card sends it flying
+  // off and brings the next colour to the front; the left half brings back the
+  // previous colour (the last card flies in onto the front). The tabs do the
+  // same. Places in the pile: data-place (0 = front, 1–2 behind it, "out" =
+  // flying away); their look is in components.css, with the same timing as
+  // the homepage cards (home-deck.js).
+  // There is only one result card: during a move, a copy of it in the old
+  // colour does the old card's part (flying off, or moving back) and is then
+  // removed. The result card itself, already in the new colour, does the new
+  // card's part. Each new result card starts in front, in coral.
+  // ---------------------------------------------------------------------------
+  const colourInputs = [...result.querySelectorAll('input[name="card-colour"]')];
+  const variants = colourInputs.map((input) => input.value);
+  const resultCard = deck.querySelector("[data-card]");
+  const plainCards = [...deck.querySelectorAll(".sc-deck__card")];
+  const FLY_OUT_MS = 450; // as on the homepage
+  const MOVE_MS = 500;    // moving to another place in the pile (components.css)
+  const REVEAL_MS = 900;  // the card and the pile arriving (components.css)
+  let copy = null;        // the copy of the result card while a move runs
+  let moveTimer = 0;
+  let pileTimer = 0;
+
+  const at = (place) => plainCards.find((card) => card.dataset.place === place);
+  // To a new place (and colour) at once, without animation
+  const jump = (card, place, variant) => {
+    card.classList.add("is-jumping");
+    card.dataset.place = place;
+    if (variant) card.dataset.variant = variant;
+    void card.offsetWidth;
+    card.classList.remove("is-jumping");
+  };
+
+  // Copy of the result card as it looks now, in the given colour, lying right
+  // on top of it. Only for the eye: hidden from screen readers, not clickable.
+  const copyOfCard = (variant) => {
+    const node = resultCard.cloneNode(true);
+    for (const name of ["data-stats", "data-persona-name", "data-persona-text"]) {
+      for (const el of node.querySelectorAll(`[${name}]`)) el.removeAttribute(name);
+    }
+    node.removeAttribute("data-card");
+    node.removeAttribute("aria-label");
+    node.setAttribute("aria-hidden", "true");
+    node.inert = true;
+    node.classList.add("is-copy");
+    node.dataset.variant = variant;
+    for (const dot of node.querySelectorAll(".sc-track__dot")) dot.style.left = `${Number(dot.dataset.pos) * 100}%`;
+    resultCard.after(node);
+    return node;
+  };
+
+  // Everything in its place at once: the result card in front, the other
+  // colours behind it in order. Also ends a running move.
+  const settle = () => {
+    clearTimeout(moveTimer);
+    copy?.remove();
+    copy = null;
+    const i = variants.indexOf(deck.dataset.variant);
+    jump(resultCard, "0");
+    plainCards.forEach((card, k) => jump(card, String(k + 1), variants[(i + 1 + k) % variants.length]));
+  };
+
+  // Before a new card appears: coral in front, no hover or clicks yet
+  function calmPile() {
+    clearTimeout(pileTimer);
+    deck.classList.remove("is-interactive");
+    deck.dataset.variant = variants[0];
+    for (const input of colourInputs) input.checked = input.value === variants[0];
+    settle();
   }
+
+  const showVariant = (variant) => {
+    if (copy) settle(); // a move is still running: finish it at once
+    const old = deck.dataset.variant;
+    if (variant === old) return;
+    deck.dataset.variant = variant; // the result card and the saved image take the new colour
+    for (const input of colourInputs) input.checked = input.value === variant;
+    shareStatus.textContent = "";
+    if (current) prepareImage();
+
+    // No animation (reduced motion, or the card hasn't arrived yet): all at once
+    if (reduceMotion || !deck.classList.contains("is-interactive")) {
+      settle();
+      return;
+    }
+
+    const forward = variants[(variants.indexOf(old) + 1) % variants.length] === variant;
+    const one = at("1");
+    const two = at("2");
+    copy = copyOfCard(old); // the old card, exactly where it was
+    if (forward) {
+      // Next: the old card flies off and the next one comes forward. The
+      // result card takes the next card's place; that plain card waits hidden
+      // and then simply appears at the end of the pile, in the old colour
+      // (without sliding in).
+      jump(resultCard, "1");
+      jump(one, "out", old);
+      copy.dataset.place = "out";
+      resultCard.dataset.place = "0";
+      two.dataset.place = "1";
+      moveTimer = setTimeout(() => {
+        copy.remove();
+        copy = null;
+        jump(one, "2");
+      }, FLY_OUT_MS);
+    } else {
+      // Previous: the last card flies in onto the front and the old card moves
+      // back. The result card does the flying in; the last plain card waits
+      // hidden and then takes the old card's place, in the old colour.
+      jump(resultCard, "out");
+      jump(two, "out", old);
+      resultCard.dataset.place = "0";
+      copy.dataset.place = "1";
+      one.dataset.place = "2";
+      moveTimer = setTimeout(() => {
+        copy.remove();
+        copy = null;
+        jump(two, "1");
+      }, MOVE_MS);
+    }
+  };
+
+  for (const input of colourInputs) input.addEventListener("change", () => showVariant(input.value));
+
+  // Click the result card (in front): left half = previous colour, right half = next
+  deck.addEventListener("click", (event) => {
+    if (!deck.classList.contains("is-interactive") || copy) return;
+    if (event.target.closest("[data-place]") !== resultCard) return;
+    const box = resultCard.getBoundingClientRect();
+    const step = event.clientX < box.left + box.width / 2 ? -1 : 1;
+    const i = variants.indexOf(deck.dataset.variant);
+    showVariant(variants[(i + step + variants.length) % variants.length]);
+  });
 
   // ---------------------------------------------------------------------------
   // Result: the same card as an image (canvas)
@@ -351,15 +483,20 @@
 
   const renderImage = async ({ persona, stats }) => {
     const card = result.querySelector("[data-card]");
-    const css = getComputedStyle(card);
-    const font = css.fontFamily;
-    // Colours of the chosen card version (see .sc-deck in components.css)
-    const token = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
+    const font = getComputedStyle(card).fontFamily;
+    // Colours of the chosen card: data-variant on the pile (see .sc-deck in
+    // components.css). Read from the pile, as the card itself keeps its old
+    // colour while it moves.
+    const colours = getComputedStyle(deck);
+    const token = (name, fallback) => colours.getPropertyValue(name).trim() || fallback;
     const bg = token("--card-bg", "#b8322a");
     const ink = token("--card-ink", "#ffffff");
     const me = token("--card-me", "#fff7f0");
     const meInk = token("--card-me-ink", "#962520");
-    const white = "#ffffff";
+    const avgColour = token("--card-avg", "#ffffff");
+    const ringColour = token("--card-ring", "#ffffff");
+    const lineColour = token("--card-line", "rgba(255, 255, 255, 0.35)");
+    const logoColour = token("--card-logo", "none"); // none = the white logo files as they are
 
     if (document.fonts) {
       await Promise.all([400, 700, 800].map((w) => document.fonts.load(`${w} ${4 * U}px ${font}`)));
@@ -383,6 +520,19 @@
       ctx.fillStyle = fill;
       ctx.fill();
     };
+    // A logo in the card's logo colour (white files, black on the light red card)
+    const inLogoColour = (img, w, h) => {
+      if (logoColour === "none") return img;
+      const tinted = document.createElement("canvas");
+      tinted.width = Math.ceil(w);
+      tinted.height = Math.ceil(h);
+      const t = tinted.getContext("2d");
+      t.drawImage(img, 0, 0, tinted.width, tinted.height);
+      t.globalCompositeOperation = "source-in";
+      t.fillStyle = logoColour;
+      t.fillRect(0, 0, tinted.width, tinted.height);
+      return tinted;
+    };
 
     // Background + rings (same geometry as the SVG on the card)
     ctx.fillStyle = bg;
@@ -392,11 +542,15 @@
     const rx = W + 22 * U - ringsW;
     const ry = -24 * U;
     [
-      [200, 195, "rgba(255,255,255,0.08)"],
-      [230, 150, "rgba(255,255,255,0.12)"],
-      [260, 105, "rgba(255,255,255,0.18)"],
-      [290, 60, me],
-    ].forEach(([cy, r, fill]) => dot(rx + 200 * s, ry + cy * s, r * s, fill));
+      [200, 195, 0.08],
+      [230, 150, 0.12],
+      [260, 105, 0.18],
+    ].forEach(([cy, r, alpha]) => {
+      ctx.globalAlpha = alpha;
+      dot(rx + 200 * s, ry + cy * s, r * s, ringColour);
+    });
+    ctx.globalAlpha = 1;
+    dot(rx + 200 * s, ry + 290 * s, 60 * s, me);
     ctx.fillStyle = meInk;
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
@@ -404,7 +558,7 @@
     ctx.fillText("You", rx + 200 * s, ry + 297 * s);
     ctx.textAlign = "left";
 
-    // Official white logo (same file and position as on the card: 58 U wide,
+    // Official logo (same file and position as on the card: 58 U wide,
     // shifted by the file's built-in margin of 4.1 % left and 9.9 % top)
     const logo = card.querySelector(".sc-card__logo");
     const logoW = 58 * U;
@@ -412,7 +566,7 @@
     const logoY = pad - 0.099 * logoH;
     try {
       await logo.decode();
-      ctx.drawImage(logo, pad - 0.0413 * logoW, logoY, logoW, logoH);
+      ctx.drawImage(inLogoColour(logo, logoW, logoH), pad - 0.0413 * logoW, logoY, logoW, logoH);
     } catch {
       // logo couldn't be loaded: the card still works without it
     }
@@ -467,7 +621,7 @@
         await img.decode();
         const h = height * U;
         const w = (h * img.naturalWidth) / img.naturalHeight;
-        ctx.drawImage(img, fx, footY - h / 2, w, h);
+        ctx.drawImage(inLogoColour(img, w, h), fx, footY - h / 2, w, h);
         fx += w + gapAfter * U;
       } catch {
         // logo couldn't be loaded: leave it out
@@ -500,7 +654,7 @@
     ctx.fillStyle = ink;
     ctx.fillText("Me", x, legendY);
     x += ctx.measureText("Me").width + 1.5 * U + 2 * U;
-    ctx.strokeStyle = white;
+    ctx.strokeStyle = avgColour;
     ctx.lineWidth = 0.5 * U;
     ctx.beginPath();
     ctx.arc(x + 1.2 * U, legendY, 0.95 * U, 0, Math.PI * 2);
@@ -548,11 +702,11 @@
       ctx.globalAlpha = 1;
       const x0 = pad + leftW + 3.2 * U;
       const x1 = W - pad - rightW - 3.2 * U;
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
+      ctx.fillStyle = lineColour;
       roundRect(ctx, x0, ty - 0.3 * U, x1 - x0, 0.6 * U, 0.3 * U);
       ctx.fill();
       const avgX = x0 + st.avg * (x1 - x0);
-      dot(avgX, ty, 1.3 * U, white);
+      dot(avgX, ty, 1.3 * U, avgColour);
       dot(avgX, ty, 0.75 * U, bg);
       const youX = x0 + st.you * (x1 - x0);
       dot(youX, ty, 1.7 * U + 0.55 * U, bg);

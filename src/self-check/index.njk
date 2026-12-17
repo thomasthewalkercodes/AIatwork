@@ -76,12 +76,17 @@ scripts: ["/assets/js/self-check.js"]
   {#- 3. Result card ---------------------------------------------------- -#}
   <section class="sc-result" data-screen="result" aria-labelledby="sc-result-title" hidden>
     <div class="sc-result__visual">
-      {#- data-variant = card colour (coral | dark), switched below the card -#}
+      {#- Pile of cards, one per colour, like the homepage cards. data-variant on
+          the pile = the colour of the front card, your result card (coral | dark
+          | light). The plain cards behind it show the other colours. Clicking the
+          right half of the card (or a colour tab below) brings the next colour
+          to the front, the left half the previous one. data-place = place in
+          the pile (0 = front, "out" = flying away). Script: self-check.js -#}
       <div class="sc-deck" data-variant="coral">
-        <span class="sc-deck__card sc-deck__card--back" aria-hidden="true"></span>
-        <span class="sc-deck__card sc-deck__card--mid" aria-hidden="true"></span>
+        <span class="sc-deck__card" data-place="2" data-variant="light" aria-hidden="true"></span>
+        <span class="sc-deck__card" data-place="1" data-variant="dark" aria-hidden="true"></span>
 
-        <article class="sc-card" data-card aria-label="Your result card">
+        <article class="sc-card" data-card data-place="0" aria-label="Your result card">
           <svg class="sc-card__rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
             <circle cx="200" cy="200" r="195" class="sc-card__ring sc-card__ring--4"/>
             <circle cx="200" cy="230" r="150" class="sc-card__ring sc-card__ring--3"/>
@@ -114,12 +119,15 @@ scripts: ["/assets/js/self-check.js"]
         </article>
       </div>
 
+      {#- Card colour: tabs right under the card, just the colour dots (the names
+          are for screen readers). The chosen one stands out. Same order as the pile. -#}
+      <div class="sc-tabs" role="radiogroup" aria-label="Card colour">
+        <label class="sc-tab"><input type="radio" name="card-colour" value="coral" checked><span class="sc-tab__dot sc-tab__dot--coral" aria-hidden="true"></span><span class="visually-hidden">Coral</span></label>
+        <label class="sc-tab"><input type="radio" name="card-colour" value="dark"><span class="sc-tab__dot sc-tab__dot--dark" aria-hidden="true"></span><span class="visually-hidden">Dark red</span></label>
+        <label class="sc-tab"><input type="radio" name="card-colour" value="light"><span class="sc-tab__dot sc-tab__dot--light" aria-hidden="true"></span><span class="visually-hidden">Light red</span></label>
+      </div>
+
       <div class="sc-card-actions" role="group" aria-label="Share your card">
-        <div class="sc-colours" role="radiogroup" aria-labelledby="sc-colours-label">
-          <span class="sc-colours__label" id="sc-colours-label">Card colour</span>
-          <label class="sc-colour"><input type="radio" name="card-colour" value="coral" checked><span class="sc-colour__swatch sc-colour__swatch--coral" aria-hidden="true"></span>Coral</label>
-          <label class="sc-colour"><input type="radio" name="card-colour" value="dark"><span class="sc-colour__swatch sc-colour__swatch--dark" aria-hidden="true"></span>Dark red</label>
-        </div>
         <div class="sc-share">
           {#- Share card: attaches the PNG itself through the device's share menu where
               the browser can share files; otherwise it copies or saves the image and
@@ -130,21 +138,23 @@ scripts: ["/assets/js/self-check.js"]
         </div>
         <p class="sc-small" data-share-status role="status"></p>
       </div>
-
-      {%- if site.goatcounter %}
-      {#- Donate: only when this button is pressed are the answers stored (sent to
-          GoatCounter, site.yaml → goatcounter; see self-check.js). Hearts pop out
-          of the button, then it says "Donated" with a tick, and the small print
-          makes way for the thank-you. -#}
-      <div class="sc-donate">
-        <span class="sc-donate__go">
-          <button class="button sc-donate__button" type="button" data-action="donate"><svg data-donate-heart viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 20.5C6 16.2 2.5 12.9 2.5 8.9 2.5 6 4.7 3.8 7.4 3.8c1.9 0 3.6 1 4.6 2.6 1-1.6 2.7-2.6 4.6-2.6 2.7 0 4.9 2.2 4.9 5.1 0 4-3.5 7.3-9.5 11.6z" fill="currentColor"/></svg><svg data-donate-tick viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" hidden><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-donate-label>Donate my card to science</span></button>
-        </span>
-        <p class="sc-donate__note" data-donate-note>By pressing the button, the answers to the questions are stored, else they are not.</p>
-        <p class="sc-donate__thanks" data-donate-status role="status"></p>
-      </div>
-      {%- endif %}
     </div>
+
+    {%- if site.goatcounter %}
+    {#- Donate: only when this button is pressed are the answers stored (sent to
+        GoatCounter, site.yaml → goatcounter; see self-check.js). Hearts pop out
+        of the button, then it says "Donated" with a tick, and the small print
+        makes way for the thank-you. Under the share buttons, or on wide
+        screens on the right of the card, above "Dig deeper" (layout:
+        .sc-result in components.css). -#}
+    <div class="sc-donate">
+      <span class="sc-donate__go">
+        <button class="button sc-donate__button" type="button" data-action="donate"><svg data-donate-heart viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 20.5C6 16.2 2.5 12.9 2.5 8.9 2.5 6 4.7 3.8 7.4 3.8c1.9 0 3.6 1 4.6 2.6 1-1.6 2.7-2.6 4.6-2.6 2.7 0 4.9 2.2 4.9 5.1 0 4-3.5 7.3-9.5 11.6z" fill="currentColor"/></svg><svg data-donate-tick viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" hidden><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-donate-label>Donate my card to science</span></button>
+      </span>
+      <p class="sc-donate__note" data-donate-note>By pressing the button, the answers to the questions are sent to us, else they are not.</p>
+      <p class="sc-donate__thanks" data-donate-status role="status"></p>
+    </div>
+    {%- endif %}
 
     <div class="sc-result__side">
       {#- Heading for screen readers only; the card shows the type visually -#}

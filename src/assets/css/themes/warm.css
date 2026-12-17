@@ -166,16 +166,15 @@
 .wm-figures li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .wm-figures__value { justify-self: end; font-size: clamp(2.75rem, 2.2rem + 2vw, 3.5rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .wm-figures__label { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
-/* Card with visual: "pie" (home.yaml): flat pie chart in the middle of the
-   card, its title (pieTitle) above it like the bar titles. The white slice is
-   the first number, starting at 12 o'clock, with its label on it */
-.wm-pie { margin-block: auto; display: grid; justify-items: center; gap: 0.5rem; }
-.wm-pie__title { font-size: var(--fs-sm); font-weight: 700; }
-.wm-pie__chart { display: block; width: min(100%, 12.4rem); height: auto; }
-.wm-pie__slice { stroke: var(--c-accent); stroke-width: 1.5; stroke-linejoin: round; }
-.wm-pie__slice--main { fill: #fff; }
-.wm-pie__slice--rest { fill: #cc6761; }
-.wm-pie__on { fill: var(--c-accent-strong); font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+/* Card with visual: "people" (home.yaml): 100 small people in the middle of
+   the card. White = the first number; the box marks the recent ones (the
+   newest, at the bottom). The label sits on a dark tag so it stays legible over them */
+.wm-people { display: block; align-self: center; width: min(100%, 12rem); height: auto; }
+.wm-people use { fill: #cc6761; }
+.wm-people .is-on { fill: #fff; }
+.wm-people__box { fill: none; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.wm-people__tag { fill: var(--c-accent-strong); }
+.wm-people__on { fill: #fff; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
 /* A drawing between the title and the bars sits in the middle of the free space */
 .wm-deck__content > svg { margin-block: auto; }
 .wm-deck__content > svg + .wm-deck__data { margin-top: 0; }

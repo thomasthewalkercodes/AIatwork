@@ -65,7 +65,7 @@ social:
     url: ""
 
 report:
-  title: "AI & People at Work – Report 2026"
+  title: "AI & People at Work"
   wave: "2026 edition"
   published: "2026"
   # Put the PDF into src/assets/downloads/ and set available: true
